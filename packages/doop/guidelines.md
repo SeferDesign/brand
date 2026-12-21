@@ -40,6 +40,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 - **Use roles, never literals.** A color is `--primary`, `bg-muted`, `theme.mutedForeground`, not a hex. A new color is a new role in the tokens, for every app, or it is not needed.
 - **One accent per app**, and it is `primary` (not `accent`, which is the neutral that a hovered row turns). The base theme's `primary` is ink; an app's theme replaces it with its color.
 - **Status colors come in pairs**: a text/mark color and a `-soft` background (`danger` on `danger-soft`). `success` is done, saved, connected; `warning` needs a look; `info` is neutral; `danger` is what needs you or is late; `destructive` is for an irreversible action.
+- **A client's or project's status has its own roles**: `status-active` (green), `status-paused` (amber), `status-done` (quiet grey), drawn as a dot beside the label (`Brand.status("paused")`, `bg-status-paused`). Never a literal green or `.orange`, and never the dot alone (accessibility.md).
 - **Amber (`in-progress`) is work under way**, not a warning. Red is only for what needs the person or is late; keep it rare so it still means something.
 - **Text pairs must read** (4.5:1, see accessibility.md): `foreground` on `background`, `muted-foreground` for secondary text. `subtle-foreground` and `ring` are for marks and placeholders, never for anything that has to be read.
 - A faint wash says more than an icon: a row that is urgent or late takes `danger-soft` mixed into the card (plus a 3 px edge of `danger` when it is late), not a new badge.
@@ -136,11 +137,11 @@ Part of "done", checked before a change is called finished.
 | --- | --- |
 | Web (React) | `lucide-react` (a peer dependency of `@seferdesign/ui`; the brand package itself has no React): `import { Bell } from "lucide-react"`. |
 | Web (anything else), email, WordPress | `lucide-static`: its `icons/<name>.svg` files (`currentColor`, 24 px). |
-| Apple | An asset catalog in the app, with one image set per icon called `lucide-<name>`, built from `lucide-static` (SVG, black, 16 pt, template rendering, vector preserved). The brand package draws them: `Lucide("bell")`, `Label("Title", icon: "bell")`, `Button("Title", icon: "bell") { }`. |
+| Apple | An asset catalog in the app, with one image set per icon called `lucide-<name>`, built by `brand lucide` from `lucide-static` (SVG, black, 16 pt, template rendering, vector preserved). The brand package draws them: `Lucide("bell")`, `Label("Title", icon: "bell")`, `Button("Title", icon: "bell") { }`. |
 
-Use the current Lucide. Icons are only added or redrawn now and then, so there is no version to keep in step; when an app updates `lucide-react`, rebuild its Apple catalog from the matching `lucide-static` if it wants the same drawing there.
+Use the current Lucide. Icons are only added or redrawn now and then, so there is no version to keep in step; the command builds from the `lucide-static` named in the tokens (`icons.staticVersion`, `--lucide-version` to override); when an app updates `lucide-react`, rebuild its Apple catalog with the matching version if it wants the same drawing there.
 
-A catalog has to be told which icons to carry, so an Apple app keeps its list of names (pm's is `scripts/lucide.py`). The web can use any Lucide icon, but **prefer one the Apple app already has**, and add it to the Apple list in the same change, so the clients stay in step.
+A catalog has to be told which icons to carry, so an Apple app keeps its list of names in a text file (`icons.txt`: Lucide names separated by spaces or lines, `#` for a comment) and builds the catalog from it with `npx @seferdesign/brand lucide icons.txt --out <App>/Assets.xcassets/Lucide`. Do not copy a build script into the app. The web can use any Lucide icon, but **prefer one the Apple app already has**, and add it to the Apple list in the same change, so the clients stay in step.
 
 Variants: `-filled` is the icon filled in, `-bold` a stroke of 3, `-medium` 2.5 (Lucide has one weight, 2). On the web with `lucide-react`, the equivalents are `fill="currentColor"` and `strokeWidth`.
 

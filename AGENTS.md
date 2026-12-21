@@ -9,6 +9,7 @@
 
 ## Layout
 - The brand (`tokens/`, `guidelines/`, `images/`, business cards) and the build (`scripts/`, `test/`) are at the root. Each output is a folder in `packages/`: `npm`, `ui`, `apple`, `figma`, `doop`. Only `Package.swift` stays at the root, because SwiftPM reads a remote package's manifest there; it points into `packages/apple`.
+- `packages/npm/bin/` (the `brand` command: Lucide catalog, AccentColor) is written by hand; its logic is in `bin/lib.mjs` and tested in `test/apple-assets.test.mjs`. It reads only `dist/tokens.json`, so a token it needs goes through `npm run build`.
 - `packages/npm` ships files from the root (guidelines, logos, icons) by copying them in on `prepack` (`scripts/pack-assets.mjs`); the copies are git-ignored.
 
 ## Checks

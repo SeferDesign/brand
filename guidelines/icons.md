@@ -8,11 +8,11 @@
 | --- | --- |
 | Web (React) | `lucide-react` (a peer dependency of `@seferdesign/ui`; the brand package itself has no React): `import { Bell } from "lucide-react"`. |
 | Web (anything else), email, WordPress | `lucide-static`: its `icons/<name>.svg` files (`currentColor`, 24 px). |
-| Apple | An asset catalog in the app, with one image set per icon called `lucide-<name>`, built from `lucide-static` (SVG, black, 16 pt, template rendering, vector preserved). The brand package draws them: `Lucide("bell")`, `Label("Title", icon: "bell")`, `Button("Title", icon: "bell") { }`. |
+| Apple | An asset catalog in the app, with one image set per icon called `lucide-<name>`, built by `brand lucide` from `lucide-static` (SVG, black, 16 pt, template rendering, vector preserved). The brand package draws them: `Lucide("bell")`, `Label("Title", icon: "bell")`, `Button("Title", icon: "bell") { }`. |
 
-Use the current Lucide. Icons are only added or redrawn now and then, so there is no version to keep in step; when an app updates `lucide-react`, rebuild its Apple catalog from the matching `lucide-static` if it wants the same drawing there.
+Use the current Lucide. Icons are only added or redrawn now and then, so there is no version to keep in step; the command builds from the `lucide-static` named in the tokens (`icons.staticVersion`, `--lucide-version` to override); when an app updates `lucide-react`, rebuild its Apple catalog with the matching version if it wants the same drawing there.
 
-A catalog has to be told which icons to carry, so an Apple app keeps its list of names (pm's is `scripts/lucide.py`). The web can use any Lucide icon, but **prefer one the Apple app already has**, and add it to the Apple list in the same change, so the clients stay in step.
+A catalog has to be told which icons to carry, so an Apple app keeps its list of names in a text file (`icons.txt`: Lucide names separated by spaces or lines, `#` for a comment) and builds the catalog from it with `npx @seferdesign/brand lucide icons.txt --out <App>/Assets.xcassets/Lucide`. Do not copy a build script into the app. The web can use any Lucide icon, but **prefer one the Apple app already has**, and add it to the Apple list in the same change, so the clients stay in step.
 
 Variants: `-filled` is the icon filled in, `-bold` a stroke of 3, `-medium` 2.5 (Lucide has one weight, 2). On the web with `lucide-react`, the equivalents are `fill="currentColor"` and `strokeWidth`.
 

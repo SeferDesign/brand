@@ -62,6 +62,12 @@ export interface Colors {
   "info-soft": string
   /** A thing in progress: the company's amber ("first light"). Marks, not text. */
   "in-progress": string
+  /** A client or project that is active: the mark beside its status. Same green as success. */
+  "status-active": string
+  /** A client or project that is paused: the mark beside its status. Same amber as warning. */
+  "status-paused": string
+  /** A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label. */
+  "status-done": string
   /** A hairline around a card or between rows. */
   "border": string
   /** A hairline that works on any surface (Apple). */
@@ -120,7 +126,7 @@ export interface Tokens {
   roles: Record<Role, string>
   themes: Record<ThemeName, Theme>
   /** The icons every app draws: Lucide. The package carries no icons. */
-  icons: { set: 'lucide'; size: number; strokeWidth: number }
+  icons: { set: 'lucide'; staticVersion: string; size: number; strokeWidth: number }
   /** `icon` is the strip color of the app's icon; `theme` names its entry in `themes`, or is null until it has one. */
   apps: Record<AppName, { icon: string; theme: ThemeName | null }>
 }
@@ -133,4 +139,6 @@ export const themes: Tokens['themes']
 export const icons: Tokens['icons']
 export const apps: Tokens['apps']
 export function colors(theme?: ThemeName, mode?: Mode): Colors
+/** The mark color of a client's or project's status ("active", "paused", otherwise done). */
+export function statusColor(status: string, theme?: ThemeName, mode?: Mode): string
 export default tokens

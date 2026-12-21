@@ -64,6 +64,12 @@ public struct BrandTheme: Sendable, Equatable {
     public let infoSoft: Color
     /// A thing in progress: the company's amber ("first light"). Marks, not text.
     public let inProgress: Color
+    /// A client or project that is active: the mark beside its status. Same green as success.
+    public let statusActive: Color
+    /// A client or project that is paused: the mark beside its status. Same amber as warning.
+    public let statusPaused: Color
+    /// A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label.
+    public let statusDone: Color
     /// A hairline around a card or between rows.
     public let border: Color
     /// A hairline that works on any surface (Apple).
@@ -91,7 +97,7 @@ public struct BrandTheme: Sendable, Equatable {
     /// The focus ring in the sidebar.
     public let sidebarRing: Color
 
-    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, border: Color, divider: Color, windowEdge: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color) {
+    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, border: Color, divider: Color, windowEdge: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color) {
         self.name = name
         self.background = background
         self.foreground = foreground
@@ -122,6 +128,9 @@ public struct BrandTheme: Sendable, Equatable {
         self.info = info
         self.infoSoft = infoSoft
         self.inProgress = inProgress
+        self.statusActive = statusActive
+        self.statusPaused = statusPaused
+        self.statusDone = statusDone
         self.border = border
         self.divider = divider
         self.windowEdge = windowEdge
@@ -173,6 +182,9 @@ extension BrandTheme {
         info: Color(light: Tone(0x496D99), dark: Tone(0x9BB9DC)),
         infoSoft: Color(light: Tone(0xEEF3F9), dark: Tone(0x202D3E)),
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
+        statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
+        statusPaused: Color(light: Tone(0x9A6700), dark: Tone(0xE0B04A)),
+        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -220,6 +232,9 @@ extension BrandTheme {
         info: Color(light: Tone(0x496D99), dark: Tone(0x9BB9DC)),
         infoSoft: Color(light: Tone(0xEEF3F9), dark: Tone(0x202D3E)),
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
+        statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
+        statusPaused: Color(light: Tone(0x9A6700), dark: Tone(0xE0B04A)),
+        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -267,6 +282,9 @@ extension BrandTheme {
         info: Color(light: Tone(0x496D99), dark: Tone(0x9BB9DC)),
         infoSoft: Color(light: Tone(0xEEF3F9), dark: Tone(0x202D3E)),
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
+        statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
+        statusPaused: Color(light: Tone(0x9A6700), dark: Tone(0xE0B04A)),
+        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -356,6 +374,12 @@ public enum Brand {
     public static var infoSoft: Color { theme.infoSoft }
     /// A thing in progress: the company's amber ("first light"). Marks, not text.
     public static var inProgress: Color { theme.inProgress }
+    /// A client or project that is active: the mark beside its status. Same green as success.
+    public static var statusActive: Color { theme.statusActive }
+    /// A client or project that is paused: the mark beside its status. Same amber as warning.
+    public static var statusPaused: Color { theme.statusPaused }
+    /// A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label.
+    public static var statusDone: Color { theme.statusDone }
     /// A hairline around a card or between rows.
     public static var border: Color { theme.border }
     /// A hairline that works on any surface (Apple).

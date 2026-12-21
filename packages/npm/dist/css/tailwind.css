@@ -34,6 +34,9 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-in-progress: var(--in-progress);
+  --color-status-active: var(--status-active);
+  --color-status-paused: var(--status-paused);
+  --color-status-done: var(--status-done);
   --color-border: var(--border);
   --color-divider: var(--divider);
   --color-window-edge: var(--window-edge);

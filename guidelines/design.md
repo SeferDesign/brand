@@ -7,6 +7,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 - **Use roles, never literals.** A color is `--primary`, `bg-muted`, `theme.mutedForeground`, not a hex. A new color is a new role in the tokens, for every app, or it is not needed.
 - **One accent per app**, and it is `primary` (not `accent`, which is the neutral that a hovered row turns). The base theme's `primary` is ink; an app's theme replaces it with its color.
 - **Status colors come in pairs**: a text/mark color and a `-soft` background (`danger` on `danger-soft`). `success` is done, saved, connected; `warning` needs a look; `info` is neutral; `danger` is what needs you or is late; `destructive` is for an irreversible action.
+- **A client's or project's status has its own roles**: `status-active` (green), `status-paused` (amber), `status-done` (quiet grey), drawn as a dot beside the label (`Brand.status("paused")`, `bg-status-paused`). Never a literal green or `.orange`, and never the dot alone (accessibility.md).
 - **Amber (`in-progress`) is work under way**, not a warning. Red is only for what needs the person or is late; keep it rare so it still means something.
 - **Text pairs must read** (4.5:1, see accessibility.md): `foreground` on `background`, `muted-foreground` for secondary text. `subtle-foreground` and `ring` are for marks and placeholders, never for anything that has to be read.
 - A faint wash says more than an icon: a row that is urgent or late takes `danger-soft` mixed into the card (plus a 3 px edge of `danger` when it is late), not a new badge.

@@ -161,6 +161,9 @@ export const tokens = {
     "info": "Neutral information, work under way.",
     "info-soft": "Background for info.",
     "in-progress": "A thing in progress: the company's amber (\"first light\"). Marks, not text.",
+    "status-active": "A client or project that is active: the mark beside its status. Same green as success.",
+    "status-paused": "A client or project that is paused: the mark beside its status. Same amber as warning.",
+    "status-done": "A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label.",
     "border": "A hairline around a card or between rows.",
     "divider": "A hairline that works on any surface (Apple).",
     "window-edge": "The edge of a floating window: firmer than a divider.",
@@ -207,6 +210,9 @@ export const tokens = {
         "info": "#496d99",
         "info-soft": "#eef3f9",
         "in-progress": "#d98e1f",
+        "status-active": "#2f7a55",
+        "status-paused": "#9a6700",
+        "status-done": "#9a9ca4",
         "border": "#e6e6ea",
         "divider": "rgb(0 0 0 / 8%)",
         "window-edge": "rgb(0 0 0 / 16%)",
@@ -251,6 +257,9 @@ export const tokens = {
         "info": "#9bb9dc",
         "info-soft": "#202d3e",
         "in-progress": "#f0ae42",
+        "status-active": "#7fc79d",
+        "status-paused": "#e0b04a",
+        "status-done": "#6b6d75",
         "border": "#2c2d32",
         "divider": "rgb(255 255 255 / 7%)",
         "window-edge": "rgb(255 255 255 / 18%)",
@@ -297,6 +306,9 @@ export const tokens = {
         "info": "#496d99",
         "info-soft": "#eef3f9",
         "in-progress": "#d98e1f",
+        "status-active": "#2f7a55",
+        "status-paused": "#9a6700",
+        "status-done": "#9a9ca4",
         "border": "#e6e6ea",
         "divider": "rgb(0 0 0 / 8%)",
         "window-edge": "rgb(0 0 0 / 16%)",
@@ -341,6 +353,9 @@ export const tokens = {
         "info": "#9bb9dc",
         "info-soft": "#202d3e",
         "in-progress": "#f0ae42",
+        "status-active": "#7fc79d",
+        "status-paused": "#e0b04a",
+        "status-done": "#6b6d75",
         "border": "#2c2d32",
         "divider": "rgb(255 255 255 / 7%)",
         "window-edge": "rgb(255 255 255 / 18%)",
@@ -387,6 +402,9 @@ export const tokens = {
         "info": "#496d99",
         "info-soft": "#eef3f9",
         "in-progress": "#d98e1f",
+        "status-active": "#2f7a55",
+        "status-paused": "#9a6700",
+        "status-done": "#9a9ca4",
         "border": "#e6e6ea",
         "divider": "rgb(0 0 0 / 8%)",
         "window-edge": "rgb(0 0 0 / 16%)",
@@ -431,6 +449,9 @@ export const tokens = {
         "info": "#9bb9dc",
         "info-soft": "#202d3e",
         "in-progress": "#f0ae42",
+        "status-active": "#7fc79d",
+        "status-paused": "#e0b04a",
+        "status-done": "#6b6d75",
         "border": "#2c2d32",
         "divider": "rgb(255 255 255 / 7%)",
         "window-edge": "rgb(255 255 255 / 18%)",
@@ -449,6 +470,7 @@ export const tokens = {
   },
   "icons": {
     "set": "lucide",
+    "staticVersion": "1.89.0",
     "size": 14,
     "strokeWidth": 2
   },
@@ -487,6 +509,13 @@ export function colors(theme = 'base', mode = 'light') {
   const found = themes[theme]
   if (!found) throw new Error(`No theme "${theme}" (have ${Object.keys(themes).join(', ')})`)
   return found[mode]
+}
+
+/** The mark color of a client's or project's status: "active" is green, "paused" amber, anything else ("done", "archived") the quiet grey. */
+export function statusColor(status, theme = 'base', mode = 'light') {
+  const c = colors(theme, mode)
+  const key = String(status).toLowerCase()
+  return key === 'active' ? c['status-active'] : key === 'paused' ? c['status-paused'] : c['status-done']
 }
 
 export default tokens

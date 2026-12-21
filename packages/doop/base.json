@@ -266,6 +266,33 @@
       "description": "A thing in progress: the company's amber (\"first light\"). Marks, not text."
     },
     {
+      "name": "--color-status-active",
+      "type": "color",
+      "value": "#2f7a55",
+      "themes": {
+        "dark": "#7fc79d"
+      },
+      "description": "A client or project that is active: the mark beside its status. Same green as success."
+    },
+    {
+      "name": "--color-status-paused",
+      "type": "color",
+      "value": "#9a6700",
+      "themes": {
+        "dark": "#e0b04a"
+      },
+      "description": "A client or project that is paused: the mark beside its status. Same amber as warning."
+    },
+    {
+      "name": "--color-status-done",
+      "type": "color",
+      "value": "#9a9ca4",
+      "themes": {
+        "dark": "#6b6d75"
+      },
+      "description": "A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label."
+    },
+    {
       "name": "--color-border",
       "type": "color",
       "value": "#e6e6ea",
