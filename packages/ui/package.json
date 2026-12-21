@@ -19,12 +19,18 @@
       "style": "./src/ui.css",
       "default": "./src/ui.css"
     },
+    "./shell": {
+      "style": "./src/shell.css",
+      "default": "./src/shell.css"
+    },
+    "./eslint": "./eslint.js",
     "./src": "./src/index.js",
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "eslint.js",
     "README.md"
   ],
   "dependencies": {
@@ -34,6 +40,7 @@
   "peerDependencies": {
     "@radix-ui/react-dropdown-menu": "^2.1.0",
     "@seferdesign/brand": "*",
+    "eslint-plugin-jsx-a11y": "^6.10.0",
     "lucide-react": "*",
     "react": "^18.2.0 || ^19.0.0",
     "react-dom": "^18.2.0 || ^19.0.0"
@@ -44,5 +51,10 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "peerDependenciesMeta": {
+    "eslint-plugin-jsx-a11y": {
+      "optional": true
+    }
   }
 }

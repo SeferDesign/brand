@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { root } from '../scripts/tokens.mjs'
+import { root, roleNames } from '../scripts/tokens.mjs'
 import { PACKAGES } from '../scripts/lib/projects.mjs'
 import { palette, normalizeHex } from '../packages/ui/src/colors.js'
 
@@ -36,10 +36,11 @@ test('the ui package exports files that exist and imports only what it declares'
   const targets = Object.values(ui.exports).flatMap((value) => (typeof value === 'string' ? [value] : Object.values(value)))
   for (const target of targets.filter((t) => !t.includes('*'))) assert.ok(existsSync(join(root, 'packages/ui', target)), `${target} exists`)
   const declared = new Set([...Object.keys(ui.dependencies), ...Object.keys(ui.peerDependencies)])
-  for (const { file, text } of src.filter(({ file }) => /\.jsx?$/.test(file))) {
+  const files = [...src, { file: 'eslint.js', text: read('packages/ui/eslint.js') }]
+  for (const { file, text } of files.filter(({ file }) => /\.jsx?$/.test(file))) {
     for (const [, from, bare] of text.matchAll(/^(?:import|export)\b[^;'"]*?from\s+['"]([^'"]+)['"]|^import\s+['"]([^'"]+)['"]/gm)) {
       const spec = from ?? bare
-      if (spec.startsWith('.')) { assert.ok(existsSync(join(root, 'packages/ui/src', spec)), `${file}: ${spec} exists`); continue }
+      if (spec.startsWith('.')) { assert.ok(existsSync(join(root, 'packages/ui', file === 'eslint.js' ? '' : 'src', spec)), `${file}: ${spec} exists`); continue }
       const name = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0]
       assert.ok(declared.has(name), `${file} imports ${name}, which ui does not declare`)
     }
@@ -86,4 +87,29 @@ test('every control the web package has an Apple twin of is named in both', () =
     assert.match(web, new RegExp(`\\b${webName}\\b`), `web has ${webName}`)
     assert.match(swift, new RegExp(`struct ${swiftName}\\b`), `Apple has ${swiftName}`)
   }
+})
+
+test('the page shell is drawn with roles the brand has, and its classes are the ones apps repeat', () => {
+  const css = read('packages/ui/src/shell.css')
+  const used = new Set([...css.matchAll(/var\(--([a-z-]+)\)/g)].map(([, name]) => name))
+  for (const name of used) assert.ok(roleNames.includes(name) || name === 'row-bg', `--${name} is a brand role (or the row's own --row-bg)`)
+  // A class takes its colors from roles (Tailwind classes), never a literal.
+  assert.doesNotMatch(css.replace(/\/\*[^]*?\*\//g, ''), /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i, 'no literal color in the shell')
+  for (const name of ['page-heading', 'page-description', 'heading-actions', 'section-heading', 'section-note', 'record-form', 'form-field', 'form-field-wide', 'form-label',
+    'form-help', 'form-error', 'form-section', 'form-actions', 'form-select', 'task-list', 'task-row', 'task-title', 'task-meta', 'task-actions', 'hover-actions']) {
+    assert.match(css, new RegExp(`\\.${name}\\b`), `.${name} is in the shell`)
+  }
+  assert.equal(ui.exports['./shell'].default, './src/shell.css')
+  assert.match(read('packages/ui/src/ui.css'), /^@source "\.\/";$/m, 'ui.css has Tailwind scan the controls, so an app needs no @source of its own')
+})
+
+test('the shared a11y lint block names this package\'s form controls, and jsx-a11y is an optional peer', () => {
+  const lint = read('packages/ui/eslint.js')
+  const list = lint.match(/export const controlComponents = \[([^\]]*)\]/)[1].match(/'([^']+)'/g).map((q) => q.slice(1, -1))
+  for (const control of ['Input', 'RichSelect', 'ColorPicker']) assert.ok(list.includes(control), `${control} is a control component`)
+  assert.match(lint, /label-has-associated-control/)
+  assert.match(lint, /no-autofocus/)
+  assert.equal(ui.exports['./eslint'], './eslint.js')
+  assert.ok(ui.files.includes('eslint.js'))
+  assert.equal(ui.peerDependenciesMeta['eslint-plugin-jsx-a11y'].optional, true)
 })

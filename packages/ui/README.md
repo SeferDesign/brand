@@ -12,6 +12,9 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 | `DropdownMenu…`, `DropdownMenuGroups` | `MenuGroups`, `MenuGroup` | Menu parts; the grouped wrapper skips empty groups and never doubles a divider. |
 | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | Layout. |
 | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` | Arrival motion. |
+| `ThemeSwitch` | none | Light, Dark or System, with a Light and a Dark preview. Web only: the cookie and `data-theme` are the web's, and an Apple app keeps its own appearance setting. |
+| `shell.css`: `page-heading`, `section-heading`, `record-form`, `task-list`... | none | The page shell's classes. Web only: SwiftUI has no class names; the roles and sizes behind them are `BrandTheme` and `BrandLayout`. |
+| `@seferdesign/ui/eslint` | none | The shared jsx-a11y lint block. Web only. |
 
 ## Use it
 
@@ -23,8 +26,8 @@ npm install @seferdesign/ui @seferdesign/brand react react-dom @radix-ui/react-d
 @import "tailwindcss";
 @import "@seferdesign/brand/css/pm";
 @import "@seferdesign/brand/tailwind";
-@import "@seferdesign/ui/css";                           /* motion-arrive and motion-fade */
-@source "../node_modules/@seferdesign/ui/src";           /* Tailwind has to see the classes the controls use */
+@import "@seferdesign/ui/css";                           /* motion-arrive and motion-fade, and Tailwind scans the controls' source (an @source of its own) */
+@import "@seferdesign/ui/shell";                         /* the page shell's classes and base rules (below) */
 ```
 
 The package ships its JSX source, with the automatic runtime (no `import React`), so an app's bundler compiles it with the rest: in Next.js add `transpilePackages: ["@seferdesign/ui"]`; Vite and others need nothing. The menu's open and close animations use the `animate-in` classes of `tw-animate-css` (shadcn's), if the app has it; without it the menu simply appears.
@@ -51,6 +54,52 @@ import { ColorPicker, RichSelect, SourceLogo, ColorDot, DropdownMenu, DropdownMe
 ```jsx
 <main className="motion-arrive">{/* its children fade in and rise, one after another, when the site first opens */}</main>
 ```
+
+### Theme switch
+
+The web's light, dark or system choice. The server draws the person's choice from the first paint (a cookie, named for the app), and `ThemeSwitch` sets it:
+
+```jsx
+// app/layout.js (Next.js)
+import { cookies } from "next/headers";
+import { themeCookie, themeOf, themeAttribute } from "@seferdesign/brand";
+
+const choice = themeOf((await cookies()).get(themeCookie("pm"))?.value);   // "light", "dark" or "system"
+<html lang="en" data-theme={themeAttribute(choice)}>                        {/* no attribute for the system's */}
+
+// a settings page (ThemeSwitch is a client component; a server page can render it)
+import { ThemeSwitch } from "@seferdesign/ui";
+<ThemeSwitch app="pm" initial={choice} />                                  {/* previews={false} leaves out the Light and Dark windows */}
+```
+
+`app` is the app's theme in the tokens: it names the cookie (`pm_theme`) and the colors the previews are drawn in. The helpers are in `@seferdesign/brand` (no React), for an app that draws its own switch: `themeCookie(app)`, `themeOf(value)`, `themeAttribute(choice)`, `themeCookieValue(app, choice)` (what to assign to `document.cookie`), `themeOptions`, and `themeSample(mode, theme)`, a theme's roles in one mode as the CSS variables for a `style` prop, so a preview is drawn in that mode whatever the page is in.
+
+### Page shell
+
+`@seferdesign/ui/shell` is the CSS every app's pages repeat, in `@layer base` and `@layer components` (an app's own classes and utilities win), written with `@apply` and the roles so it follows the theme:
+
+| Classes | For |
+| --- | --- |
+| base | `scrollbar-gutter`, the border and outline colors, `body` in `background` and `foreground`, 16 px text fields under 48 rem (iOS does not zoom), reduced motion as a cut |
+| `page-heading` (`h1`), `page-description`, `heading-actions` | A page's title on the left and its actions on the right |
+| `section-heading` (`h2`), `section-note` | A section, one step down |
+| `record-form`, `form-field`, `form-field-wide`, `form-label`, `form-help`, `form-error`, `form-section`, `form-actions`, `form-select` | A form: a label, its control and a line of help under it; two columns from 40 rem |
+| `task-list`, `task-row`, `task-title`, `task-meta`, `task-actions` (`hover-actions`) | A list of rows: what it is on the left, what you can do on the right. `data-priority="urgent\|high"` washes a row, `data-urgency="overdue\|important"` adds an edge, `data-snoozed` dims it, `data-leaving` folds it away |
+
+### Lint
+
+The accessibility rules every app runs, as a flat-config block (needs `eslint-plugin-jsx-a11y`, an optional peer):
+
+```js
+import { a11y } from "@seferdesign/ui/eslint";
+
+export default [
+  // ...
+  a11y({ files: ["web/**/*.{js,jsx,mjs}"], controlComponents: ["FilterSelect", "SettingSelect"] }),   // the app's own form components
+];
+```
+
+It is jsx-a11y's recommended rules with a label around `Input`, `Textarea`, `RichSelect`, `ColorPicker` (and the app's `controlComponents`) counted as associated (`assert: "either"`, `depth: 4`), and `no-autofocus` off for our own components (`ignoreNonDOM`). `rules` sets or turns off others.
 
 `FilterBar` is a plain GET form (the choices live in the address): `<FilterBar action="/tasks" search={{ name: "q" }} active={filtered}>` with `RichSelect`s inside; pass the router's `Link` (`Link={NextLink}`) so Clear is a client navigation.
 
