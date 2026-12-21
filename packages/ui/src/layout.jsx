@@ -3,7 +3,7 @@ import { cn } from './cn.js'
 import { Input } from './input.jsx'
 
 // The small layout pieces every app draws the same way: a hairline, a capsule chip, a strip of chips and the filter bar.
-// SeferUI (Apple) has the same four: Hairline, Chip, GroupStrip, FilterBar.
+// SeferUI (Apple) has the same four: Hairline, Chip, GroupStrip, FilterBar. `PageHeading` is web only (an Apple screen's title is its navigation title).
 
 /**
  * A hairline between two parts of a page, in the brand's divider color (`--divider`, lighter than a border). A line across by default;
@@ -67,5 +67,21 @@ export function FilterBar({ action, clear = action, search, start, end, active =
         {active ? <Link href={clear} className="text-sm text-muted-foreground hover:underline">Clear</Link> : null}
       </div>
     </form>
+  )
+}
+
+/**
+ * The title row every page starts with, in the shell's classes (`shell.css`): the title on the left, what you can do on the right (`children`,
+ * stacked under 40 rem). `detail` sits beside the title, smaller and quieter (a day's date); `description` is a line under it.
+ */
+export function PageHeading({ title, detail, description, children }) {
+  return (
+    <div className="page-heading">
+      <div className="grid gap-1">
+        <h1>{title}{detail ? <span className="ml-2 align-baseline text-base font-medium text-muted-foreground">{detail}</span> : null}</h1>
+        {description ? <p className="page-description">{description}</p> : null}
+      </div>
+      {children ? <div className="heading-actions">{children}</div> : null}
+    </div>
   )
 }

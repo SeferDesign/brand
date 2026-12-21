@@ -103,6 +103,12 @@ Controls that every app builds the same way, so a person who knows one knows the
 - Every list page's filters are one `FilterBar` under its title: an optional leading control, the search, the filters (each only its icon until something is chosen), and a quiet Clear while any is set.
 - Things arrive with `motion-arrive` (web) and `reveal` (Apple), and a pressed button gives a little (`pressFeel`); see design.md for the values.
 
+## Basic components
+
+- **A button, card, alert, badge, table, tabs, empty state, text field or loading mark is the shared one**, never a copy in the app: `Button`, `Card`, `Alert`, `Badge`, `Table`, `Tabs`, `Empty`, `Input` and `Textarea`, `Skeleton` and `Spinner`, `Kbd`, `Toaster` (web, `@seferdesign/ui`). A page opens with `PageHeading`. They are drawn with the roles, so an app's look comes from its theme and never from its own variants.
+- The set is the same in every app, so a variant an app needs (a new button kind, a new alert tone) is added to the shared component, not to the app. On Apple, SwiftUI's own controls are drawn by `BrandTheme`, and a button gives a little under a press (`pressFeel`).
+- A badge is a capsule (it is the quiet kind of chip, for a state or a count); a button gives a little under a press; an alert is `destructive`, `success`, `info` or `warning`, each in its `-soft` background and its own text role.
+
 ## Appearance
 
 - The web's light, dark or system choice is one `ThemeSwitch` (`<ThemeSwitch app="pm" initial={choice} />`) with a small Light and a Dark preview under it, so the choice can be judged before it is made; it sets `data-theme` and the app's cookie (`themeCookie`, `themeOf`; design.md). It has no Apple twin: the cookie and `data-theme` are the web's, and an Apple app keeps its own appearance setting.
