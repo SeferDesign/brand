@@ -5,7 +5,7 @@ description: Bring the Sefer Design Co. projects listed in projects.json up to t
 
 # Brand sync
 
-Rolls the latest release of this repo's npm package (`@seferdesign/brand`) and Swift package (`SeferBrand`) out to every project in `projects.json`, one pull request per project. The mechanical part is `scripts/sync-projects.mjs`; the judgment part is an agent per project.
+Rolls the latest release of this repo's npm packages (`@seferdesign/brand`, and `@seferdesign/ui` where a project uses it) and Swift package (`SeferBrand`, and `SeferUI` where an app links it) out to every project in `projects.json`, one pull request per project. The mechanical part is `scripts/sync-projects.mjs`; the judgment part is an agent per project.
 
 Run this from the brand repo. Never edit the brand repo during a sync: if a project needs a value the tokens lack, stop and report it (see "Stop and report").
 
@@ -32,6 +32,7 @@ git -C <project dir> worktree add <project dir>-brand-sync -b brand-sync/v<versi
 > 1. Run `node <brand repo>/scripts/sync-projects.mjs --only <project> --path <worktree> --apply` (add `--offline` if there is no network). It sets the dependency and runs the project's checks. Its output lists the literal colors and icons still in the code.
 > 2. **If a client is not adopted yet**, adopt it. Web: `npm install @seferdesign/brand@<version>` import `@seferdesign/brand/css/<theme>` and `@seferdesign/brand/tailwind` in place of the project's own copy of those variables, and delete what they replace. Apple: add the Swift package `https://github.com/SeferDesign/brand.git` (up to next major from `<version>`) to the Xcode project, link `SeferBrand` to the app target, apply `.brandTheme(.<theme>)` at the root, and replace the project's own theme type with `BrandTheme`.
 > 3. **Replace literals** the report lists: colors become roles (`--primary`, `bg-muted`, `theme.mutedForeground`), type and radius come from the tokens, and an SF Symbol or other icon set becomes a Lucide icon (see `guidelines/icons.md`). Keep behavior and layout the same; where a literal has no matching role, don't invent one.
+> 3a. **Replace the project's own copy of a shared control** (a color picker, a rich select or menu picker, the grouped menu wrapper, a hairline, chip, group strip, filter bar, the arrival motion) with `@seferdesign/ui` (web) or `SeferUI` (Apple; link the product to the app target), and delete the copy. The list is in `guidelines/interface.md`. Keep behavior the same; if the shared control lacks something the app's copy had, stop and report it.
 > 4. Make sure the project's `AGENTS.md` points at the guidelines (the snippet is in `guidelines/README.md`) and drop any rule it now duplicates.
 > 5. Run the project's checks again (its `verify` list in `projects.json`). For anything that changes how a screen looks, run the app and check light and dark (and phone width where there is a compact layout); take screenshots for your report but don't commit them.
 > 6. Commit on the branch with a clear message ending `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`, push it, and open a pull request whose description says what changed, what was verified and how, and what is left, ending `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Don't merge, tag or publish.

@@ -77,20 +77,28 @@ A look that changes on the web changes on Apple, and the reverse, with the same 
 
 Controls that every app builds the same way, so a person who knows one knows them all. Each has a web and an Apple version, with the same names and the same order of things (see design.md).
 
+**They ship from the brand repo, so an app imports them instead of writing its own:** `@seferdesign/ui` on the web (`npm install @seferdesign/ui`) and the `SeferUI` product of the Swift package on Apple (link it next to `SeferBrand`). The names below are theirs, web first, then Apple. A control an app needs that is not there is added there (one pull request with any role it needs), not built in the app; an app keeps only what is its own (a task row, a launcher).
+
 ## Pickers and dropdowns
 
-- **Where the options have something to show, show it**: a source's logo, a client's color, an account's avatar, an icon. Use the app's rich select (web) and rich menu picker (Apple), not a plain `<select>` or `Picker`. A plain one is fine when there is nothing to add (a number of days).
+- **Where the options have something to show, show it**: a source's logo, a client's color, an account's avatar, an icon. Use the rich select (`RichSelect`, web) and rich menu picker (`RichMenuPicker`, Apple), not a plain `<select>` or `Picker`. The marks are a source's logo (`SourceLogo`), a color dot (`ColorDot`, `.color`) and an avatar (`Avatar`, `.avatar`). A plain one is fine when there is nothing to add (a number of days).
 - A list that drops down from a control is one component; do not build a second kind per page.
 
 ## Menus
 
 - **Every item has an icon**, from Lucide (see icons.md). On Apple the menu has to ask for them (`.menuIcons()` from the brand package; without it a macOS menu shows only titles), and a source's own logo goes in as a plain image.
-- **Group items by what they do**, and let the wrapper draw the line between groups. It skips an empty group and never doubles a divider, so the web and Apple menus stay in step. Do not place a divider by hand.
+- **Group items by what they do**, and let the wrapper draw the line between groups (`DropdownMenuGroups` on the web; `MenuGroups` with a `MenuGroup` for each group on Apple). It skips an empty group and never doubles a divider, so the web and Apple menus stay in step. Do not place a divider by hand.
 
 ## Colors
 
-- Any color field is a color picker: swatches, none, any color, and a hex field. Never a bare text box for a color.
+- Any color field is a color picker (`ColorPicker`, web; `ColorField`, Apple): swatches, none, any color, and a hex field. Never a bare text box for a color.
 - A color a person chose (a client's, a calendar's) is data: draw it as a dot or a wash, not as text, and do not rely on it alone to carry meaning (see accessibility.md).
+
+## Chips, strips and filters
+
+- A chip is a capsule with a hairline outline and small quiet text (`Chip`); what is only a note about a list (a day's birthdays) is a quiet strip of chips above it, not rows in it (`GroupStrip`). A line between two parts of a page is a `Hairline`, in the divider color, never the system's separator.
+- Every list page's filters are one `FilterBar` under its title: an optional leading control, the search, the filters (each only its icon until something is chosen), and a quiet Clear while any is set.
+- Things arrive with `motion-arrive` (web) and `reveal` (Apple), and a pressed button gives a little (`pressFeel`); see design.md for the values.
 
 ## Other systems' text
 
@@ -126,7 +134,7 @@ Part of "done", checked before a change is called finished.
 
 | Platform | Use |
 | --- | --- |
-| Web (React) | `lucide-react` (an optional peer dependency of `@seferdesign/brand`): `import { Bell } from "lucide-react"`. |
+| Web (React) | `lucide-react` (a peer dependency of `@seferdesign/ui`; the brand package itself has no React): `import { Bell } from "lucide-react"`. |
 | Web (anything else), email, WordPress | `lucide-static`: its `icons/<name>.svg` files (`currentColor`, 24 px). |
 | Apple | An asset catalog in the app, with one image set per icon called `lucide-<name>`, built from `lucide-static` (SVG, black, 16 pt, template rendering, vector preserved). The brand package draws them: `Lucide("bell")`, `Label("Title", icon: "bell")`, `Button("Title", icon: "bell") { }`. |
 

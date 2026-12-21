@@ -1,10 +1,10 @@
 name: Release
 
-# A tag like v0.2.0 (made by `npm run release`) publishes the npm package to npmjs.org and creates the GitHub release.
-# The Swift package needs nothing more: SwiftPM reads the tag.
-# The package tarball is always attached to the GitHub release (an app can depend on that URL). It is published to npmjs.org too when
-# the repository secret NPM_TOKEN (an npm automation token for the @seferdesign scope) is set; without it that step is skipped. Once the
-# package exists, npm's "trusted publishing" for this repository and workflow can replace the token.
+# A tag like v0.2.0 (made by `npm run release`) releases everything at once: @seferdesign/brand and @seferdesign/ui (npm) and the SeferBrand
+# and SeferUI products (Swift), which need nothing more because SwiftPM reads the tag. One version, even when only one package changed.
+# The tarballs of both npm packages are always attached to the GitHub release (an app can depend on that URL). They are published to npmjs.org
+# too when the repository secret NPM_TOKEN (an npm automation token for the @seferdesign scope) is set; without it that step is skipped. Once the
+# packages exist, npm's "trusted publishing" for this repository and workflow can replace the token.
 on:
   push:
     tags: ["v*"]
@@ -26,17 +26,22 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm run check
       - run: npm test
-      - name: The tag matches the package version
-        run: test "v$(node -p "require('./packages/npm/package.json').version")" = "${GITHUB_REF_NAME}"
-      - name: Pack the npm package
-        run: npm pack --pack-destination "$RUNNER_TEMP"
-        working-directory: packages/npm
+      - name: The tag matches both package versions
+        run: |
+          test "v$(node -p "require('./packages/npm/package.json').version")" = "${GITHUB_REF_NAME}"
+          test "v$(node -p "require('./packages/ui/package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Pack the npm packages
+        run: |
+          (cd packages/npm && npm pack --pack-destination "$RUNNER_TEMP")
+          (cd packages/ui && npm pack --pack-destination "$RUNNER_TEMP")
       - name: Publish to npmjs.org (only when NPM_TOKEN is set)
         if: env.NPM_TOKEN != ''
-        run: npm publish
-        working-directory: packages/npm
+        run: |
+          # brand first: ui peers on it
+          (cd packages/npm && npm publish)
+          (cd packages/ui && npm publish)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - run: gh release create "${GITHUB_REF_NAME}" --generate-notes --verify-tag "$RUNNER_TEMP"/seferdesign-brand-*.tgz
+      - run: gh release create "${GITHUB_REF_NAME}" --generate-notes --verify-tag "$RUNNER_TEMP"/seferdesign-brand-*.tgz "$RUNNER_TEMP"/seferdesign-ui-*.tgz
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
