@@ -1,6 +1,6 @@
 {
   "name": "@seferdesign/brand",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Sefer Design Co. style: color, type, radius and motion tokens as CSS, Tailwind v4 and JS, shared guidelines, Figma and Doop outputs, plus the logos and app icons.",
   "license": "UNLICENSED",
   "repository": {
