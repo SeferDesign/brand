@@ -58,3 +58,20 @@ private func hex(_ color: Color, dark: Bool) -> String {
 @Test func everyThemeIsListedByName() {
     #expect(BrandTheme.all.map(\.name) == ["base", "pm", "doors"])
 }
+
+@Test func brandReadsTheThemeAnAppSetsAtLaunch() {
+    #expect(Brand.theme.name == "base")
+    Brand.use(.pm)
+    #expect(Brand.theme.name == "pm")
+    #expect(Brand.mutedForeground == BrandTheme.pm.mutedForeground)
+    #expect(Brand.primary == BrandTheme.pm.primary)
+    Brand.use(.base)
+}
+
+@Test func theTouchScaleIsPublic() {
+    #if os(macOS)
+    #expect(BrandFont.scale == 1)
+    #else
+    #expect(BrandFont.scale > 1)
+    #endif
+}

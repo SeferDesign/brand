@@ -245,6 +245,7 @@ function swiftFile() {
 
   return `// ${HEADER}
 import SwiftUI
+import Synchronization
 
 /// The semantic colors of one app, every one following the light and dark appearance. Names match the web's CSS variables (\`--card-foreground\` is \`cardForeground\`).
 /// \`primary\` is the app's accent, as on the web; for the label color use \`foreground\`.
@@ -266,6 +267,21 @@ ${themeNames.map(swiftTheme).join('\n\n')}
     public static let all: [BrandTheme] = [${themeNames.map(camel).map((n) => '.' + n).join(', ')}]
 }
 
+/// The app's theme, for code that is not a view (a menu bar item, a floating panel, a model) or that does not want the environment.
+/// Call \`Brand.use(.pm)\` once when the app starts, then read a role anywhere: \`Brand.mutedForeground\`. A view can still take its theme from
+/// \`@Environment(\\.brandTheme)\`; use one or the other, and give both the same theme.
+public enum Brand {
+    private static let current = Mutex<BrandTheme>(.base)
+
+    /// Sets the theme the rest of this enum reads. Until it is called that is \`BrandTheme.base\`.
+    public static func use(_ theme: BrandTheme) { current.withLock { $0 = theme } }
+
+    /// The theme in use.
+    public static var theme: BrandTheme { current.withLock { $0 } }
+
+${roleNames.map((r) => `    /// ${source.roles[r].use}\n    public static var ${camel(r)}: Color { theme.${camel(r)} }`).join('\n')}
+}
+
 /// The company's own colors (brand-identity.pdf): seferdesign.com, the wordmark, print. Not for an app's chrome.
 public enum BrandCompany {
 ${companyColors}
@@ -281,10 +297,11 @@ ${apps}
 
 /// The app family's type, in SF Pro. iPhone and iPad read from further away and are touched, so they are ${app.touchScale} times larger.
 public enum BrandFont {
+    /// 1 on the Mac, ${app.touchScale} on iPhone and iPad. Multiply a size that sits beside text by it (an icon, a badge, a gap) so it grows with the type.
     #if os(macOS)
-    static let scale: CGFloat = 1
+    public static let scale: CGFloat = 1
     #else
-    static let scale: CGFloat = ${app.touchScale}
+    public static let scale: CGFloat = ${app.touchScale}
     #endif
 
 ${swiftFonts()}

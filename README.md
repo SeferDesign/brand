@@ -69,6 +69,14 @@ Text("Hi").foregroundStyle(theme.mutedForeground)   // follows light and dark
 Text("Hi").font(BrandFont.title)
 ```
 
+Outside a view (a menu bar item, a floating panel, a model), or to avoid an `@Environment` in every view, set the theme once and read it from `Brand`:
+
+```swift
+Brand.use(.pm)                                      // once, when the app starts
+Text("Hi").foregroundStyle(Brand.mutedForeground)   // a role, anywhere
+Lucide("bell", size: 14 * BrandFont.scale)          // sizes beside text grow 1.1x on iPhone and iPad
+```
+
 ### Icons: Lucide
 
 Every app draws its icons from [Lucide](https://lucide.dev), never an SF Symbol. This repo does not carry them; it names the set and each app brings its own: `lucide-react` on the web, and on Apple an asset catalog built from `lucide-static`, drawn by the package's `Lucide("bell")`, `Label("Title", icon: "bell")` and `Button("Title", icon: "bell") { }` (with `.menuIcons()` on a menu). Where each platform gets them and how to use them: [guidelines/icons.md](guidelines/icons.md).
