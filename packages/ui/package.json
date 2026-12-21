@@ -1,6 +1,6 @@
 {
   "name": "@seferdesign/ui",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Sefer Design Co. UI controls for React: color picker, rich select, grouped menus, chips, filter bar and the arrival motion. Styled with the roles of @seferdesign/brand.",
   "license": "UNLICENSED",
   "repository": {
