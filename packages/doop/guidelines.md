@@ -48,6 +48,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 ## Light and dark
 
 - Every screen works in light and dark and follows the system by default. On the web a person's choice goes on `<html data-theme="light|dark">`; none follows the system. Check both before calling a screen done.
+- On the web the choice is a cookie (`themeCookie(app)`, read with `themeOf`) so the server draws the right theme from the first paint, and the switch is `ThemeSwitch` (interface.md).
 - Never pick a color by mode in a view: the role already has a value for each.
 
 ## Type
@@ -59,6 +60,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 
 - One line per row: 40 pt with a pointer, 44 with a finger (`layout.row-height`). Wrap rather than truncate on a phone; controls drop under the title.
 - Radius is 10 (`radius-lg`); `radius-md` (8) and `radius-sm` (6) for smaller things. A panel's corner is the row's corner plus the gap around the rows, so the panel and the highlight inside it are concentric.
+- On the web the page's frame is the shell classes of `@seferdesign/ui/shell`, not each app's own: `page-heading` (title left, actions right), `section-heading`, the form's `record-form` and `form-field`, and `task-list` of `task-row`s. They are drawn with the roles, so they follow the theme.
 - Lines between parts are hairlines in the `border` or `divider` role, one pixel. Do not use a system separator where it paints darker than the card's own border.
 - Chips are capsules. A group gets a quiet strip (`muted`), not a box.
 
@@ -101,6 +103,10 @@ Controls that every app builds the same way, so a person who knows one knows the
 - Every list page's filters are one `FilterBar` under its title: an optional leading control, the search, the filters (each only its icon until something is chosen), and a quiet Clear while any is set.
 - Things arrive with `motion-arrive` (web) and `reveal` (Apple), and a pressed button gives a little (`pressFeel`); see design.md for the values.
 
+## Appearance
+
+- The web's light, dark or system choice is one `ThemeSwitch` (`<ThemeSwitch app="pm" initial={choice} />`) with a small Light and a Dark preview under it, so the choice can be judged before it is made; it sets `data-theme` and the app's cookie (`themeCookie`, `themeOf`; design.md). It has no Apple twin: the cookie and `data-theme` are the web's, and an Apple app keeps its own appearance setting.
+
 ## Other systems' text
 
 - A description pulled from GitHub, ClickUp, Linear or Jira is shown as Markdown, never as raw HTML. A command line prints the source text.
@@ -123,7 +129,7 @@ Part of "done", checked before a change is called finished.
 - **Text reads**: 4.5:1 against its background in light and in dark. `npm test` checks the tokens' own pairs; check any color you add.
 - **Touch targets** are 44 pt. A control smaller than that has padding that makes up the difference.
 - **Motion respects the system's setting** (see design.md). Nothing needs to move to be understood.
-- On the web, `eslint-plugin-jsx-a11y` runs in the app's lint and a finding is fixed, not disabled. A new field component is added to the lint's `controlComponents` so its label is checked.
+- On the web, `eslint-plugin-jsx-a11y` runs in the app's lint, from the shared block (`a11y()` of `@seferdesign/ui/eslint`), and a finding is fixed, not disabled. A new field component is added to the block's `controlComponents` option so its label is checked.
 
 ---
 

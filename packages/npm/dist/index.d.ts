@@ -141,4 +141,17 @@ export const apps: Tokens['apps']
 export function colors(theme?: ThemeName, mode?: Mode): Colors
 /** The mark color of a client's or project's status ("active", "paused", otherwise done). */
 export function statusColor(status: string, theme?: ThemeName, mode?: Mode): string
+/** Light, dark or the system's: the three choices a switch lists, in order. */
+export const themeOptions: readonly [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']]
+export type ThemeChoice = 'light' | 'dark' | 'system'
+/** The cookie that keeps an app's choice in the browser (`themeCookie("pm")` is `pm_theme`; a dash becomes an underscore). */
+export function themeCookie(app: string): string
+/** The choice a cookie value names: `light` or `dark`; anything else, or nothing, is `system`. */
+export function themeOf(value?: string | null): ThemeChoice
+/** What `data-theme` on <html> is for a choice: the theme forced, or `undefined` (no attribute) to follow the system. */
+export function themeAttribute(choice?: string | null): 'light' | 'dark' | undefined
+/** The string to assign to `document.cookie` to keep a choice for a year, or (`system`) to forget it. */
+export function themeCookieValue(app: string, choice: ThemeChoice): string
+/** A theme's roles in one mode as CSS variables (and `color-scheme`), for a `style` prop: what is inside is drawn in that mode whatever the page is in. */
+export function themeSample(mode: Mode, theme?: ThemeName): Record<string, string>
 export default tokens

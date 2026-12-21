@@ -9,5 +9,6 @@ export {
 } from './dropdown-menu.jsx'
 export { Hairline, Chip, GroupStrip, FilterBar } from './layout.jsx'
 export { Input } from './input.jsx'
+export { default as ThemeSwitch, ThemeSample } from './ThemeSwitch.jsx'
 export { palette, normalizeHex } from './colors.js'
 export { cn } from './cn.js'

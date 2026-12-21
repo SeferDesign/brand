@@ -902,4 +902,34 @@ export function statusColor(status, theme = 'base', mode = 'light') {
   return key === 'active' ? c['status-active'] : key === 'paused' ? c['status-paused'] : c['status-done']
 }
 
+/** Light, dark or the system's: the three choices a switch lists, in order. */
+export const themeOptions = [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']]
+
+/** The cookie that keeps an app's choice in the browser, so the server draws the right theme from the first paint: pm's is `pm_theme`. */
+export function themeCookie(app) {
+  return `${String(app).replace(/-/g, '_')}_theme`
+}
+
+/** The choice a cookie value names: `light` or `dark`; anything else (or nothing) is the system's. */
+export function themeOf(value) {
+  return value === 'light' || value === 'dark' ? value : 'system'
+}
+
+/** What `data-theme` on <html> is for a choice: the theme forced, or `undefined` (no attribute) to follow the system. */
+export function themeAttribute(choice) {
+  return themeOf(choice) === 'system' ? undefined : choice
+}
+
+/** The string to assign to `document.cookie` to keep a choice for a year, or (the system's) to forget it. */
+export function themeCookieValue(app, choice) {
+  const name = themeCookie(app)
+  return themeOf(choice) === 'system' ? `${name}=; path=/; max-age=0; samesite=lax` : `${name}=${choice}; path=/; max-age=31536000; samesite=lax`
+}
+
+/** A theme's roles in one mode as CSS variables (and `color-scheme`), for a `style` prop: what is inside is drawn in that mode whatever the page is in (a Light and a Dark preview). */
+export function themeSample(mode, theme = 'base') {
+  if (mode !== 'light' && mode !== 'dark') throw new Error(`Mode must be "light" or "dark", not "${mode}"`)
+  return { colorScheme: mode, ...Object.fromEntries(Object.entries(colors(theme, mode)).map(([role, value]) => [`--${role}`, value])) }
+}
+
 export default tokens

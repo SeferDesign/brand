@@ -3,9 +3,14 @@
 
      @import "@seferdesign/ui/css";
 
+   It also tells Tailwind to scan this package's source (the `@source` below, relative to this file), so the classes the controls use are generated
+   without an `@source` line in the app.
+
    `motion-arrive` on a container: its children (a page's heading, then its lanes) fade in and rise a few pixels, one after another. Put it
    on the page's content when the site first opens, not on every page after (that would feel slow). `motion-fade` is for a single thing that
    appears where it stands (a lane that is opened). Both ease out and finish in under a third of a second. */
+@source "./";
+
 @keyframes motion-rise {
   from { opacity: 0; transform: translateY(var(--motion-rise, 8px)); }
   to { opacity: 1; transform: none; }

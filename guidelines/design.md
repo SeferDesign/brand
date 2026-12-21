@@ -15,6 +15,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 ## Light and dark
 
 - Every screen works in light and dark and follows the system by default. On the web a person's choice goes on `<html data-theme="light|dark">`; none follows the system. Check both before calling a screen done.
+- On the web the choice is a cookie (`themeCookie(app)`, read with `themeOf`) so the server draws the right theme from the first paint, and the switch is `ThemeSwitch` (interface.md).
 - Never pick a color by mode in a view: the role already has a value for each.
 
 ## Type
@@ -26,6 +27,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 
 - One line per row: 40 pt with a pointer, 44 with a finger (`layout.row-height`). Wrap rather than truncate on a phone; controls drop under the title.
 - Radius is 10 (`radius-lg`); `radius-md` (8) and `radius-sm` (6) for smaller things. A panel's corner is the row's corner plus the gap around the rows, so the panel and the highlight inside it are concentric.
+- On the web the page's frame is the shell classes of `@seferdesign/ui/shell`, not each app's own: `page-heading` (title left, actions right), `section-heading`, the form's `record-form` and `form-field`, and `task-list` of `task-row`s. They are drawn with the roles, so they follow the theme.
 - Lines between parts are hairlines in the `border` or `divider` role, one pixel. Do not use a system separator where it paints darker than the card's own border.
 - Chips are capsules. A group gets a quiet strip (`muted`), not a box.
 

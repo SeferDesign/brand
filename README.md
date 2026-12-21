@@ -16,7 +16,7 @@ The company's identity, and the style every Sefer Design Co. product shares: one
 | **Tokens**: colors (light and dark), type, radius, motion, the icon set; the single source of truth | `tokens/tokens.json` |
 | **Guidelines**: how every app looks and behaves ([index](guidelines/README.md)) | `guidelines/` |
 | npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, the `brand` command (an Apple app's Lucide catalog and `AccentColor.colorset`), plus the guidelines, logos and icons (no React) | `packages/npm/` |
-| npm package `@seferdesign/ui`: the shared React controls (color picker, rich select, grouped menus, chips, filter bar, motion) | `packages/ui/` |
+| npm package `@seferdesign/ui`: the shared React controls (color picker, rich select, grouped menus, chips, filter bar, motion, theme switch), the page shell CSS and the jsx-a11y lint block | `packages/ui/` |
 | Swift package, two products: `SeferBrand` (`BrandTheme` colors, fonts, layout, motion, `Lucide` icon views) and `SeferUI` (the same controls for SwiftUI) | `packages/apple/` (its manifest, `Package.swift`, stays at the root: SwiftPM reads it there) |
 | The projects that use the package, and the scripts that release it and roll it out | `projects.json`, `scripts/release.mjs`, `scripts/sync-projects.mjs`, `.claude/skills/brand-sync/` |
 | Figma variables, generated from the tokens | `packages/figma/` |
@@ -44,7 +44,7 @@ npm install https://github.com/SeferDesign/brand/releases/download/v0.1.0/seferd
 @import "@seferdesign/brand/tailwind";  /* bg-primary, text-muted-foreground, bg-company-black, and `dark:` that follows data-theme */
 ```
 
-Light, dark or the system's: set `data-theme="light"` or `"dark"` on `<html>`; none follows the system. Without Tailwind, import the CSS files alone and use the variables (`var(--primary)`). From JS:
+Light, dark or the system's: set `data-theme="light"` or `"dark"` on `<html>`; none follows the system. The cookie that keeps a person's choice (`themeCookie("pm")`, `themeOf`, `themeAttribute`, `themeCookieValue`) and `themeSample(mode, theme)`, a theme's roles in one mode for a Light and Dark preview, are in the package; the switch itself is `ThemeSwitch` in `@seferdesign/ui` (below). Without Tailwind, import the CSS files alone and use the variables (`var(--primary)`). From JS:
 
 ```js
 import { colors, themes, company } from "@seferdesign/brand";
@@ -82,7 +82,7 @@ Lucide("bell", size: 14 * BrandFont.scale)          // sizes beside text grow 1.
 
 ### Shared controls (web: `@seferdesign/ui`, Apple: `SeferUI`)
 
-The controls that [guidelines/interface.md](guidelines/interface.md) says every app builds the same way ship here, so an app imports them instead of writing its own: a color picker (swatches, none, any color, hex), the rich select / rich menu picker with its source-logo, color-dot and avatar marks, the grouped menu wrapper (skips empty groups, never doubles a divider), Hairline, capsule Chip, GroupStrip and FilterBar, and the arrival motion. They are drawn with the roles above, so they follow the app's theme.
+The controls that [guidelines/interface.md](guidelines/interface.md) says every app builds the same way ship here, so an app imports them instead of writing its own: a color picker (swatches, none, any color, hex), the rich select / rich menu picker with its source-logo, color-dot and avatar marks, the grouped menu wrapper (skips empty groups, never doubles a divider), Hairline, capsule Chip, GroupStrip and FilterBar, the arrival motion and the light / dark / system `ThemeSwitch`. The web package also has the page shell's CSS (page and section headings, form fields, a list of task rows: `@seferdesign/ui/shell`) and the shared jsx-a11y lint block (`@seferdesign/ui/eslint`). The controls are drawn with the roles above, so they follow the app's theme.
 
 ```sh
 npm install @seferdesign/ui   # React, Radix and lucide-react are its peer dependencies; @seferdesign/brand itself has no React
@@ -97,7 +97,7 @@ ColorField(hex: $hex)
 RichMenuPicker(selection: $source, options: [.init("github", "GitHub", mark: .source("github")), .init("acme", "Acme", mark: .color(.blue))])
 ```
 
-The web package's names, install and Tailwind setup are in [packages/ui/README.md](packages/ui/README.md); the Apple twin of each control has the same name (`ColorPicker` is `ColorField`, `RichSelect` is `RichMenuPicker`, `DropdownMenuGroups` is `MenuGroups`). On Apple, source logos come from the app's asset catalog (`LogoGitHub`, `LogoClickUp`, `LogoLinear`, `LogoJira`, `LogoBitbucket`), as the Lucide icons do.
+The web package's names, install and Tailwind setup are in [packages/ui/README.md](packages/ui/README.md); the Apple twin of each control has the same name (`ColorPicker` is `ColorField`, `RichSelect` is `RichMenuPicker`, `DropdownMenuGroups` is `MenuGroups`). Three pieces are web only and have no Apple twin: `ThemeSwitch` (the cookie and `data-theme` are the web's; an Apple app keeps its own appearance setting), the shell CSS (class names, where SwiftUI has `BrandTheme` and `BrandLayout`) and the ESLint block. On Apple, source logos come from the app's asset catalog (`LogoGitHub`, `LogoClickUp`, `LogoLinear`, `LogoJira`, `LogoBitbucket`), as the Lucide icons do.
 
 ### Widgets and share extensions
 
