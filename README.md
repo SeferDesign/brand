@@ -33,6 +33,8 @@ An app's `AGENTS.md` points at the [guidelines](guidelines/README.md) instead of
 
 ```sh
 npm install @seferdesign/brand
+# until it is on npmjs.org, the release's tarball:
+npm install https://github.com/SeferDesign/brand/releases/download/v0.1.0/seferdesign-brand-0.1.0.tgz
 ```
 
 ```css
@@ -94,7 +96,7 @@ Edit `tokens/tokens.json` (or a guideline), then `npm run build`. That rewrites 
 
 ### Releasing
 
-One version covers both packages. `npm run release -- <patch|minor|major|1.2.3>` runs the checks and `swift test`, writes the version to `packages/npm/package.json`, commits `Release vX.Y.Z` and tags it; add `--push` to push (or run the `git push origin main vX.Y.Z` it prints). Pushing the tag runs `.github/workflows/release.yml`, which publishes the npm package to [npmjs.org](https://www.npmjs.com/package/@seferdesign/brand) and creates the GitHub release with generated notes. Swift needs nothing more: SwiftPM reads the tag. `--dry-run` shows what it would do. The first release is the version already in `package.json` (`0.1.0`).
+One version covers both packages. `npm run release -- <patch|minor|major|1.2.3>` runs the checks and `swift test`, writes the version to `packages/npm/package.json`, commits `Release vX.Y.Z` and tags it; add `--push` to push (or run the `git push origin main vX.Y.Z` it prints). Pushing the tag runs `.github/workflows/release.yml`, which attaches the npm package's tarball to the GitHub release (generated notes) and, when the repository secret `NPM_TOKEN` is set, publishes it to [npmjs.org](https://www.npmjs.com/package/@seferdesign/brand) too. Swift needs nothing more: SwiftPM reads the tag. `--dry-run` shows what it would do. The first release is the version already in `package.json` (`0.1.0`).
 
 ### Updating the projects
 
