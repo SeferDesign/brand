@@ -37,6 +37,11 @@
   --color-status-active: var(--status-active);
   --color-status-paused: var(--status-paused);
   --color-status-done: var(--status-done);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
   --color-border: var(--border);
   --color-divider: var(--divider);
   --color-window-edge: var(--window-edge);

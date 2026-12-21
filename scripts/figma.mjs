@@ -27,7 +27,6 @@ function data() {
     roles: roleNames.map((r) => [
       r,
       scopes(r),
-      source.roles[r].use,
       rgba(themes[name].light[r]),
       rgba(themes[name].dark[r]),
       name === 'base' || !!source.apps[name].theme?.[r], // false: it is the base's, so the variable aliases it
@@ -46,6 +45,8 @@ function data() {
     company: Object.entries(company.color).map(([k, v]) => [k, rgba(v)]),
     themes: ['base', ...themedApps].map(themeData),
     foundations,
+    // Each role's description, once (it is the same in every theme).
+    uses: Object.fromEntries(roleNames.map((r) => [r, source.roles[r].use])),
   }
 }
 
@@ -124,13 +125,13 @@ const made = {} // made[theme.key][mode][role] = the variable
 for (const theme of D.themes) {
   const slots = themeSlots(theme.name)
   made[theme.key] = { light: {}, dark: {} }
-  for (const [role, scope, use, light, dark, own] of theme.roles) {
+  for (const [role, scope, light, dark, own] of theme.roles) {
     for (const slot of slots) {
       const v = variable(slot.coll, 'color/' + role, 'COLOR')
       if (own) v.setValueForMode(slot.modeId, rgbaOf(slot.mode === 'light' ? light : dark))
       else v.setValueForMode(slot.modeId, { type: 'VARIABLE_ALIAS', id: made[theme.parent][slot.mode][role].id })
       v.scopes = scope
-      v.description = use
+      v.description = D.uses[role]
       syntax(v, 'var(--' + role + ')', 'BrandTheme.' + camel(theme.key) + '.' + camel(role))
       made[theme.key][slot.mode][role] = v
     }

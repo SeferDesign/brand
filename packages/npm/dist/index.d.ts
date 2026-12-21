@@ -68,6 +68,16 @@ export interface Colors {
   "status-paused": string
   /** A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label. */
   "status-done": string
+  /** Chart series 1 (orange): a mark, not text. */
+  "chart-1": string
+  /** Chart series 2 (teal), and a heatmap's ramp. */
+  "chart-2": string
+  /** Chart series 3 (blue). */
+  "chart-3": string
+  /** Chart series 4 (gold). */
+  "chart-4": string
+  /** Chart series 5 (mauve). */
+  "chart-5": string
   /** A hairline around a card or between rows. */
   "border": string
   /** A hairline that works on any surface (Apple). */

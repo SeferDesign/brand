@@ -70,6 +70,16 @@ public struct BrandTheme: Sendable, Equatable {
     public let statusPaused: Color
     /// A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label.
     public let statusDone: Color
+    /// Chart series 1 (orange): a mark, not text.
+    public let chart1: Color
+    /// Chart series 2 (teal), and a heatmap's ramp.
+    public let chart2: Color
+    /// Chart series 3 (blue).
+    public let chart3: Color
+    /// Chart series 4 (gold).
+    public let chart4: Color
+    /// Chart series 5 (mauve).
+    public let chart5: Color
     /// A hairline around a card or between rows.
     public let border: Color
     /// A hairline that works on any surface (Apple).
@@ -97,7 +107,7 @@ public struct BrandTheme: Sendable, Equatable {
     /// The focus ring in the sidebar.
     public let sidebarRing: Color
 
-    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, border: Color, divider: Color, windowEdge: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color) {
+    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, border: Color, divider: Color, windowEdge: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color) {
         self.name = name
         self.background = background
         self.foreground = foreground
@@ -131,6 +141,11 @@ public struct BrandTheme: Sendable, Equatable {
         self.statusActive = statusActive
         self.statusPaused = statusPaused
         self.statusDone = statusDone
+        self.chart1 = chart1
+        self.chart2 = chart2
+        self.chart3 = chart3
+        self.chart4 = chart4
+        self.chart5 = chart5
         self.border = border
         self.divider = divider
         self.windowEdge = windowEdge
@@ -185,6 +200,11 @@ extension BrandTheme {
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
         statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
+        chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
+        chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
+        chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
+        chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -235,6 +255,11 @@ extension BrandTheme {
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
         statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
+        chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
+        chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
+        chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
+        chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -285,6 +310,11 @@ extension BrandTheme {
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
         statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
+        chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
+        chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
+        chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
+        chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -335,6 +365,11 @@ extension BrandTheme {
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
         statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
+        chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
+        chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
+        chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
+        chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -385,6 +420,11 @@ extension BrandTheme {
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
         statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
+        chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
+        chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
+        chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
+        chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -435,6 +475,11 @@ extension BrandTheme {
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
         statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
+        chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
+        chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
+        chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
+        chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -485,6 +530,11 @@ extension BrandTheme {
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
         statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
+        chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
+        chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
+        chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
+        chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -580,6 +630,16 @@ public enum Brand {
     public static var statusPaused: Color { theme.statusPaused }
     /// A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label.
     public static var statusDone: Color { theme.statusDone }
+    /// Chart series 1 (orange): a mark, not text.
+    public static var chart1: Color { theme.chart1 }
+    /// Chart series 2 (teal), and a heatmap's ramp.
+    public static var chart2: Color { theme.chart2 }
+    /// Chart series 3 (blue).
+    public static var chart3: Color { theme.chart3 }
+    /// Chart series 4 (gold).
+    public static var chart4: Color { theme.chart4 }
+    /// Chart series 5 (mauve).
+    public static var chart5: Color { theme.chart5 }
     /// A hairline around a card or between rows.
     public static var border: Color { theme.border }
     /// A hairline that works on any surface (Apple).
