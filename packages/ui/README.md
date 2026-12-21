@@ -12,6 +12,7 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 | `DropdownMenu…`, `DropdownMenuGroups` | `MenuGroups`, `MenuGroup` | Menu parts; the grouped wrapper skips empty groups and never doubles a divider. |
 | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | Layout. |
 | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` | Arrival motion. |
+| `Button`, `Badge`, `Alert`, `Card`, `Empty`, `Table`, `Tabs`, `Textarea`, `Kbd`, `Skeleton`, `Spinner`, `Toaster`, `PageHeading` | none | The basic components every app uses: shadcn-style, in the brand's roles, one set for all apps. Web only: SwiftUI has `Button`, `GroupBox`, `Table`, `TabView`, `ProgressView` and the rest natively, drawn by `BrandTheme`; `PageHeading` is an Apple screen's navigation title. |
 | `ThemeSwitch` | none | Light, Dark or System, with a Light and a Dark preview. Web only: the cookie and `data-theme` are the web's, and an Apple app keeps its own appearance setting. |
 | `shell.css`: `page-heading`, `section-heading`, `record-form`, `task-list`... | none | The page shell's classes. Web only: SwiftUI has no class names; the roles and sizes behind them are `BrandTheme` and `BrandLayout`. |
 | `@seferdesign/ui/eslint` | none | The shared jsx-a11y lint block. Web only. |
@@ -19,7 +20,7 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 ## Use it
 
 ```sh
-npm install @seferdesign/ui @seferdesign/brand react react-dom @radix-ui/react-dropdown-menu lucide-react
+npm install @seferdesign/ui @seferdesign/brand react react-dom lucide-react @radix-ui/react-dropdown-menu @radix-ui/react-slot @radix-ui/react-tabs sonner
 ```
 
 ```css
@@ -53,6 +54,17 @@ import { ColorPicker, RichSelect, SourceLogo, ColorDot, DropdownMenu, DropdownMe
 
 ```jsx
 <main className="motion-arrive">{/* its children fade in and rise, one after another, when the site first opens */}</main>
+```
+
+### Basic components
+
+The pieces every app has, so none writes its own copy: `Button` (`variant`: default, destructive, outline, secondary, ghost, link; `size`: default, sm, lg, icon; `asChild`; it gives a little under a press), `Badge` (a capsule; default, secondary, success, warning, info, danger, destructive, outline, ghost, link), `Alert` with `AlertTitle` and `AlertDescription` (default, destructive, success, info, warning), `Card` and its parts, `Empty` and its parts (a page or list with nothing in it), `Table` and its parts (`numeric-cell` on a `TableHead` aligns it to the end), `Tabs`, `Textarea` (and `Input`), `Kbd`, `Skeleton`, `Spinner` and `Toaster` (mount one at the root; `toast` comes from `sonner`). `PageHeading` is the title row in `shell.css`'s classes (`<PageHeading title="Tasks" description="..."><Button>New</Button></PageHeading>`). Each takes `className`, which wins over its own classes (`cn`), and sets a `data-slot` for styling from outside.
+
+```jsx
+import { Button, Card, CardHeader, CardTitle, CardContent, Badge } from "@seferdesign/ui";
+
+<Card><CardHeader><CardTitle>Retainer <Badge variant="success">On track</Badge></CardTitle></CardHeader>
+  <CardContent><Button size="sm" variant="outline">Open</Button></CardContent></Card>
 ```
 
 ### Theme switch
