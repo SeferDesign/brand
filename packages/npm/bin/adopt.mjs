@@ -268,7 +268,7 @@ export function nextSteps(app) {
     'Replace its SF Symbols and other icons with Lucide (`brand lucide icons.txt --out <Assets.xcassets>/Lucide` for Apple), and `brand accent ' + app + ' --out <Assets.xcassets>` for AccentColor.',
     'Delete the app\'s own copy of a shared control (color picker, rich select, grouped menu, chips) for @seferdesign/ui or SeferUI (--ui).',
     `Call Brand.use(.${theme}) once at launch if code outside a view (a menu bar item, a panel, a model) reads a role.`,
-    'Wire `brand literals` into the app\'s CI and the brandLiterals ESLint block into its lint (the README, "Enforcing it").',
+    'Wire `brand literals` into the app\'s CI and the brandLiterals ESLint block into its lint (`docs/enforcing.md` in the brand repo).',
     `Add the project to projects.json in the brand repo (app "${app}", its clients and checks), so \`npm run sync\` keeps it current.`,
   ]
 }

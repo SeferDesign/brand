@@ -1,5 +1,5 @@
 ## What this is
-- The shared style for every Sefer Design Co. app: one token file, an npm package (`@seferdesign/brand`) and a Swift package (`SeferBrand`) built from it, the shared UI controls (`@seferdesign/ui` for the web, `SeferUI` for Apple), plus shared guidelines, logos and app icons. `README.md` is the map and the usage; this file is the rules for working here.
+- The shared style for every Sefer Design Co. app: one token file, an npm package (`@seferdesign/brand`) and a Swift package (`SeferBrand`) built from it, the shared UI controls (`@seferdesign/ui` for the web, `SeferUI` for Apple), plus shared guidelines, logos and app icons. `README.md` is the map and `docs/` the usage; this file is the rules for working here.
 
 ## Source of truth
 - `tokens/tokens.json` holds every color, size, radius and motion value. Change it, then run `npm run build`; commit the result.
@@ -18,11 +18,11 @@
 - Every text pair in every theme clears 4.5:1; there are no exceptions in the test.
 
 ## Keep both packages in step
-- A token or role added for one platform goes to both, or the README says why not. Web and Apple use the same names (`primary` is the app accent on both).
+- A token or role added for one platform goes to both, or `docs/` says why not. Web and Apple use the same names (`primary` is the app accent on both).
 - The Swift package needs iOS 27 and macOS 27; don't add support for older systems.
 
 ## The shared controls
-- `packages/ui` (`@seferdesign/ui`) and `packages/apple/Sources/SeferUI` (`SeferUI`) are written by hand, not generated. A control goes to both, with the same name and behavior (`guidelines/interface.md` lists them), or the README says why not. An app deletes its own copy when it adopts one.
+- `packages/ui` (`@seferdesign/ui`) and `packages/apple/Sources/SeferUI` (`SeferUI`) are written by hand, not generated. A control goes to both, with the same name and behavior (`guidelines/interface.md` lists them), or `docs/controls.md` says why not. An app deletes its own copy when it adopts one.
 - React, Radix and lucide-react are peer dependencies of `packages/ui` only: `@seferdesign/brand` and `SeferBrand` never import them, and `SeferUI` depends on `SeferBrand` and nothing else. A control takes its colors from roles (Tailwind classes such as `bg-popover`, `BrandTheme` in Swift), never a literal; one that needs a role the tokens lack gets the role added in the same pull request.
 - Nothing app-specific goes in (no `@/` alias, no framework import, no API call, no task or client types): the control takes its data as props. Keep the two packages free of each other's app's names.
 - One tag, one version: a UI-only change still bumps the shared version (`npm run release` writes it to both npm packages).
@@ -39,4 +39,4 @@
 
 ## Public repo
 - Nothing private goes in tracked files: no emails, account ids, hostnames of private systems or secrets.
-- Releases are git tags, cut with `npm run release` (README, "Releasing"; `RELEASING.md` for the npmjs.org setup). The version is the date, `YEAR.MONTH.N`, worked out by the script, never typed. Don't tag, push a tag or publish unless asked. Don't run `npm run sync -- --apply` or `/brand-sync` unless asked: they change other projects.
+- Releases are git tags, cut with `npm run release` (`docs/maintaining.md`, "Releasing"; `RELEASING.md` for the npmjs.org setup). The version is the date, `YEAR.MONTH.N`, worked out by the script, never typed. Don't tag, push a tag or publish unless asked. Don't run `npm run sync -- --apply` or `/brand-sync` unless asked: they change other projects.
