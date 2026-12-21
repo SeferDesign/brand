@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="github-actions app icon, dark, square">
+  <title>github-actions (dark, square)</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".09"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect width="200" height="200"/></clipPath>
+  </defs>
+  <rect width="200" height="200" fill="#1B1C1F"/>
+  <rect width="200" height="200" fill="url(#g)"/>
+  <rect y="176" width="200" height="24" fill="#7C5CBF" clip-path="url(#c)"/>
+  <path d="M59.78 154.03C75.98 154.03 85.58 144.39 85.58 128.31V121.91H60.56V130.15H75.24L75.2 131.05C74.99 139.34 68.84 144.84 59.9 144.84C49.23 144.84 42.55 136.67 42.55 123.1V123.06C42.55 109.77 48.95 101.97 59.61 101.97C66.87 101.97 72 105.66 74.26 112.02L74.38 112.47H85.13L84.96 111.82C82.71 100.91 73.6 92.78 59.57 92.78C42.51 92.78 31.76 104.35 31.76 123.14V123.18C31.76 142.29 42.51 154.03 59.78 154.03Z M89.67 153H99.89V127.94C99.89 121.62 103.66 117.23 109.44 117.23C115.31 117.23 118.67 121.25 118.67 127.94V153H128.89V125.93C128.89 115.43 122.9 108.62 113.55 108.62C107.02 108.62 102.39 111.61 100.13 116.82H99.89V93.81H89.67Z" fill="#FFFFFF"/>
+  <circle cx="142.14" cy="145.86" r="7.14" fill="#D98E1F"/>
+</svg>
