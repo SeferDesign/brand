@@ -223,7 +223,7 @@
     {
       "name": "--color-warning",
       "type": "color",
-      "value": "#9a6700",
+      "value": "#956300",
       "themes": {
         "dark": "#e0b04a"
       },
@@ -277,7 +277,7 @@
     {
       "name": "--color-status-paused",
       "type": "color",
-      "value": "#9a6700",
+      "value": "#956300",
       "themes": {
         "dark": "#e0b04a"
       },

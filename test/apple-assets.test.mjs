@@ -77,7 +77,7 @@ const components = (c) => ['red', 'green', 'blue'].map((k) => Math.round(Number(
 const asHex = (rgb) => '#' + rgb.map((n) => n.toString(16).padStart(2, '0')).join('')
 
 test("AccentColor.colorset is each app's primary, light and dark, to the exact 8-bit value", () => {
-  for (const [app, theme] of [['pm', 'pm'], ['doors', 'doors'], ['biz', 'base'], ['dispatch', 'base']]) {
+  for (const [app, theme] of [['pm', 'pm'], ['doors', 'doors'], ['biz', 'biz'], ['dispatch', 'dispatch'], ['reader', 'reader'], ['github-actions', 'github-actions']]) {
     const { colors } = JSON.parse(accentColorset(app)['AccentColor.colorset/Contents.json'])
     assert.equal(colors.length, 2)
     assert.equal(colors[1].appearances[0].value, 'dark')

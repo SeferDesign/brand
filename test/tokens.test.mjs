@@ -24,16 +24,12 @@ const TEXT = [
   ['danger', 'background'], ['success', 'background'], ['info', 'background'],
 ]
 
-// pm's amber text on its amber wash is 4.40:1 in light mode, just under AA. It is pm's value as shipped, kept so adopting this package changes nothing;
-// darkening `warning` to about #956300 clears it. Remove this entry when that is decided.
-const KNOWN = { 'warning on warning-soft (light)': 4.4 }
-
 for (const name of themeNames) {
   for (const mode of ['light', 'dark']) {
     test(`${name} ${mode}: text is readable`, () => {
       const t = themes[name][mode]
       const bad = TEXT.map(([fg, bg]) => [fg, bg, contrast(t[fg], t[bg])])
-        .filter(([fg, bg, c]) => c < (KNOWN[`${fg} on ${bg} (${mode})`] ?? 4.5) - 0.005)
+        .filter(([fg, bg, c]) => c < 4.5 - 0.005)
       assert.deepEqual(bad.map(([fg, bg, c]) => `${fg} on ${bg} is ${c.toFixed(2)}:1`), [])
     })
   }
