@@ -1,47 +1,77 @@
 name: Release
 
-# A tag like v0.2.0 (made by `npm run release`) releases everything at once: @seferdesign/brand and @seferdesign/ui (npm) and the SeferBrand
-# and SeferUI products (Swift), which need nothing more because SwiftPM reads the tag. One version, even when only one package changed.
-# The tarballs of both npm packages are always attached to the GitHub release (an app can depend on that URL). They are published to npmjs.org
-# too when the repository secret NPM_TOKEN (an npm automation token for the @seferdesign scope) is set; without it that step is skipped. Once the
-# packages exist, npm's "trusted publishing" for this repository and workflow can replace the token.
+# A tag like v2026.12.1 (made by `npm run release`: the first release of December 2026) releases everything at once: @seferdesign/brand and
+# @seferdesign/ui (npm) and the SeferBrand and SeferUI products (Swift), which need nothing but the tag because SwiftPM reads it. One version,
+# even when only one package changed. The one-time setup of npmjs.org (the scope, the first publish, trusted publishing) is in RELEASING.md.
+#
+# npm: both packages are published with provenance. The login is npm's "trusted publishing" (this repository and this workflow file are
+# registered on each package at npmjs.com), so there is no token anywhere: the workflow's own identity (`id-token: write`) is the credential,
+# as in SeferDesign/sdc-build-wp. A version that is already on npmjs.org is skipped, so a failed run can simply be run again.
+# The tarballs of both packages are attached to the GitHub release too (an app can depend on that URL).
 on:
   push:
     tags: ["v*"]
 
 permissions:
   contents: write
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing and provenance
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      - run: npm run check
-      - run: npm test
-      - name: The tag matches both package versions
+      - name: The tag is a calendar version, and both packages carry it
         run: |
+          echo "${GITHUB_REF_NAME}" | grep -Eq '^v20[0-9]{2}\.([1-9]|1[0-2])\.[1-9][0-9]*$' || { echo "::error::${GITHUB_REF_NAME} is not vYEAR.MONTH.N (v2026.12.1): releases are cut with npm run release"; exit 1; }
           test "v$(node -p "require('./packages/npm/package.json').version")" = "${GITHUB_REF_NAME}"
           test "v$(node -p "require('./packages/ui/package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm run check
+      - run: npm test
       - name: Pack the npm packages
         run: |
           (cd packages/npm && npm pack --pack-destination "$RUNNER_TEMP")
           (cd packages/ui && npm pack --pack-destination "$RUNNER_TEMP")
-      - name: Publish to npmjs.org (only when NPM_TOKEN is set)
-        if: env.NPM_TOKEN != ''
+      - name: Publish to npmjs.org
         run: |
-          # brand first: ui peers on it
-          (cd packages/npm && npm publish)
-          (cd packages/ui && npm publish)
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          npm install --global npm@latest # trusted publishing needs npm 11.5.1 or newer
+          version="${GITHUB_REF_NAME#v}"
+          for dir in packages/npm packages/ui; do # brand first: ui peers on it
+            name="$(node -p "require('./$dir/package.json').name")"
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is on npmjs.org already"
+              continue
+            fi
+            (cd "$dir" && npm publish)
+          done
       - run: gh release create "${GITHUB_REF_NAME}" --generate-notes --verify-tag "$RUNNER_TEMP"/seferdesign-brand-*.tgz "$RUNNER_TEMP"/seferdesign-ui-*.tgz
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # What an app does when it takes the Swift package: resolve this tag from GitHub and build both products, the way Xcode will.
+  swift:
+    runs-on: xcode-27 # the package needs Swift tools 6.4 and the macOS 27 SDK, which macos-latest does not have
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - name: A consumer resolves and builds the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          dir="$(mktemp -d)"
+          mkdir -p "$dir/Sources/Consumer"
+          cat > "$dir/Package.swift" <<MANIFEST
+          // swift-tools-version: 6.4
+          import PackageDescription
+          let package = Package(
+              name: "Consumer",
+              platforms: [.macOS(.v27), .iOS(.v27)],
+              dependencies: [.package(url: "https://github.com/${GITHUB_REPOSITORY}.git", exact: "${version}")],
+              targets: [.target(name: "Consumer", dependencies: [.product(name: "SeferBrand", package: "brand"), .product(name: "SeferUI", package: "brand")], path: "Sources/Consumer")]
+          )
+          MANIFEST
+          printf 'import SeferBrand\nimport SeferUI\npublic let theme = BrandTheme.pm\n' > "$dir/Sources/Consumer/Consumer.swift"
+          cd "$dir" && swift build

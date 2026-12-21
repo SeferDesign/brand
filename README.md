@@ -15,10 +15,10 @@ The company's identity, and the style every Sefer Design Co. product shares: one
 | Business card front and back, AI and PDF | `business-cards/` |
 | **Tokens**: colors (light and dark), type, radius, motion, the icon set; the single source of truth | `tokens/tokens.json` |
 | **Guidelines**: how every app looks and behaves ([index](guidelines/README.md)) | `guidelines/` |
-| npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, the `brand` command (an Apple app's Lucide catalog and `AccentColor.colorset`, and `brand literals`, the CI check for color and icon literals), the ESLint rule and Stylelint config that forbid them, plus the guidelines, logos and icons (no React) | `packages/npm/` |
+| npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, the `brand` command (`brand adopt`, which brings an app onto the package in one command; an Apple app's Lucide catalog and `AccentColor.colorset`; and `brand literals`, the CI check for color and icon literals), the ESLint rule and Stylelint config that forbid them, plus the guidelines, logos and icons (no React) | `packages/npm/` |
 | npm package `@seferdesign/ui`: the shared React controls (color picker, rich select, grouped menus, chips, filter bar, motion, theme switch), the page shell CSS and the jsx-a11y lint block | `packages/ui/` |
 | Swift package, two products: `SeferBrand` (`BrandTheme` colors, fonts, layout, motion, `Lucide` icon views) and `SeferUI` (the same controls for SwiftUI) | `packages/apple/` (its manifest, `Package.swift`, stays at the root: SwiftPM reads it there) |
-| The projects that use the package, and the scripts that release it and roll it out | `projects.json`, `scripts/release.mjs`, `scripts/sync-projects.mjs`, `.claude/skills/brand-sync/` |
+| The projects that use the package, and the scripts that release it and roll it out | `projects.json`, `scripts/release.mjs`, `scripts/sync-projects.mjs`, `.claude/skills/brand-sync/`; how a release is made and npmjs.org is set up: [RELEASING.md](RELEASING.md) |
 | Figma variables, generated from the tokens | `packages/figma/` |
 | Doop tokens and a style guide, generated from the tokens and guidelines | `packages/doop/` |
 
@@ -29,6 +29,24 @@ There are two layers. The **base** theme is what every app shares: neutrals, sta
 ## Using it in an app
 
 An app's `AGENTS.md` points at the [guidelines](guidelines/README.md) instead of copying them (the snippet is in the index).
+
+### Adopting it: one command, then a review
+
+```sh
+cd ~/sites/sdc/<app>
+npx @seferdesign/brand adopt <app>          # <app> is its name in the tokens (pm, doors, ...); --ui also takes the shared controls
+# until the first release is on npmjs.org: npx --package <release tarball URL> brand adopt <app> --from <the same URL>
+```
+
+It finds the app's clients itself and does the mechanical part of the two sections below, once and never twice (run it again and it lists what is already there; `--dry-run` shows the plan and changes nothing; it never commits):
+
+| Client | What it does |
+| --- | --- |
+| Web (a Tailwind v4 stylesheet) | `npm install @seferdesign/brand` (in the right workspace; `--ui` adds `@seferdesign/ui`), and the `@import` lines for the theme and the roles after `@import "tailwindcss"` |
+| Apple (an Xcode project) | The Swift package reference in the `.pbxproj`, `SeferBrand` linked to every application target (`--target` names others, such as a widget; `--ui` adds `SeferUI`), `import SeferBrand` in the files that use its symbols, and `.brandTheme(.<app>)` on the root view of each scene |
+| Both | The "Brand and style" section in `AGENTS.md`, the one from the [guidelines index](guidelines/README.md) |
+
+The app's theme must exist in the tokens first (a new app's accent is a decision: [guidelines/brand.md](guidelines/brand.md), "A new app"). What is left for the review is judgment, and the command ends by listing it: the app's own colors, fonts, icons and copies of shared controls giving way to roles, Lucide and `@seferdesign/ui` / `SeferUI`, then wiring `brand literals` into its CI. A widget or share extension is named in the output rather than linked, and a Swift scene whose content ends in an `if` is left for a person. From the brand repo, `npm run adopt -- <app> <dir>` runs the checkout's own copy (the way `/brand-sync` adopts a project).
 
 ### Web (npm, Tailwind v4)
 
@@ -165,10 +183,16 @@ Edit `tokens/tokens.json` (or a guideline), then `npm run build`. That rewrites 
 
 ### Releasing
 
-One tag and one version cover everything: `@seferdesign/brand`, `@seferdesign/ui` and the Swift products `SeferBrand` and `SeferUI`. A change to only one of them (a UI-only fix, say) still bumps the shared version, so "pm is on brand 0.2.0" describes the whole look. `npm run release -- <patch|minor|major|1.2.3>` runs the checks and `swift test`, writes the version to `packages/npm/package.json` and `packages/ui/package.json`, commits `Release vX.Y.Z` and tags it; add `--push` to push (or run the `git push origin main vX.Y.Z` it prints). Pushing the tag runs `.github/workflows/release.yml`, which attaches both npm tarballs to the GitHub release (generated notes) and, when the repository secret `NPM_TOKEN` is set, publishes them to npmjs.org too ([brand](https://www.npmjs.com/package/@seferdesign/brand), then [ui](https://www.npmjs.com/package/@seferdesign/ui)). Swift needs nothing more: SwiftPM reads the tag. `--dry-run` shows what it would do. The first release is the version already in `package.json` (`0.1.0`).
+One tag and one version cover everything: `@seferdesign/brand`, `@seferdesign/ui` and the Swift products `SeferBrand` and `SeferUI`. The version is the date, `YEAR.MONTH.N` (`2026.12.1` is the first release of December 2026; nothing is zero-padded, because npm and SwiftPM read the tag as semver), and a change to only one package (a UI-only fix, say) still gets one, so "pm is on brand 2026.12.2" describes the whole look.
+
+```sh
+npm run release -- --push      # check, test, swift test, write the version, commit "Release vX", tag, push
+```
+
+`--dry-run` shows the version and what stands in the way. Pushing the tag runs `.github/workflows/release.yml`: it publishes both npm packages to [npmjs.org](https://www.npmjs.com/org/seferdesign) (brand, then ui; with provenance; a version already there is skipped, so a failed run can be run again), creates the GitHub release with both tarballs, and builds the Swift products from the tag the way an app does. Swift needs no publishing: SwiftPM reads the tag. [RELEASING.md](RELEASING.md) has the one-time npmjs.org setup (the account, the `@seferdesign` scope, a first publish from a laptop, then trusted publishing, so there is never a token) and what to do when a release fails.
 
 ### Updating the projects
 
-`projects.json` lists the projects that use the package. `npm run sync` reports where each stands and `npm run sync -- --help` shows how to update one (it never commits). To roll a release out to every project, with the code changes and a pull request each, run the `/brand-sync` skill (`.claude/skills/brand-sync/`). A project whose app has no theme in the tokens has to get one (and a release) before it can adopt the package.
+`projects.json` lists the projects that use the package. `npm run sync` reports where each stands and `npm run sync -- --help` shows how to update one (it never commits). To roll a release out to every project, with the code changes and a pull request each, run the `/brand-sync` skill (`.claude/skills/brand-sync/`); it uses `brand adopt` for a project that has not adopted the package yet. A project whose app has no theme in the tokens has to get one (and a release) before it can adopt the package. Every January the year in the version moves, so an app's range (`^2026.12.1`) does too: that is an ordinary sync.
 
 A new app is `apps.<name>` in the tokens plus an icon: the steps are in [guidelines/brand.md](guidelines/brand.md). It then gets `css/<name>.css`, `BrandTheme.<name>` and an entry in the JS themes. [AGENTS.md](AGENTS.md) has the rules for working here.
