@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
 import { execFileSync } from 'node:child_process'
 import { tokens, parseIconList, lucideCatalog, accentColorset, iconsFolder } from './lib.mjs'
+import { KINDS, findLiterals, tally, compareToBaseline, lowerBaseline } from './literals.mjs'
 
 const HELP = `Usage:
   brand lucide <icons.txt> --out <catalog folder> [--lucide-version <x.y.z>] [--source <dir>]
@@ -17,6 +18,13 @@ const HELP = `Usage:
   brand accent <app> --out <Assets.xcassets>
       Writes <Assets.xcassets>/AccentColor.colorset from the app's theme (its "primary", light and dark): what the Mac takes its system
       accent and text caret from. <app> is its name in the brand tokens (pm, doors, ...); an app with no theme yet gets the base's ink.
+  brand literals [dir] [--kind web|apple] [--baseline <file>] [--update] [--list]
+      The check for an app's CI: counts the colors written as values (hex, rgb(), Color(red:), 0xRRGGBB) and the icons from other sets (SF
+      Symbols, react-icons, ...) in the tracked source under [dir] (default: the current folder), and fails when a count is above its
+      baseline. --kind is "web" or "apple" (guessed from package.json or an Xcode project / Package.swift). The baseline is a JSON file
+      (default: <dir>/.brand-literals.json, none = zero is allowed): {"colors": 3}. --update writes it, lowering a number that went down
+      and never raising one; --list shows every literal. A line with "brand-allow" in a comment on it or just above stays out of the
+      count, for a color that is data (a client's color). Where the numbers come from: guidelines/code.md.
 `
 
 function fail(message) { console.error(message); process.exit(1) }
@@ -82,12 +90,60 @@ function accent([app], o) {
   console.log(`AccentColor.colorset for ${app} in ${o.out}${wrote ? '' : ' (already current)'}`)
 }
 
+function guessKind(dir) {
+  const has = (test) => existsSync(dir) && readdirSync(dir).some(test)
+  const apple = has((f) => f.endsWith('.xcodeproj') || f === 'Package.swift')
+  const web = has((f) => f === 'package.json')
+  return apple && !web ? 'apple' : web && !apple ? 'web' : null
+}
+
+function literals([dirArg = '.'], o) {
+  const dir = resolve(dirArg)
+  if (!existsSync(dir) || !statSync(dir).isDirectory()) fail(`${dirArg} is not a folder`)
+  const kind = o.kind ?? guessKind(dir)
+  if (!kind) fail(`Cannot tell if ${dirArg} is a web or an Apple app: pass --kind ${KINDS.join(' or ')}`)
+  if (!KINDS.includes(kind)) fail(`--kind is ${KINDS.join(' or ')}, not "${kind}"`)
+  const file = resolve(o.baseline ?? join(dir, '.brand-literals.json'))
+  let baseline = {}
+  if (existsSync(file)) {
+    try { baseline = JSON.parse(readFileSync(file, 'utf8')) } catch (e) { fail(`${file} is not JSON: ${e.message}`) }
+  } else if (o.baseline && !o.update) fail(`No baseline at ${o.baseline}`)
+
+  let found
+  try { found = findLiterals(dir, kind) } catch (e) { fail(e.message) }
+  const counts = tally(found, kind)
+  const { rows, over } = compareToBaseline(counts, baseline)
+
+  console.log(`brand literals (${kind}, ${dirArg})`)
+  for (const r of rows) console.log(`  ${r.category.padEnd(16)} ${String(r.count).padStart(4)}   baseline ${String(r.allowed).padStart(3)}   ${r.status === 'over' ? `OVER by ${r.count - r.allowed}` : r.status === 'under' ? `under: lower the baseline (brand literals --update)` : 'ok'}`)
+  const shown = o.list ? found : found.filter((f) => over.some((r) => r.category === f.category)).slice(0, 40)
+  if (shown.length) {
+    console.log(o.list ? '' : '\nWhere (a role replaces a color, Lucide an icon: guidelines/design.md, icons.md; a color that is data gets "brand-allow" in a comment):')
+    for (const f of shown) console.log(`  ${f.file}:${f.line}  [${f.category}]  ${f.text}`)
+  }
+  // --update lowers the baseline to the counts (and starts it, where there is none); a number above an existing baseline is not raised.
+  const next = o.update ? lowerBaseline(counts, baseline) : baseline
+  if (o.update) {
+    writeFileSync(file, JSON.stringify(next, null, 2) + '\n')
+    console.log(`\nBaseline written to ${file}`)
+  }
+  const failed = o.update ? compareToBaseline(counts, next).over : over
+  if (failed.length) {
+    console.log(`\nFAILED: ${failed.map((r) => `${r.category} ${r.count} > ${r.allowed}`).join(', ')}. A new literal is a bug: use a role or a Lucide icon; the baseline only goes down.`)
+    process.exit(1)
+  }
+}
+
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { out: { type: 'string' }, source: { type: 'string' }, 'lucide-version': { type: 'string' }, help: { type: 'boolean', short: 'h' } },
+  options: {
+    out: { type: 'string' }, source: { type: 'string' }, 'lucide-version': { type: 'string' }, help: { type: 'boolean', short: 'h' },
+    kind: { type: 'string' }, baseline: { type: 'string' }, update: { type: 'boolean' }, list: { type: 'boolean' },
+  },
 })
 const [command, ...rest] = positionals
 if (values.help || !command) { console.log(HELP); process.exit(command || values.help ? 0 : 2) }
 if (command === 'lucide') lucide(rest, values)
 else if (command === 'accent') accent(rest, values)
+else if (command === 'literals') literals(rest, values)
 else fail(`Unknown command "${command}"\n\n${HELP}`)

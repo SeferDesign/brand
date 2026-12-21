@@ -35,6 +35,8 @@
       "default": "./dist/css/tailwind.css"
     },
     "./tokens.json": "./dist/tokens.json",
+    "./eslint": "./eslint.js",
+    "./stylelint": "./stylelint.js",
     "./images/*": "./images/*",
     "./package.json": "./package.json",
     "./guidelines/*": "./guidelines/*"
@@ -42,6 +44,8 @@
   "files": [
     "dist",
     "bin",
+    "eslint.js",
+    "stylelint.js",
     "guidelines",
     "images/icons/*.svg",
     "images/logo/**/*.svg",

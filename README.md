@@ -15,7 +15,7 @@ The company's identity, and the style every Sefer Design Co. product shares: one
 | Business card front and back, AI and PDF | `business-cards/` |
 | **Tokens**: colors (light and dark), type, radius, motion, the icon set; the single source of truth | `tokens/tokens.json` |
 | **Guidelines**: how every app looks and behaves ([index](guidelines/README.md)) | `guidelines/` |
-| npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, the `brand` command (an Apple app's Lucide catalog and `AccentColor.colorset`), plus the guidelines, logos and icons (no React) | `packages/npm/` |
+| npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, the `brand` command (an Apple app's Lucide catalog and `AccentColor.colorset`, and `brand literals`, the CI check for color and icon literals), the ESLint rule and Stylelint config that forbid them, plus the guidelines, logos and icons (no React) | `packages/npm/` |
 | npm package `@seferdesign/ui`: the shared React controls (color picker, rich select, grouped menus, chips, filter bar, motion, theme switch), the page shell CSS and the jsx-a11y lint block | `packages/ui/` |
 | Swift package, two products: `SeferBrand` (`BrandTheme` colors, fonts, layout, motion, `Lucide` icon views) and `SeferUI` (the same controls for SwiftUI) | `packages/apple/` (its manifest, `Package.swift`, stays at the root: SwiftPM reads it there) |
 | The projects that use the package, and the scripts that release it and roll it out | `projects.json`, `scripts/release.mjs`, `scripts/sync-projects.mjs`, `.claude/skills/brand-sync/` |
@@ -122,6 +122,35 @@ A client's or project's status has three roles, in both packages: `status-active
 ### Icons: Lucide
 
 Every app draws its icons from [Lucide](https://lucide.dev), never an SF Symbol. This repo does not carry them; it names the set and each app brings its own: `lucide-react` on the web (a peer dependency of `@seferdesign/ui`), and on Apple an asset catalog built from `lucide-static`, drawn by the package's `Lucide("bell")`, `Label("Title", icon: "bell")` and `Button("Title", icon: "bell") { }` (with `.menuIcons()` on a menu). Where each platform gets them and how to use them: [guidelines/icons.md](guidelines/icons.md).
+
+### Enforcing it: no literals in an app's CI
+
+"Use roles, never literals" is checked, not hoped for. Three pieces, all in `@seferdesign/brand` (no extra dependency; ESLint and Stylelint are the app's own):
+
+- **ESLint** (JS, JSX, TS): `brand/no-color-literals` reports a hex color (`#fff`, `#1a2b3c`, `#1a2b3c80`) or a color function with numbers (`rgb(0 0 0 / 50%)`, `hsl()`, `oklch()`) in a string or template. `rgb(var(--x))`, `hsl(${h} 50% 50%)` and issue numbers like `#123` pass.
+
+  ```js
+  // eslint.config.js
+  import { brandLiterals } from '@seferdesign/brand/eslint'
+  export default [
+    // ...the app's own blocks
+    brandLiterals({ files: ['web/**/*.{js,jsx,mjs}'], allow: [], ignores: ['web/lib/palette.js'] }),
+  ]
+  ```
+
+  Test files are skipped. A color that is data (a client's color, a palette the user picks from) is allowed one line at a time with `// eslint-disable-next-line brand/no-color-literals -- why`, a whole file of data goes in `ignores`, and a value allowed everywhere goes in `allow`.
+- **Stylelint** (CSS): `extends: ['@seferdesign/brand/stylelint']` forbids hex, named colors and `rgb()`/`hsl()`/`oklch()`. `var(--role)`, `transparent` and `currentcolor` pass.
+- **The count**, for web and Apple: `brand literals` counts the colors written as values (hex, `rgb()`, `Color(red:`, `Color(hex:`, `Color.orange`, `0xRRGGBB`) and the icons from other sets (`systemName:`, `systemImage:`, `react-icons`, ...) in the tracked source, and fails when a number is above its baseline. It is the same count `npm run sync` reports. It is also the Swift check, a script rather than SwiftLint rules, so there is nothing to install: it looks for `Color(red:`, `Color(hex:`, `Color.orange`, hex integers and `Image(systemName:)` / `systemImage:`.
+
+  ```sh
+  npx brand literals web --kind web      # in CI, from the repo root; --kind apple for an Xcode project
+  npx brand literals --update            # first time: writes .brand-literals.json at today's numbers; later: lowers it
+  npx brand literals --list              # every literal, with file and line
+  ```
+
+  The baseline (`.brand-literals.json`, `{"colors": 12}`, default zero) is a ratchet: a new literal fails, a removed one asks for `--update`, and `--update` never raises a number. A line with `brand-allow` in a comment on it (or `no-color-literals`, the ESLint disable) is not counted: say why there, e.g. `// brand-allow: a client's color`.
+
+An app wires them into the lint it already runs, so CI needs no new step: add the block to `eslint.config.js`, and chain the count into the script, e.g. `"lint": "eslint . && brand literals web --kind web"` (and `brand literals apple --kind apple` for the Apple client). A release of this repo carries the new files; an app picks them up with `npm run sync` or `/brand-sync`.
 
 ### Figma and Doop
 
