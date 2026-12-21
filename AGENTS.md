@@ -14,7 +14,7 @@
 
 ## Checks
 - `npm run check` and `npm test` (node:test, includes WCAG contrast of every theme and mode). `swift test` for the Swift package.
-- The one known contrast miss is light `warning` on `warning-soft` (4.4:1), kept to match pm and listed in `test/tokens.test.mjs`.
+- Every text pair in every theme clears 4.5:1; there are no exceptions in the test.
 
 ## Keep both packages in step
 - A token or role added for one platform goes to both, or the README says why not. Web and Apple use the same names (`primary` is the app accent on both).
