@@ -1,0 +1,65 @@
+{
+  "SeferBrand": {
+    "types": [
+      "Brand",
+      "BrandAppIcon",
+      "BrandCompany",
+      "BrandFont",
+      "BrandLayout",
+      "BrandMotion",
+      "BrandTextStyle",
+      "BrandTheme",
+      "Lucide",
+      "Tone"
+    ],
+    "members": [
+      "brandTheme",
+      "menuIcons"
+    ],
+    "inits": {
+      "Button": [
+        "icon"
+      ],
+      "Color": [
+        "dark",
+        "hex",
+        "light"
+      ],
+      "Label": [
+        "icon",
+        "menuIcon"
+      ]
+    }
+  },
+  "SeferUI": {
+    "types": [
+      "Chip",
+      "ColorField",
+      "DropdownShape",
+      "FilterBar",
+      "FlowLayout",
+      "GroupStrip",
+      "Hairline",
+      "HexColor",
+      "MenuGroup",
+      "MenuGroups",
+      "OptionChip",
+      "OptionChipLabel",
+      "QuietButtonStyle",
+      "RichMenuPicker",
+      "SourceLogo"
+    ],
+    "members": [
+      "dropdown",
+      "pop",
+      "pressFeel",
+      "reveal",
+      "softFocus"
+    ],
+    "inits": {
+      "Label": [
+        "source"
+      ]
+    }
+  }
+}

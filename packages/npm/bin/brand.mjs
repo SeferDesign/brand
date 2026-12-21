@@ -1,14 +1,25 @@
 #!/usr/bin/env node
-// `brand`: writes what an Apple app needs from the brand and a package cannot carry. See `brand --help`.
+// `brand`: brings an app onto the brand package (`adopt`), writes what an Apple app needs from it and a package cannot carry (`lucide`, `accent`),
+// and checks an app's source for literals (`literals`). See `brand --help`.
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
 import { execFileSync } from 'node:child_process'
 import { tokens, parseIconList, lucideCatalog, accentColorset, iconsFolder } from './lib.mjs'
+import { adopt, nextSteps } from './adopt.mjs'
 import { KINDS, findLiterals, tally, compareToBaseline, lowerBaseline } from './literals.mjs'
 
 const HELP = `Usage:
+  brand adopt <app> [dir] [--ui] [--only web|apple] [--target <name>]... [--from <npm spec>]... [--no-install] [--dry-run]
+      Brings the app in [dir] (default: the current folder) onto the brand package: the mechanical part, in one command. <app> is its name in
+      the brand tokens (pm, doors, ...). It finds the app's clients itself and, for a Tailwind v4 web app, installs ${'@seferdesign/brand'} and adds
+      the @import lines to its CSS; for an Xcode project, adds the Swift package, links SeferBrand to the application targets, adds
+      "import SeferBrand" to the files that use its symbols and .brandTheme(.<app>) to each scene's root view; and gives AGENTS.md the "Brand and
+      style" section. --ui also takes the shared controls (@seferdesign/ui, SeferUI). --target names the Xcode targets to link (default: every
+      application target; a widget or share extension is named here). --from installs those npm specs (a release tarball) instead of the
+      release; --no-install leaves npm alone; --dry-run changes nothing. It never commits and does nothing twice: run it again and it says what
+      is already there. What it leaves (the app's own colors, icons and controls) is listed at the end.
   brand lucide <icons.txt> --out <catalog folder> [--lucide-version <x.y.z>] [--source <dir>]
       Builds the Lucide asset catalog an Apple app draws with Lucide("<name>"): one image set "lucide-<name>" per icon in the list.
       <icons.txt> is the app's own list: Lucide names separated by spaces or lines, "#" for a comment. "plus-bold" is "plus" with a stroke
@@ -134,16 +145,38 @@ function literals([dirArg = '.'], o) {
   }
 }
 
+function adoptCommand([app, dir = '.'], o) {
+  if (!app) fail(HELP)
+  if (o.only && !['web', 'apple'].includes(o.only)) fail('--only is web or apple')
+  let result
+  try {
+    result = adopt(app, dir, { ui: o.ui, only: o.only, targets: o.target?.flatMap((t) => t.split(',')), from: o.from, install: !o['no-install'], dryRun: o['dry-run'] })
+  } catch (e) { fail(e.message) }
+  const marks = { done: '+', already: '=', skip: '-', manual: '>' }
+  console.log(`\nbrand adopt ${app}${o['dry-run'] ? ' (dry run: nothing changed)' : ''}`)
+  for (const { tag, text } of result.lines) console.log(`  ${marks[tag] ?? ' '} ${text}`)
+  if (result.problems.length) {
+    console.log('\nNeeds a person:')
+    for (const p of result.problems) console.log(`  ! ${p}`)
+  }
+  console.log('\nNext, by hand:')
+  nextSteps(app).forEach((s, i) => console.log(`  ${i + 1}. ${s}`))
+  if (result.problems.length) process.exit(1)
+}
+
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
+    ui: { type: 'boolean' }, only: { type: 'string' }, target: { type: 'string', multiple: true }, from: { type: 'string', multiple: true },
+    'no-install': { type: 'boolean' }, 'dry-run': { type: 'boolean' },
     out: { type: 'string' }, source: { type: 'string' }, 'lucide-version': { type: 'string' }, help: { type: 'boolean', short: 'h' },
     kind: { type: 'string' }, baseline: { type: 'string' }, update: { type: 'boolean' }, list: { type: 'boolean' },
   },
 })
 const [command, ...rest] = positionals
 if (values.help || !command) { console.log(HELP); process.exit(command || values.help ? 0 : 2) }
-if (command === 'lucide') lucide(rest, values)
+if (command === 'adopt') adoptCommand(rest, values)
+else if (command === 'lucide') lucide(rest, values)
 else if (command === 'accent') accent(rest, values)
 else if (command === 'literals') literals(rest, values)
 else fail(`Unknown command "${command}"\n\n${HELP}`)

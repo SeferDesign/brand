@@ -9,7 +9,7 @@
 
 ## Layout
 - The brand (`tokens/`, `guidelines/`, `images/`, business cards) and the build (`scripts/`, `test/`) are at the root. Each output is a folder in `packages/`: `npm`, `ui`, `apple`, `figma`, `doop`. Only `Package.swift` stays at the root, because SwiftPM reads a remote package's manifest there; it points into `packages/apple`.
-- `packages/npm/bin/` (the `brand` command: Lucide catalog, AccentColor) is written by hand; its logic is in `bin/lib.mjs` and tested in `test/apple-assets.test.mjs`. It reads only `dist/tokens.json`, so a token it needs goes through `npm run build`.
+- `packages/npm/bin/` (the `brand` command: `adopt`, the Lucide catalog, AccentColor, `literals`) is written by hand; the catalog's logic is in `bin/lib.mjs` (tested in `test/apple-assets.test.mjs`), `adopt` is `bin/adopt.mjs` with `bin/xcode.mjs` (the `.pbxproj`) and `bin/swift.mjs` (Swift source), tested in `test/adopt.test.mjs`. They read only `dist/tokens.json` and `dist/swift-symbols.json` (generated from the Swift sources, so which symbols need `import SeferBrand` cannot drift), so a token or public Swift symbol it needs goes through `npm run build`. Nothing in `bin/` imports outside Node, because it runs from an app's `npx`.
 - `packages/npm/bin/literals.mjs` is the one definition of a literal (a color value, an icon from another set): `brand literals` (apps' CI), `scripts/sync-projects.mjs` and the ESLint rule (`packages/npm/eslint.js`) all read it, and `packages/npm/stylelint.js` forbids the same in CSS. Change a pattern there and in `test/literals.test.mjs`, never in a second copy. These files import nothing outside Node, and ESLint and Stylelint stay the app's own (no dependency).
 - `packages/npm` ships files from the root (guidelines, logos, icons) by copying them in on `prepack` (`scripts/pack-assets.mjs`); the copies are git-ignored.
 
@@ -28,7 +28,7 @@
 - One tag, one version: a UI-only change still bumps the shared version (`npm run release` writes it to both npm packages).
 
 ## Projects that use this
-- `projects.json` lists them; `scripts/sync-projects.mjs` and the `/brand-sync` skill (`.claude/skills/brand-sync/`) roll a release out. Add a project there when it adopts the package. A sync never edits this repo: a missing token or a new app theme is changed here, released, and then synced.
+- `projects.json` lists them; `scripts/sync-projects.mjs` and the `/brand-sync` skill (`.claude/skills/brand-sync/`) roll a release out. Add a project there when it adopts the package. A sync never edits this repo: a missing token or a new app theme is changed here, released, and then synced. `brand adopt` (`npm run adopt -- <app> <dir>`) does the mechanical first adoption of a project; it writes only to that project.
 
 ## Icons
 - Lucide only, never an SF Symbol (`guidelines/icons.md`). This repo does not carry the icons; `tokens.json` only names the set, and each app brings its own. Don't add icon files here.
@@ -39,4 +39,4 @@
 
 ## Public repo
 - Nothing private goes in tracked files: no emails, account ids, hostnames of private systems or secrets.
-- Releases are git tags, cut with `npm run release` (README, "Releasing"). Don't tag, push a tag or publish unless asked. Don't run `npm run sync -- --apply` or `/brand-sync` unless asked: they change other projects.
+- Releases are git tags, cut with `npm run release` (README, "Releasing"; `RELEASING.md` for the npmjs.org setup). The version is the date, `YEAR.MONTH.N`, worked out by the script, never typed. Don't tag, push a tag or publish unless asked. Don't run `npm run sync -- --apply` or `/brand-sync` unless asked: they change other projects.

@@ -23,4 +23,4 @@ Files: `images/logo/wordmark/` (SVG, PNG, EPS, DST for embroidery) and `images/l
 1. Choose its strip color. It has to read on graphite and on paper, and be clearly not another app's.
 2. Make its icon from an existing one (`images/icons/apple/<app>/Icon.icon`), then add `apps.<name>` to `tokens/tokens.json` with that color as `icon`.
 3. Give it a `theme` (the roles it changes, light and dark: usually `primary`, `primary-foreground`, `accent-soft`, `sidebar-primary`, `sidebar-primary-foreground`) and run `npm run build`. `npm test` checks that its text is readable.
-4. The build adds `css/<name>.css` and a `<name>` theme to the npm package, and `BrandTheme.<name>` to the Swift package. The app then imports them (README, "Using it in an app").
+4. The build adds `css/<name>.css` and a `<name>` theme to the npm package, and `BrandTheme.<name>` to the Swift package. Release (`RELEASING.md`), then run `npx @seferdesign/brand adopt <name>` in the app: it adds the dependency, the imports, the Swift package, `.brandTheme(.<name>)` and the `AGENTS.md` section, and lists what is left to review (README, "Adopting it").

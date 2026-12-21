@@ -10,7 +10,8 @@
 // it before a release), --no-verify, --no-resolve (do not run xcodebuild -resolvePackageDependencies), --allow-dirty, --offline.
 //
 // --apply changes dependency files only (package.json and its lockfile, the Xcode project and Package.resolved). It never
-// commits, and it cannot adopt the package into a project that does not use it yet: that is the /brand-sync skill's job.
+// commits, and it cannot adopt the package into a project that does not use it yet: that is `npm run adopt` (the `brand adopt` command),
+// which the /brand-sync skill runs.
 import { readFileSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -98,7 +99,7 @@ function applyClient(info, cname) {
   const c = project.clients[cname]
   const cdir = join(info.dir, c.dir)
   const state = info.clients[cname]
-  if (!state.current) return { ok: false, note: 'not adopted yet: adding the package to a project is the /brand-sync skill\'s step' }
+  if (!state.current) return { ok: false, note: 'not adopted yet: `npm run adopt -- <app> <project dir>` does the mechanical part (the /brand-sync skill runs it)' }
 
   if (c.kind === 'npm') {
     const installIn = info.dir

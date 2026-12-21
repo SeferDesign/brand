@@ -25,23 +25,31 @@ export function compare(a, b) {
   for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]
   return 0
 }
-export function bump(current, how) {
-  if (isVersion(how)) return how
-  const [major, minor, patch] = parts(current)
-  if (how === 'major') return `${major + 1}.0.0`
-  if (how === 'minor') return `${major}.${minor + 1}.0`
-  if (how === 'patch') return `${major}.${minor}.${patch + 1}`
-  throw new Error(`"${how}" is not patch, minor, major or a version like 1.2.3`)
+
+/**
+ * A release is a calendar version, `YEAR.MONTH.N`: `2026.12.3` is the third release of December 2026. N counts from 1 within the month. The
+ * numbers are not zero-padded (`2026.1.1`, not `2026.01.001`) because npm and SwiftPM both read the tag as semver, which has no leading zeros.
+ */
+export const CALVER = /^20\d\d\.(?:[1-9]|1[0-2])\.[1-9]\d*$/
+export const isCalVer = (v) => CALVER.test(v)
+
+/** The version the next release gets, given the versions already released: one more than the month's last, or 1 in a new month. */
+export function nextVersion(released, now = new Date()) {
+  const [year, month] = [now.getFullYear(), now.getMonth() + 1]
+  const taken = released.filter(isCalVer).map(parts).filter(([y, m]) => y === year && m === month).map((p) => p[2])
+  return `${year}.${month}.${Math.max(0, ...taken) + 1}`
 }
 
 const git = (args, cwd = root) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
 
-/** The newest release tag (`v1.2.3`) of this repo, as `1.2.3`, or null before the first release. */
-export function latestRelease({ fetch = true } = {}) {
+/** Every release tag (`v2026.12.1`) of this repo, as `2026.12.1`, oldest first. */
+export function releases({ fetch = true } = {}) {
   if (fetch) { try { git(['fetch', '--tags', '--quiet']) } catch { /* offline, or no remote: use the tags we have */ } }
-  const tags = git(['tag', '--list', 'v*']).split('\n').map((t) => t.replace(/^v/, '')).filter(isVersion)
-  return tags.sort(compare).at(-1) ?? null
+  return git(['tag', '--list', 'v*']).split('\n').map((t) => t.replace(/^v/, '')).filter(isVersion).sort(compare)
 }
+
+/** The newest release tag of this repo, as a version, or null before the first release. */
+export const latestRelease = (options) => releases(options).at(-1) ?? null
 
 /** The version in packages/npm/package.json: the one a release reads (packages/ui/package.json is written to match, and a test keeps them equal). */
 export const packageVersion = () => JSON.parse(readFileSync(join(root, 'packages/npm/package.json'), 'utf8')).version
@@ -54,27 +62,7 @@ export function npmRange(packageJsonText, name = PACKAGE) {
   return pkg.dependencies?.[name] ?? pkg.devDependencies?.[name] ?? pkg.peerDependencies?.[name] ?? null
 }
 
-const REF_BLOCK = /(\t\t\w+ \/\* XCRemoteSwiftPackageReference "[^"]+" \*\/ = \{\n)([\s\S]*?)(\n\t\t\};)/g
-const BRAND_URL = /repositoryURL = "[^"]*github\.com[/:]SeferDesign\/brand(\.git)?"/i
-
-/** How an Xcode project asks for the SeferBrand package: `{ kind, version }`, or null when it does not. */
-export function xcodeRef(pbxproj) {
-  for (const [, , body] of pbxproj.matchAll(REF_BLOCK)) {
-    if (!BRAND_URL.test(body)) continue
-    return { kind: /kind = (\w+);/.exec(body)?.[1] ?? null, version: /minimumVersion = ([\d.]+);/.exec(body)?.[1] ?? null }
-  }
-  return null
-}
-
-/** The project file with the brand package's `minimumVersion` set. Anything else about the reference is left alone. */
-export function setXcodeRef(pbxproj, version) {
-  let changed = false
-  const out = pbxproj.replace(REF_BLOCK, (all, head, body, tail) => {
-    if (!BRAND_URL.test(body) || !/minimumVersion = [\d.]+;/.test(body)) return all
-    changed = true
-    return head + body.replace(/minimumVersion = [\d.]+;/, `minimumVersion = ${version};`) + tail
-  })
-  return changed ? out : null
-}
+// Reading and editing an Xcode project's reference to the package is shared with `brand adopt` (it ships in the npm package).
+export { xcodeRef, setXcodeRef } from '../../packages/npm/bin/xcode.mjs'
 
 export const exists = existsSync

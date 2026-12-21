@@ -378,6 +378,50 @@ ${swiftMotion()}
 `
 }
 
+// ---------------------------------------------------------------- what the Swift products declare
+
+/**
+ * What each Swift product (SeferBrand, SeferUI) puts in an app's namespace, read from its public declarations: its types, the methods it adds to
+ * SwiftUI's own types (`.brandTheme(`), and the labelled initializers it adds to them (`Label(_, icon:)`). `brand adopt` reads it to know which
+ * files need `import SeferBrand`, so the list cannot drift from the package.
+ */
+function swiftSymbols() {
+  const out = {}
+  const modules = ['SeferBrand', 'SeferUI']
+  const sources = Object.fromEntries(modules.map((m) => {
+    const dir = join(root, 'packages/apple/Sources', m)
+    return [m, readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.swift')).sort().map((f) => readFileSync(join(dir, f), 'utf8'))]
+  }))
+  const declared = new Set()
+  const TYPE = /^((?:(?:public|internal|private|fileprivate|nonisolated|final)\s+)*)(?:struct|enum|class|protocol|actor|typealias)\s+(\w+)/gm
+  for (const text of Object.values(sources).flat()) for (const m of text.matchAll(TYPE)) declared.add(m[2])
+  for (const module of modules) {
+    const types = new Set()
+    const members = new Set()
+    const inits = {}
+    for (const text of sources[module]) {
+      for (const m of text.matchAll(TYPE)) if (/\bpublic\b/.test(m[1])) types.add(m[2])
+      let extended = null
+      for (const line of text.split('\n')) {
+        const ext = /^extension\s+([\w.]+)/.exec(line)
+        if (ext) extended = ext[1]
+        else if (/^\S/.test(line)) extended = null
+        if (!extended || declared.has(extended)) continue // SwiftUI's and Foundation's own types, not ours
+        const fn = /^\s+public\s+(?:nonisolated\s+)?func\s+(\w+)/.exec(line)
+        if (fn) members.add(fn[1])
+        const init = /^\s+public\s+init\??\(([^)]*)/.exec(line)
+        if (init) {
+          const labels = [...init[1].matchAll(/(?:^|,)\s*(?:(\w+)\s+\w+|(\w+))\s*:/g)].map((x) => x[1] ?? x[2]).filter((l) => l !== '_')
+          // a label every initializer has (`action`, `role`) says nothing; `icon`, `light`, `source` do
+          inits[extended] = [...new Set([...(inits[extended] ?? []), ...labels.filter((l) => !['action', 'role', 'content'].includes(l))])].sort()
+        }
+      }
+    }
+    out[module] = { types: [...types].sort(), members: [...members].sort(), inits: Object.fromEntries(Object.entries(inits).sort()) }
+  }
+  return JSON.stringify(out, null, 2) + '\n'
+}
+
 // ---------------------------------------------------------------- writing
 
 const outputs = {
@@ -387,6 +431,7 @@ const outputs = {
   'packages/npm/dist/index.js': indexJs(),
   'packages/npm/dist/index.d.ts': indexDts(),
   'packages/npm/dist/tokens.json': JSON.stringify(data, null, 2) + '\n',
+  'packages/npm/dist/swift-symbols.json': swiftSymbols(),
   'packages/apple/Sources/SeferBrand/Generated/BrandTokens.swift': swiftFile(),
   ...figmaOutputs(),
   ...doopOutputs(),
