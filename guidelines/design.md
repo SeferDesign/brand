@@ -18,6 +18,10 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 - On the web the choice is a cookie (`themeCookie(app)`, read with `themeOf`) so the server draws the right theme from the first paint, and the switch is `ThemeSwitch` (interface.md).
 - Never pick a color by mode in a view: the role already has a value for each.
 
+## Charts
+
+- A chart's series take `chart-1` to `chart-5` in order (orange, teal, blue, gold, mauve); money in and out and a goal use `success`, `danger` and `muted-foreground`, and grid and axis use `border` and `muted-foreground`. Never a literal. The colors are marks, not text, and never the only thing that tells series apart: label them.
+
 ## Type
 
 - **Apps use the system face** (SF Pro) at 14 pt text, 12.5 small, 11.5 tiny, 28 for a page title, a medium weight for a row's title. The company's Inter is for seferdesign.com and print only.

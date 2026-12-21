@@ -54,6 +54,11 @@
   --status-active: #2f7a55;
   --status-paused: #956300;
   --status-done: #9a9ca4;
+  --chart-1: #d18b58;
+  --chart-2: #419f95;
+  --chart-3: #547fa8;
+  --chart-4: #c4a044;
+  --chart-5: #aa76ac;
   --border: #e6e6ea;
   --divider: rgb(0 0 0 / 8%);
   --window-edge: rgb(0 0 0 / 16%);
@@ -105,6 +110,11 @@
     --status-active: #7fc79d;
     --status-paused: #e0b04a;
     --status-done: #6b6d75;
+    --chart-1: #dba071;
+    --chart-2: #6dbbb0;
+    --chart-3: #7da3cb;
+    --chart-4: #d5bb65;
+    --chart-5: #c390c5;
     --border: #2c2d32;
     --divider: rgb(255 255 255 / 7%);
     --window-edge: rgb(255 255 255 / 18%);
@@ -155,6 +165,11 @@
   --status-active: #7fc79d;
   --status-paused: #e0b04a;
   --status-done: #6b6d75;
+  --chart-1: #dba071;
+  --chart-2: #6dbbb0;
+  --chart-3: #7da3cb;
+  --chart-4: #d5bb65;
+  --chart-5: #c390c5;
   --border: #2c2d32;
   --divider: rgb(255 255 255 / 7%);
   --window-edge: rgb(255 255 255 / 18%);

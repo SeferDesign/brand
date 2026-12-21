@@ -293,6 +293,51 @@
       "description": "A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label."
     },
     {
+      "name": "--color-chart-1",
+      "type": "color",
+      "value": "#d18b58",
+      "themes": {
+        "dark": "#dba071"
+      },
+      "description": "Chart series 1 (orange): a mark, not text."
+    },
+    {
+      "name": "--color-chart-2",
+      "type": "color",
+      "value": "#419f95",
+      "themes": {
+        "dark": "#6dbbb0"
+      },
+      "description": "Chart series 2 (teal), and a heatmap's ramp."
+    },
+    {
+      "name": "--color-chart-3",
+      "type": "color",
+      "value": "#547fa8",
+      "themes": {
+        "dark": "#7da3cb"
+      },
+      "description": "Chart series 3 (blue)."
+    },
+    {
+      "name": "--color-chart-4",
+      "type": "color",
+      "value": "#c4a044",
+      "themes": {
+        "dark": "#d5bb65"
+      },
+      "description": "Chart series 4 (gold)."
+    },
+    {
+      "name": "--color-chart-5",
+      "type": "color",
+      "value": "#aa76ac",
+      "themes": {
+        "dark": "#c390c5"
+      },
+      "description": "Chart series 5 (mauve)."
+    },
+    {
       "name": "--color-border",
       "type": "color",
       "value": "#e6e6ea",
