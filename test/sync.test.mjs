@@ -84,7 +84,7 @@ test('the release workflow publishes both npm packages (brand first), skips what
   assert.match(workflow, /npm publish/)
   assert.ok(workflow.indexOf('packages/npm packages/ui') > 0, 'brand is published before ui, which peers on it')
   assert.match(workflow, /npm view "\$name@\$version"/, 'a version that is on npmjs.org already is skipped, so a failed run can be run again')
-  assert.match(workflow, /NPM_TOKEN/, 'the token covers the first publish, before trusted publishing can be set up')
+  assert.doesNotMatch(workflow, /NPM_TOKEN|NODE_AUTH_TOKEN/, 'trusted publishing: no token is stored anywhere')
   assert.match(workflow, /v20\[0-9\]\{2\}/, 'a tag that is not a calendar version does not release')
   assert.match(workflow, /swift build/, 'a consumer package resolves the tag and builds both products')
   assert.ok(existsSync(join(root, 'RELEASING.md')), 'the npmjs.org setup is written down')

@@ -189,7 +189,7 @@ One tag and one version cover everything: `@seferdesign/brand`, `@seferdesign/ui
 npm run release -- --push      # check, test, swift test, write the version, commit "Release vX", tag, push
 ```
 
-`--dry-run` shows the version and what stands in the way. Pushing the tag runs `.github/workflows/release.yml`: it publishes both npm packages to [npmjs.org](https://www.npmjs.com/org/seferdesign) (brand, then ui; with provenance; a version already there is skipped, so a failed run can be run again), creates the GitHub release with both tarballs, and builds the Swift products from the tag the way an app does. Swift needs no publishing: SwiftPM reads the tag. [RELEASING.md](RELEASING.md) has the one-time npmjs.org setup (the account, the `@seferdesign` scope, the first publish, then trusted publishing in place of a token) and what to do when a release fails.
+`--dry-run` shows the version and what stands in the way. Pushing the tag runs `.github/workflows/release.yml`: it publishes both npm packages to [npmjs.org](https://www.npmjs.com/org/seferdesign) (brand, then ui; with provenance; a version already there is skipped, so a failed run can be run again), creates the GitHub release with both tarballs, and builds the Swift products from the tag the way an app does. Swift needs no publishing: SwiftPM reads the tag. [RELEASING.md](RELEASING.md) has the one-time npmjs.org setup (the account, the `@seferdesign` scope, a first publish from a laptop, then trusted publishing, so there is never a token) and what to do when a release fails.
 
 ### Updating the projects
 

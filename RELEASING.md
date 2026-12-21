@@ -33,7 +33,7 @@ Swift needs no publishing: SwiftPM reads the tag from the public repository. The
 
 ## One-time setup: npmjs.org
 
-Do this once, before the first calendar release. Nothing here is in the repo, because it lives on npmjs.com and GitHub, and the token below never goes in a file or a chat.
+Do this once, before the first calendar release. It is the same setup as `sdc-build-wp`: no token anywhere. The workflow signs in to npm with its own identity (npm calls this *trusted publishing*), which npm is told to accept on each package's settings page.
 
 ### 1. An account, with two-factor on
 
@@ -45,25 +45,21 @@ A scope is an organization on npm. On npmjs.com choose *Add Organization* from y
 
 First check that the name is free: `npm view @seferdesign/brand` should say 404, and the organization name must be available. If `seferdesign` is taken, stop: every import in every app uses that scope, and the choice of another is a decision for the whole brand.
 
-### 3. A token for the first publish
+### 3. The first publish, from your laptop
 
-Trusted publishing (step 5) can only be set up on a package that already exists, so the first release uses a token:
-
-1. npmjs.com → profile → *Access Tokens* → *Generate New Token* → **Granular Access Token**.
-2. Name it `brand release (first publish)`, expiry **7 days**, allowed IPs empty.
-3. *Packages and scopes*: **Read and write**, select the **@seferdesign** scope (a new package is covered because the scope is).
-4. Tick *Bypass two-factor authentication* (CI cannot type a code) and generate. Copy the token once; npm will not show it again.
-5. On GitHub: repository *Settings → Secrets and variables → Actions → New repository secret*, name **`NPM_TOKEN`**, paste the token.
-
-### 4. The first release
+Trusted publishing is switched on in a package's settings, and a package has settings only once it exists, so each package needs one publish by hand. Use a release that is already tagged, so no new version is spent:
 
 ```sh
-npm run release -- --push
+npm login                              # opens the browser; asks for your two-factor code
+git checkout v0.2.6                    # any existing release
+(cd packages/npm && npm publish --access public --provenance=false)
+(cd packages/ui  && npm publish --access public --provenance=false)
+git checkout main
 ```
 
-Watch the *Release* run on the repository's Actions tab. When it is green, `npm view @seferdesign/brand version` and `npm view @seferdesign/ui version` both print the version, and the GitHub release lists the tarballs.
+`--provenance=false` is because provenance can only be signed by CI (the packages ask for it, since the workflow publishes them); the CI releases carry it. If npmjs.com lets you set up a trusted publisher on a package that does not exist yet, skip this step.
 
-### 5. Replace the token with trusted publishing
+### 4. Trusted publishing
 
 For each package (`@seferdesign/brand`, then `@seferdesign/ui`): npmjs.com → the package → *Settings* → *Trusted Publisher* → **GitHub Actions**, and enter:
 
@@ -74,16 +70,22 @@ For each package (`@seferdesign/brand`, then `@seferdesign/ui`): npmjs.com → t
 | Workflow filename | `release.yml` |
 | Environment | (empty) |
 
-Then, on the same Settings page, set *Publishing access* to **Require two-factor authentication and disallow tokens**. Finally delete the `NPM_TOKEN` secret on GitHub and revoke the token on npmjs.com.
+Optionally, on the same page, set *Publishing access* to **Require two-factor authentication and disallow tokens**: nothing then can publish except you at a keyboard and this workflow. `sdc-build-wp`'s settings page (npmjs.com → sdc-build-wp → Settings) shows the same fields filled in.
 
-From the next release on, the workflow signs in to npm with its own identity: no token to store, rotate or leak, and the published packages carry a provenance badge linking back to the commit and workflow run.
+### 5. The first calendar release
 
-(npm's menu labels move now and then; if one differs, look for the same words: *trusted publisher*, *GitHub Actions*, *granular access token*.)
+```sh
+npm run release -- --push
+```
+
+Watch the *Release* run on the repository's Actions tab. When it is green, `npm view @seferdesign/brand version` and `npm view @seferdesign/ui version` both print `2026.12.1` (or the month's number), the packages show a provenance badge, and the GitHub release lists the tarballs. Every release after that is the same one command.
+
+(npm's menu labels move now and then; if one differs, look for the same words: *trusted publisher*, *GitHub Actions*.)
 
 ## When it goes wrong
 
 - **The workflow failed before publishing:** fix the cause on `main`, delete the tag (`git push origin :refs/tags/vX.Y.Z` and `git tag -d vX.Y.Z`), and release again; the number is reused because the tag no longer exists.
 - **It published `@seferdesign/brand` but not `@seferdesign/ui`:** re-run the failed job. The version that is already on npm is skipped and the rest is published. Never delete a release from npm: a version number, once published, is not reusable.
 - **A published version is bad:** release the fix as the next number. `npm deprecate @seferdesign/brand@2026.12.1 "use 2026.12.2"` marks the bad one.
-- **`npm publish` says 403 or "provenance":** the token has expired, or trusted publishing is set but the workflow filename or repository does not match step 5 exactly.
+- **`npm publish` says 403, 404 or "provenance" in the workflow:** trusted publishing is not set on that package, or the repository or workflow filename does not match step 4 exactly (case matters).
 - **Publishing from a laptop** (not needed; the workflow is the path): add `--provenance=false`, because provenance can only be signed by a supported CI.
