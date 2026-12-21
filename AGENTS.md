@@ -10,6 +10,7 @@
 ## Layout
 - The brand (`tokens/`, `guidelines/`, `images/`, business cards) and the build (`scripts/`, `test/`) are at the root. Each output is a folder in `packages/`: `npm`, `ui`, `apple`, `figma`, `doop`. Only `Package.swift` stays at the root, because SwiftPM reads a remote package's manifest there; it points into `packages/apple`.
 - `packages/npm/bin/` (the `brand` command: Lucide catalog, AccentColor) is written by hand; its logic is in `bin/lib.mjs` and tested in `test/apple-assets.test.mjs`. It reads only `dist/tokens.json`, so a token it needs goes through `npm run build`.
+- `packages/npm/bin/literals.mjs` is the one definition of a literal (a color value, an icon from another set): `brand literals` (apps' CI), `scripts/sync-projects.mjs` and the ESLint rule (`packages/npm/eslint.js`) all read it, and `packages/npm/stylelint.js` forbids the same in CSS. Change a pattern there and in `test/literals.test.mjs`, never in a second copy. These files import nothing outside Node, and ESLint and Stylelint stay the app's own (no dependency).
 - `packages/npm` ships files from the root (guidelines, logos, icons) by copying them in on `prepack` (`scripts/pack-assets.mjs`); the copies are git-ignored.
 
 ## Checks

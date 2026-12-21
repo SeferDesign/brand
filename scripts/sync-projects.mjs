@@ -17,6 +17,7 @@ import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
 import { spawnSync, execFileSync } from 'node:child_process'
 import { root, appNames, themedApps } from './tokens.mjs'
+import { countLiterals } from '../packages/npm/bin/literals.mjs'
 import { manifest, projectDir, latestRelease, packageVersion, isVersion, compare, npmRange, xcodeRef, setXcodeRef, PACKAGE, UI_PACKAGE, PACKAGES } from './lib/projects.mjs'
 
 const { values: o } = parseArgs({
@@ -40,11 +41,8 @@ const gitOut = (dir, ...args) => { try { return execFileSync('git', ['-C', dir, 
 
 // ---------------------------------------------------------------- reading a project
 
-/** Matches in a project's tracked files, summed over files. `git grep` skips node_modules and anything ignored. */
-function count(dir, pattern, pathspecs) {
-  const r = spawnSync('git', ['-C', dir, 'grep', '-I', '-c', '-E', pattern, '--', ...pathspecs], { encoding: 'utf8', maxBuffer: 1 << 26 })
-  return r.status === 0 ? r.stdout.trim().split('\n').reduce((n, line) => n + Number(line.slice(line.lastIndexOf(':') + 1)), 0) : 0
-}
+/** The literal counts of a client's folder, or none when it is not there (a project that has not been checked out in full). */
+const literalsIn = (cdir, kind) => { try { return existsSync(cdir) ? countLiterals(cdir, kind) : {} } catch { return {} } }
 
 function inspect(name) {
   const project = manifest.projects[name]
@@ -66,17 +64,12 @@ function inspect(name) {
       client.current = existsSync(file) ? npmRange(readFileSync(file, 'utf8')) : null
       // A project that also uses the UI controls takes them at the same version: one release covers both.
       client.ui = existsSync(file) ? npmRange(readFileSync(file, 'utf8'), UI_PACKAGE) : null
-      const web = [`${c.dir}/*.css`, `${c.dir}/*.scss`, `${c.dir}/*.js`, `${c.dir}/*.jsx`, `${c.dir}/*.ts`, `${c.dir}/*.tsx`, `${c.dir}/*.mjs`,
-        ':(exclude)**/public/**', ':(exclude)**/test/**', ':(exclude)**/tests/**', ':(exclude)**/*.min.*', ':(exclude)**/cache/**']
-      client.literals['colors'] = count(dir, '#[0-9a-fA-F]{6}([^0-9a-zA-Z]|$)', web)
-      client.literals['other icon sets'] = count(dir, "from ['\"](react-icons|@heroicons|@radix-ui/react-icons|@tabler/icons|@fortawesome)", web)
+      Object.assign(client.literals, literalsIn(cdir, 'web'))
     } else {
       const file = join(dir, c.xcodeproj, 'project.pbxproj')
       const ref = existsSync(file) ? xcodeRef(readFileSync(file, 'utf8')) : null
       client.current = ref ? `${ref.kind === 'upToNextMajorVersion' ? '^' : ref.kind + ' '}${ref.version}` : null
-      const swift = [`${c.dir}/*.swift`, ':(exclude)**/Generated/**', ':(exclude)**/*Tests/**']
-      client.literals['colors'] = count(dir, '(Color|NSColor|UIColor)\\((red|hex|white)|0x[0-9A-Fa-f]{6}', swift)
-      client.literals['SF Symbols'] = count(dir, 'systemName:|systemImage:', swift)
+      Object.assign(client.literals, literalsIn(cdir, 'apple'))
     }
     info.clients[cname] = client
   }
