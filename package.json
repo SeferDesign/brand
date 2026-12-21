@@ -1,0 +1,14 @@
+{
+  "name": "brand",
+  "private": true,
+  "type": "module",
+  "description": "Sefer Design Co. brand: tokens, guidelines, logos and icons, and the npm and Swift packages built from them (packages/).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

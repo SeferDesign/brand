@@ -1,0 +1,480 @@
+{
+  "theme": "base",
+  "themes": [
+    "dark"
+  ],
+  "tokens": [
+    {
+      "name": "--color-background",
+      "type": "color",
+      "value": "#ffffff",
+      "themes": {
+        "dark": "#141517"
+      },
+      "description": "The page."
+    },
+    {
+      "name": "--color-foreground",
+      "type": "color",
+      "value": "#1b1c1f",
+      "themes": {
+        "dark": "#edeef0"
+      },
+      "description": "Text on the page."
+    },
+    {
+      "name": "--color-card",
+      "type": "color",
+      "value": "#ffffff",
+      "themes": {
+        "dark": "#1c1d20"
+      },
+      "description": "A raised surface: card, list."
+    },
+    {
+      "name": "--color-card-foreground",
+      "type": "color",
+      "value": "#1b1c1f",
+      "themes": {
+        "dark": "#edeef0"
+      },
+      "description": "Text on a card."
+    },
+    {
+      "name": "--color-popover",
+      "type": "color",
+      "value": "#ffffff",
+      "themes": {
+        "dark": "#1c1d20"
+      },
+      "description": "A menu, a tooltip, a floating card."
+    },
+    {
+      "name": "--color-popover-foreground",
+      "type": "color",
+      "value": "#1b1c1f",
+      "themes": {
+        "dark": "#edeef0"
+      },
+      "description": "Text on a popover."
+    },
+    {
+      "name": "--color-primary",
+      "type": "color",
+      "value": "#1b1c1f",
+      "themes": {
+        "dark": "#edeef0"
+      },
+      "description": "The main action and the app's accent."
+    },
+    {
+      "name": "--color-primary-foreground",
+      "type": "color",
+      "value": "#ffffff",
+      "themes": {
+        "dark": "#0c0d0e"
+      },
+      "description": "Text and marks drawn on primary."
+    },
+    {
+      "name": "--color-secondary",
+      "type": "color",
+      "value": "#f3f3f5",
+      "themes": {
+        "dark": "#26272b"
+      },
+      "description": "A quiet button or chip."
+    },
+    {
+      "name": "--color-secondary-foreground",
+      "type": "color",
+      "value": "#1b1c1f",
+      "themes": {
+        "dark": "#edeef0"
+      },
+      "description": "Text on secondary."
+    },
+    {
+      "name": "--color-muted",
+      "type": "color",
+      "value": "#f3f3f5",
+      "themes": {
+        "dark": "#1c1d20"
+      },
+      "description": "A quiet strip or well."
+    },
+    {
+      "name": "--color-muted-foreground",
+      "type": "color",
+      "value": "#62646c",
+      "themes": {
+        "dark": "#a0a2aa"
+      },
+      "description": "Secondary text."
+    },
+    {
+      "name": "--color-subtle-foreground",
+      "type": "color",
+      "value": "#9a9ca4",
+      "themes": {
+        "dark": "#6b6d75"
+      },
+      "description": "Tertiary text and placeholder marks: not for anything that must be read."
+    },
+    {
+      "name": "--color-accent",
+      "type": "color",
+      "value": "#f0f0f3",
+      "themes": {
+        "dark": "#26272b"
+      },
+      "description": "A hovered or focused row (a neutral, not the accent color)."
+    },
+    {
+      "name": "--color-accent-foreground",
+      "type": "color",
+      "value": "#1b1c1f",
+      "themes": {
+        "dark": "#edeef0"
+      },
+      "description": "Text on accent."
+    },
+    {
+      "name": "--color-accent-soft",
+      "type": "color",
+      "value": "#e8e8ec",
+      "themes": {
+        "dark": "#26272b"
+      },
+      "description": "A wash of primary: the open row, the block you are in."
+    },
+    {
+      "name": "--color-raised",
+      "type": "color",
+      "value": "#f6f6f8",
+      "themes": {
+        "dark": "#1c1d20"
+      },
+      "description": "A surface one step above the page that is not a card (Apple: grouped rows)."
+    },
+    {
+      "name": "--color-hover",
+      "type": "color",
+      "value": "rgb(0 0 0 / 4.5%)",
+      "themes": {
+        "dark": "rgb(255 255 255 / 5%)"
+      },
+      "description": "Under the pointer."
+    },
+    {
+      "name": "--color-selected",
+      "type": "color",
+      "value": "rgb(0 0 0 / 7.5%)",
+      "themes": {
+        "dark": "rgb(255 255 255 / 9%)"
+      },
+      "description": "A selected row."
+    },
+    {
+      "name": "--color-destructive",
+      "type": "color",
+      "value": "#d14b3b",
+      "themes": {
+        "dark": "#f08a78"
+      },
+      "description": "Delete and other irreversible actions."
+    },
+    {
+      "name": "--color-danger",
+      "type": "color",
+      "value": "#c2412d",
+      "themes": {
+        "dark": "#f08a78"
+      },
+      "description": "Something that needs you or is late."
+    },
+    {
+      "name": "--color-danger-soft",
+      "type": "color",
+      "value": "#fceeeb",
+      "themes": {
+        "dark": "#3a2420"
+      },
+      "description": "Background for danger."
+    },
+    {
+      "name": "--color-success",
+      "type": "color",
+      "value": "#2f7a55",
+      "themes": {
+        "dark": "#7fc79d"
+      },
+      "description": "Done, saved, connected."
+    },
+    {
+      "name": "--color-success-soft",
+      "type": "color",
+      "value": "#edf5ef",
+      "themes": {
+        "dark": "#1c3025"
+      },
+      "description": "Background for success."
+    },
+    {
+      "name": "--color-warning",
+      "type": "color",
+      "value": "#9a6700",
+      "themes": {
+        "dark": "#e0b04a"
+      },
+      "description": "Needs a look."
+    },
+    {
+      "name": "--color-warning-soft",
+      "type": "color",
+      "value": "#fbf3df",
+      "themes": {
+        "dark": "#342c1d"
+      },
+      "description": "Background for warning."
+    },
+    {
+      "name": "--color-info",
+      "type": "color",
+      "value": "#496d99",
+      "themes": {
+        "dark": "#9bb9dc"
+      },
+      "description": "Neutral information, work under way."
+    },
+    {
+      "name": "--color-info-soft",
+      "type": "color",
+      "value": "#eef3f9",
+      "themes": {
+        "dark": "#202d3e"
+      },
+      "description": "Background for info."
+    },
+    {
+      "name": "--color-in-progress",
+      "type": "color",
+      "value": "#d98e1f",
+      "themes": {
+        "dark": "#f0ae42"
+      },
+      "description": "A thing in progress: the company's amber (\"first light\"). Marks, not text."
+    },
+    {
+      "name": "--color-border",
+      "type": "color",
+      "value": "#e6e6ea",
+      "themes": {
+        "dark": "#2c2d32"
+      },
+      "description": "A hairline around a card or between rows."
+    },
+    {
+      "name": "--color-divider",
+      "type": "color",
+      "value": "rgb(0 0 0 / 8%)",
+      "themes": {
+        "dark": "rgb(255 255 255 / 7%)"
+      },
+      "description": "A hairline that works on any surface (Apple)."
+    },
+    {
+      "name": "--color-window-edge",
+      "type": "color",
+      "value": "rgb(0 0 0 / 16%)",
+      "themes": {
+        "dark": "rgb(255 255 255 / 18%)"
+      },
+      "description": "The edge of a floating window: firmer than a divider."
+    },
+    {
+      "name": "--color-input",
+      "type": "color",
+      "value": "#e0e0e5",
+      "themes": {
+        "dark": "#34353a"
+      },
+      "description": "The border of a field."
+    },
+    {
+      "name": "--color-ring",
+      "type": "color",
+      "value": "#9a9ca4",
+      "themes": {
+        "dark": "#6b6d75"
+      },
+      "description": "The focus ring."
+    },
+    {
+      "name": "--color-sidebar",
+      "type": "color",
+      "value": "#f3f3f5",
+      "themes": {
+        "dark": "#0c0d0e"
+      },
+      "description": "The sidebar."
+    },
+    {
+      "name": "--color-sidebar-foreground",
+      "type": "color",
+      "value": "#1b1c1f",
+      "themes": {
+        "dark": "#edeef0"
+      },
+      "description": "Text in the sidebar."
+    },
+    {
+      "name": "--color-sidebar-primary",
+      "type": "color",
+      "value": "#1b1c1f",
+      "themes": {
+        "dark": "#edeef0"
+      },
+      "description": "The sidebar's selected mark."
+    },
+    {
+      "name": "--color-sidebar-primary-foreground",
+      "type": "color",
+      "value": "#ffffff",
+      "themes": {
+        "dark": "#0c0d0e"
+      },
+      "description": "Text on sidebar-primary."
+    },
+    {
+      "name": "--color-sidebar-accent",
+      "type": "color",
+      "value": "#e8e8ec",
+      "themes": {
+        "dark": "#1c1d20"
+      },
+      "description": "The hovered or open sidebar row."
+    },
+    {
+      "name": "--color-sidebar-accent-foreground",
+      "type": "color",
+      "value": "#1b1c1f",
+      "themes": {
+        "dark": "#edeef0"
+      },
+      "description": "Text on sidebar-accent."
+    },
+    {
+      "name": "--color-sidebar-border",
+      "type": "color",
+      "value": "#e6e6ea",
+      "themes": {
+        "dark": "#26272b"
+      },
+      "description": "The sidebar's hairline."
+    },
+    {
+      "name": "--color-sidebar-ring",
+      "type": "color",
+      "value": "#9a9ca4",
+      "themes": {
+        "dark": "#6b6d75"
+      },
+      "description": "The focus ring in the sidebar."
+    },
+    {
+      "name": "--color-company-black",
+      "type": "color",
+      "value": "#121212",
+      "description": "The company's black: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-ground",
+      "type": "color",
+      "value": "#ffffff",
+      "description": "The company's ground: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-muted",
+      "type": "color",
+      "value": "#555555",
+      "description": "The company's muted: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-grey",
+      "type": "color",
+      "value": "#777777",
+      "description": "The company's grey: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-line",
+      "type": "color",
+      "value": "#d4d4d4",
+      "description": "The company's line: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-panel",
+      "type": "color",
+      "value": "#f3f3f3",
+      "description": "The company's panel: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-sun",
+      "type": "color",
+      "value": "#d98e1f",
+      "description": "The company's sun: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--radius-sm",
+      "type": "radius",
+      "value": "6px"
+    },
+    {
+      "name": "--radius-md",
+      "type": "radius",
+      "value": "8px"
+    },
+    {
+      "name": "--radius-lg",
+      "type": "radius",
+      "value": "10px"
+    },
+    {
+      "name": "--font-sans",
+      "type": "fontFamily",
+      "value": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", system-ui, sans-serif",
+      "description": "The apps: SF Pro through the system."
+    },
+    {
+      "name": "--font-mono",
+      "type": "fontFamily",
+      "value": "ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, monospace"
+    },
+    {
+      "name": "--font-company",
+      "type": "fontFamily",
+      "value": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "description": "seferdesign.com and print."
+    },
+    {
+      "name": "--text-tiny",
+      "type": "fontSize",
+      "value": "11.5px"
+    },
+    {
+      "name": "--text-small",
+      "type": "fontSize",
+      "value": "12.5px"
+    },
+    {
+      "name": "--text-body",
+      "type": "fontSize",
+      "value": "14px"
+    },
+    {
+      "name": "--text-title",
+      "type": "fontSize",
+      "value": "28px"
+    }
+  ]
+}

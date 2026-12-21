@@ -1,0 +1,147 @@
+# Sefer Design Co. style
+
+From @seferdesign/brand (the guidelines folder). Use the canvas's tokens as var(--name); a role below is the token `--color-<role>`.
+
+# Brand
+
+From `brand-identity.pdf`. Two things share the name: the **company** (seferdesign.com, the wordmark, print) and the **apps** (pm, biz, dispatch, reader, github-actions). They look related on purpose, and are not the same thing.
+
+## The company
+
+- **Wordmark.** One path, filled with `currentColor`: off-black (`#121212`) on a light ground, white on a dark one. Never tinted, outlined, or set in a tool's color. The round period that ends it is part of it; never drop it.
+- **Size and space.** 175 px wide in a site header, 120 px in a footer, 147.5 px in a mobile header. Below 120 px use the S monogram alone. Keep at least the height of the S clear on every side.
+- **Type.** Inter. Headings 600 with tight tracking (−3.5%), text at 400 and 500. The scale is in the tokens (`company.type`).
+- **Color.** Off-black, white, three greys, a hairline grey, a panel grey, and one warm amber (`#d98e1f`, "the sun"). Amber is for apps only, never on the wordmark.
+
+Files: `images/logo/wordmark/` (SVG, PNG, EPS, DST for embroidery) and `images/logo/icon/` (the S monogram, square and rounded).
+
+## The apps
+
+- Each app is a graphite or paper cell with its **two-letter symbol in SF Pro Display**, a **strip of its own color** along the bottom, and the **same amber period**. The company mark stays monochrome; the tools carry the color.
+- An app's color is its accent (`primary` in its theme) and the strip of its icon. Pick it once; the icon and the interface then agree.
+- Icons are in `images/icons/` (`<app>-light.svg`, `-dark.svg`, and `-square` for square corners) and, layered for Xcode and Icon Composer, `images/icons/apple/<app>/Icon.icon`.
+- The interface is not the company's: apps use SF Pro and the app theme, not Inter and the company palette (design.md).
+
+## A new app
+
+1. Choose its strip color. It has to read on graphite and on paper, and be clearly not another app's.
+2. Make its icon from an existing one (`images/icons/apple/<app>/Icon.icon`), then add `apps.<name>` to `tokens/tokens.json` with that color as `icon`.
+3. Give it a `theme` (the roles it changes, light and dark: usually `primary`, `primary-foreground`, `accent-soft`, `sidebar-primary`, `sidebar-primary-foreground`) and run `npm run build`. `npm test` checks that its text is readable.
+4. The build adds `css/<name>.css` and a `<name>` theme to the npm package, and `BrandTheme.<name>` to the Swift package. The app then imports them (README, "Using it in an app").
+
+---
+
+# Design
+
+The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro. Quiet cool-neutral surfaces, hairline dividers, one accent, and short motion. Everything below has a value in `tokens/tokens.json`; use the token, never the number. The company's own identity is in brand.md; how controls are built is in interface.md.
+
+## Color
+
+- **Use roles, never literals.** A color is `--primary`, `bg-muted`, `theme.mutedForeground`, not a hex. A new color is a new role in the tokens, for every app, or it is not needed.
+- **One accent per app**, and it is `primary` (not `accent`, which is the neutral that a hovered row turns). The base theme's `primary` is ink; an app's theme replaces it with its color.
+- **Status colors come in pairs**: a text/mark color and a `-soft` background (`danger` on `danger-soft`). `success` is done, saved, connected; `warning` needs a look; `info` is neutral; `danger` is what needs you or is late; `destructive` is for an irreversible action.
+- **Amber (`in-progress`) is work under way**, not a warning. Red is only for what needs the person or is late; keep it rare so it still means something.
+- **Text pairs must read** (4.5:1, see accessibility.md): `foreground` on `background`, `muted-foreground` for secondary text. `subtle-foreground` and `ring` are for marks and placeholders, never for anything that has to be read.
+- A faint wash says more than an icon: a row that is urgent or late takes `danger-soft` mixed into the card (plus a 3 px edge of `danger` when it is late), not a new badge.
+
+## Light and dark
+
+- Every screen works in light and dark and follows the system by default. On the web a person's choice goes on `<html data-theme="light|dark">`; none follows the system. Check both before calling a screen done.
+- Never pick a color by mode in a view: the role already has a value for each.
+
+## Type
+
+- **Apps use the system face** (SF Pro) at 14 pt text, 12.5 small, 11.5 tiny, 28 for a page title, a medium weight for a row's title. The company's Inter is for seferdesign.com and print only.
+- iPhone and iPad read from further away and are touched: type is 1.1 times larger there. On the web, a text field is at least 16 px under 48 rem wide, so iOS does not zoom when it is focused.
+
+## Shape and space
+
+- One line per row: 40 pt with a pointer, 44 with a finger (`layout.row-height`). Wrap rather than truncate on a phone; controls drop under the title.
+- Radius is 10 (`radius-lg`); `radius-md` (8) and `radius-sm` (6) for smaller things. A panel's corner is the row's corner plus the gap around the rows, so the panel and the highlight inside it are concentric.
+- Lines between parts are hairlines in the `border` or `divider` role, one pixel. Do not use a system separator where it paints darker than the card's own border.
+- Chips are capsules. A group gets a quiet strip (`muted`), not a box.
+
+## Motion
+
+- Quiet and short: a part of a page fades in and rises 8 pt over 300 ms (`ease-out`), the next 50 ms after; a lane folds in 200 ms; a pressed button gives a few percent and springs back. Values are in `app.motion`.
+- Stagger only the first page of a session. Every page after just appears, so moving about never feels slow, and rows beyond the first screenful never wait.
+- **Reduced motion is a cut**: no slides or fades, nothing that has to move to be understood. The CSS variables (`--motion-*`) go to zero under `prefers-reduced-motion`; on Apple check `accessibilityReduceMotion`. A spinner still turns, slowly: still, it looks like a hang.
+
+## Same app, every client
+
+A look that changes on the web changes on Apple, and the reverse, with the same names and the same order of things. The tokens are what keep them equal: a color, size or radius is changed once, in the tokens, for both.
+
+---
+
+# Interface
+
+Controls that every app builds the same way, so a person who knows one knows them all. Each has a web and an Apple version, with the same names and the same order of things (see design.md).
+
+## Pickers and dropdowns
+
+- **Where the options have something to show, show it**: a source's logo, a client's color, an account's avatar, an icon. Use the app's rich select (web) and rich menu picker (Apple), not a plain `<select>` or `Picker`. A plain one is fine when there is nothing to add (a number of days).
+- A list that drops down from a control is one component; do not build a second kind per page.
+
+## Menus
+
+- **Every item has an icon**, from Lucide (see icons.md). On Apple the menu has to ask for them (`.menuIcons()` from the brand package; without it a macOS menu shows only titles), and a source's own logo goes in as a plain image.
+- **Group items by what they do**, and let the wrapper draw the line between groups. It skips an empty group and never doubles a divider, so the web and Apple menus stay in step. Do not place a divider by hand.
+
+## Colors
+
+- Any color field is a color picker: swatches, none, any color, and a hex field. Never a bare text box for a color.
+- A color a person chose (a client's, a calendar's) is data: draw it as a dot or a wash, not as text, and do not rely on it alone to carry meaning (see accessibility.md).
+
+## Other systems' text
+
+- A description pulled from GitHub, ClickUp, Linear or Jira is shown as Markdown, never as raw HTML. A command line prints the source text.
+
+## Mac
+
+- A page's own controls (view switches, filters, New, Edit, Delete) go in the window's toolbar. The iPhone and iPad keep them in the page's title. The Mac has one window.
+- A segmented control takes its natural width. Related controls that are not segmented go in one capsule with hairlines between the parts.
+
+---
+
+# Accessibility
+
+Part of "done", checked before a change is called finished.
+
+- **Every control has a name.** An icon-only button gets `aria-label` (web) or `.accessibilityLabel` (Apple). A custom control that is not a button or toggle says what it is (`.accessibilityAddTraits`, or a `role`).
+- **Every input has a label**, wrapped around it or associated with it.
+- **Anything clickable can be reached and used with the keyboard**, with a visible focus ring (`ring`).
+- **Never carry information by color alone.** Pair it with an icon or text; a status color only adds emphasis.
+- **Text reads**: 4.5:1 against its background in light and in dark. `npm test` checks the tokens' own pairs; check any color you add.
+- **Touch targets** are 44 pt. A control smaller than that has padding that makes up the difference.
+- **Motion respects the system's setting** (see design.md). Nothing needs to move to be understood.
+- On the web, `eslint-plugin-jsx-a11y` runs in the app's lint and a finding is fixed, not disabled. A new field component is added to the lint's `controlComponents` so its label is checked.
+
+---
+
+# Icons
+
+**Every app draws its icons from [Lucide](https://lucide.dev)**, never an SF Symbol, another set, or an emoji. One set is what makes the apps look related. This repo does not carry the icons: it names the set (`icons` in `tokens/tokens.json`), and each app brings the ones it uses.
+
+## Where an app gets them
+
+| Platform | Use |
+| --- | --- |
+| Web (React) | `lucide-react` (an optional peer dependency of `@seferdesign/brand`): `import { Bell } from "lucide-react"`. |
+| Web (anything else), email, WordPress | `lucide-static`: its `icons/<name>.svg` files (`currentColor`, 24 px). |
+| Apple | An asset catalog in the app, with one image set per icon called `lucide-<name>`, built from `lucide-static` (SVG, black, 16 pt, template rendering, vector preserved). The brand package draws them: `Lucide("bell")`, `Label("Title", icon: "bell")`, `Button("Title", icon: "bell") { }`. |
+
+Use the current Lucide. Icons are only added or redrawn now and then, so there is no version to keep in step; when an app updates `lucide-react`, rebuild its Apple catalog from the matching `lucide-static` if it wants the same drawing there.
+
+A catalog has to be told which icons to carry, so an Apple app keeps its list of names (pm's is `scripts/lucide.py`). The web can use any Lucide icon, but **prefer one the Apple app already has**, and add it to the Apple list in the same change, so the clients stay in step.
+
+Variants: `-filled` is the icon filled in, `-bold` a stroke of 3, `-medium` 2.5 (Lucide has one weight, 2). On the web with `lucide-react`, the equivalents are `fill="currentColor"` and `strokeWidth`.
+
+## Use
+
+- **Size 14** beside 14 pt text (`icons.size`); 16 in a menu or a toolbar; bigger only for an empty state. Stroke 2.
+- An icon takes the color of the text beside it. Do not give an icon its own color unless it is a status.
+- An icon next to text is decoration (hide it from assistive technology); an icon alone is a button and has a label (see accessibility.md).
+- Every item of a menu has one (see interface.md).
+- **Third-party logos are not Lucide.** A source's mark (GitHub, ClickUp, Linear, Jira) is that company's own asset, kept with the app, drawn as an image.
+
+Lucide is ISC licensed (https://lucide.dev/license). An app that ships its icons keeps the license with them.

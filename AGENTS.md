@@ -1,0 +1,31 @@
+## What this is
+- The shared style for every Sefer Design Co. app: one token file, an npm package (`@seferdesign/brand`) and a Swift package (`SeferBrand`) built from it, plus shared guidelines, logos and app icons. `README.md` is the map and the usage; this file is the rules for working here.
+
+## Source of truth
+- `tokens/tokens.json` holds every color, size, radius and motion value. Change it, then run `npm run build`; commit the result.
+- Everything under `packages/` that `npm run build` writes (`npm/dist/`, `apple/Sources/SeferBrand/Generated/`, `figma/`, `doop/`) is generated. Never edit it by hand; `npm run check` (and CI) fails when it is stale.
+- `guidelines/` is written by hand and shared by every app (index in `guidelines/README.md`). An app's own `AGENTS.md` points at it instead of copying it. `packages/doop/guidelines.md` is built from it and must stay under Doop's 24,000 characters. Where a guideline and the tokens disagree, the tokens win.
+- A new app: `guidelines/brand.md` ("A new app").
+
+## Layout
+- The brand (`tokens/`, `guidelines/`, `images/`, business cards) and the build (`scripts/`, `test/`) are at the root. Each output is a folder in `packages/`: `npm`, `apple`, `figma`, `doop`. Only `Package.swift` stays at the root, because SwiftPM reads a remote package's manifest there; it points into `packages/apple`.
+- `packages/npm` ships files from the root (guidelines, logos, icons) by copying them in on `prepack` (`scripts/pack-assets.mjs`); the copies are git-ignored.
+
+## Checks
+- `npm run check` and `npm test` (node:test, includes WCAG contrast of every theme and mode). `swift test` for the Swift package.
+- The one known contrast miss is light `warning` on `warning-soft` (4.4:1), kept to match pm and listed in `test/tokens.test.mjs`.
+
+## Keep both packages in step
+- A token or role added for one platform goes to both, or the README says why not. Web and Apple use the same names (`primary` is the app accent on both).
+- The Swift package needs iOS 27 and macOS 27; don't add support for older systems.
+
+## Icons
+- Lucide only, never an SF Symbol (`guidelines/icons.md`). This repo does not carry the icons; `tokens.json` only names the set, and each app brings its own. Don't add icon files here.
+
+## Figma and Doop
+- Neither reads this repo, so they get generated files, not copies of the values: `packages/figma/sync.js` (Figma variables, run with the Figma MCP's `use_figma`) and `packages/doop/` (`create_tokens` batches and a `set_guidelines` style guide). Change the tokens or guidelines, rebuild, and re-apply them; don't edit a Figma file or Doop canvas to be the source.
+- The brand identity and app icon designs live in a Doop canvas (linked in the README). It has its own token names, which differ from the shadcn-style roles here, so map them rather than adding ours beside them.
+
+## Public repo
+- Nothing private goes in tracked files: no emails, account ids, hostnames of private systems or secrets.
+- Releases are git tags. Don't tag or publish unless asked.

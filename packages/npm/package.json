@@ -1,0 +1,60 @@
+{
+  "name": "@seferdesign/brand",
+  "version": "0.1.0",
+  "description": "Sefer Design Co. style: color, type, radius and motion tokens as CSS, Tailwind v4 and JS, shared guidelines, Figma and Doop outputs, plus the logos and app icons.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SeferDesign/brand.git",
+    "directory": "packages/npm"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./css": {
+      "style": "./dist/css/theme.css",
+      "default": "./dist/css/theme.css"
+    },
+    "./css/*": {
+      "style": "./dist/css/*.css",
+      "default": "./dist/css/*.css"
+    },
+    "./tailwind": {
+      "style": "./dist/css/tailwind.css",
+      "default": "./dist/css/tailwind.css"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./images/*": "./images/*",
+    "./package.json": "./package.json",
+    "./guidelines/*": "./guidelines/*"
+  },
+  "files": [
+    "dist",
+    "guidelines",
+    "images/icons/*.svg",
+    "images/logo/**/*.svg",
+    "images/logo/**/*.png"
+  ],
+  "scripts": {
+    "prepack": "node ../../scripts/pack-assets.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "lucide-react": "*"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": {
+      "optional": true
+    }
+  }
+}

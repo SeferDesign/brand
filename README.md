@@ -1,11 +1,88 @@
-# Sefer Design Co. Brand Identity
+# Sefer Design Co. Brand
+
+The company's identity, and the style every Sefer Design Co. product shares: one token file, an npm package and a Swift package built from it, shared guidelines, logos and app icons.
+
+## What is here
 
 | What | Where |
 | --- | --- |
-| Brand identity and app icon designs (Doop) | [doop.vpn.rsefer.com/c/oRkgxNbITs](https://doop.vpn.rsefer.com/c/oRkgxNbITs) |
+| Brand identity and app icon designs (Doop canvas) | [doop.vpn.rsefer.com/c/oRkgxNbITs](https://doop.vpn.rsefer.com/c/oRkgxNbITs) |
 | Brand identity (PDF) | `brand-identity.pdf` |
 | App icons, dark and light (`biz`, `pm`, `dispatch`, `reader`, `github-actions`), SVG; rounded, plus `-square` variants with square corners | `images/icons/` |
-| Apple app icon bundles (`images/icons/apple/<app>/Icon.icon`), layered, for Xcode / Icon Composer | `images/icons/apple/` |
+| Apple app icon bundles (`<app>/Icon.icon`), layered, for Xcode / Icon Composer | `images/icons/apple/` |
 | Logo wordmark: black and white, SVG, PNG, EPS, DST (embroidery) | `images/logo/wordmark/` |
 | Logo icon: S monogram, square and rounded square marks, SVG, PNG | `images/logo/icon/` |
 | Business card front and back, AI and PDF | `business-cards/` |
+| **Tokens**: colors (light and dark), type, radius, motion, the icon set; the single source of truth | `tokens/tokens.json` |
+| **Guidelines**: how every app looks and behaves ([index](guidelines/README.md)) | `guidelines/` |
+| npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, plus the guidelines, logos and icons | `packages/npm/` |
+| Swift package `SeferBrand`: `BrandTheme` colors, fonts, layout, motion, `Lucide` icon views | `packages/apple/` (its manifest, `Package.swift`, stays at the root: SwiftPM reads it there) |
+| Figma variables, generated from the tokens | `packages/figma/` |
+| Doop tokens and a style guide, generated from the tokens and guidelines | `packages/doop/` |
+
+## How the style is built
+
+There are two layers. The **base** theme is what every app shares: neutrals, status colors, radius, fonts and motion, with ink as `primary`. An **app** theme changes only its accent (`apps.<app>.theme`), and `primary` is that accent. Role names follow shadcn/Tailwind (`background`, `muted-foreground`, `sidebar-primary`). The company's own palette (`company`) is for seferdesign.com and print, not for an app's chrome. The reasons and rules are in [guidelines/design.md](guidelines/design.md).
+
+## Using it in an app
+
+An app's `AGENTS.md` points at the [guidelines](guidelines/README.md) instead of copying them (the snippet is in the index).
+
+### Web (npm, Tailwind v4)
+
+```sh
+npm install @seferdesign/brand
+```
+
+The package lives in `packages/npm`, and npm cannot install a subfolder of a git repo, so this needs it published to a registry (the release flow, not set up yet). Until then, `npm pack` in `packages/npm` makes a tarball an app can install (`npm install ../brand/packages/npm/seferdesign-brand-0.1.0.tgz`).
+
+```css
+@import "tailwindcss";
+@import "@seferdesign/brand/css/pm";    /* the base theme and pm's accent; "@seferdesign/brand/css" is the base alone */
+@import "@seferdesign/brand/tailwind";  /* bg-primary, text-muted-foreground, bg-company-black, and `dark:` that follows data-theme */
+```
+
+Light, dark or the system's: set `data-theme="light"` or `"dark"` on `<html>`; none follows the system. Without Tailwind, import the CSS files alone and use the variables (`var(--primary)`). From JS:
+
+```js
+import { colors, themes, company } from "@seferdesign/brand";
+colors("pm", "dark").primary; // "#3ccfba"
+```
+
+Logos and icons: `@seferdesign/brand/images/icons/pm-dark.svg`, `.../images/logo/wordmark/logo.svg`. The guidelines ship too: `@seferdesign/brand/guidelines/design.md`.
+
+### Apple (Swift package)
+
+Requires iOS 27 and macOS 27 (Xcode 27, Swift tools 6.4); there is no support for older systems.
+
+```swift
+.package(url: "https://github.com/SeferDesign/brand.git", from: "0.1.0")
+// target: .product(name: "SeferBrand", package: "brand")
+```
+
+```swift
+import SeferBrand
+
+ContentView().brandTheme(.pm)                       // tints controls and sets the theme in the environment
+
+@Environment(\.brandTheme) private var theme
+Text("Hi").foregroundStyle(theme.mutedForeground)   // follows light and dark
+Text("Hi").font(BrandFont.title)
+```
+
+### Icons: Lucide
+
+Every app draws its icons from [Lucide](https://lucide.dev), never an SF Symbol. This repo does not carry them; it names the set and each app brings its own: `lucide-react` on the web, and on Apple an asset catalog built from `lucide-static`, drawn by the package's `Lucide("bell")`, `Label("Title", icon: "bell")` and `Button("Title", icon: "bell") { }` (with `.menuIcons()` on a menu). Where each platform gets them and how to use them: [guidelines/icons.md](guidelines/icons.md).
+
+### Figma and Doop
+
+Neither reads this repo, so each gets a generated file. They are for starting or updating a design file; the tokens stay the source.
+
+- **Figma:** `packages/figma/sync.js` makes the tokens Figma variables (Company, Base, pm, Foundations) and brings them back in step when run again. Run it in a file with the Figma MCP's `use_figma`. On a plan with one mode per collection (Starter) each theme becomes two collections, "pm / Light" and "pm / Dark"; with modes it is one collection with Light and Dark.
+- **Doop:** `packages/doop/<theme>.json` is a `create_tokens` batch (light as the default, dark as a theme) and `packages/doop/guidelines.md` is a style guide for `set_guidelines`. The brand canvas linked above keeps its own token names, so map ours onto them instead of adding a second set.
+
+## Working in this repo
+
+Edit `tokens/tokens.json` (or a guideline), then `npm run build`. That rewrites the generated files in `packages/` (`npm/dist/`, `apple/Sources/SeferBrand/Generated/`, `figma/`, `doop/`); commit the result. `npm run check` and CI fail if it is out of date; `npm test` also checks every theme's contrast, and `swift test` the Swift package. The npm package copies the guidelines, logos and icons in when it is packed. A version is a git tag (`v0.1.0`).
+
+A new app is `apps.<name>` in the tokens plus an icon: the steps are in [guidelines/brand.md](guidelines/brand.md). It then gets `css/<name>.css`, `BrandTheme.<name>` and an entry in the JS themes. [AGENTS.md](AGENTS.md) has the rules for working here.

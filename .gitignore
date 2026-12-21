@@ -1,0 +1,8 @@
+node_modules/
+.build/
+.swiftpm/
+*.tgz
+
+# copied in when the npm package is packed (scripts/pack-assets.mjs)
+packages/npm/guidelines/
+packages/npm/images/
