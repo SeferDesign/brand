@@ -69,6 +69,7 @@ For each package (`@seferdesign/brand`, then `@seferdesign/ui`): npmjs.com → t
 | Repository | `brand` |
 | Workflow filename | `release.yml` |
 | Environment | (empty) |
+| Allowed actions | tick **Allow `npm publish`** (the workflow publishes directly; `npm stage publish` is always allowed but is not what it runs). Leave `npm dist-tag` unticked. |
 
 Optionally, on the same page, set *Publishing access* to **Require two-factor authentication and disallow tokens**: nothing then can publish except you at a keyboard and this workflow. `sdc-build-wp`'s settings page (npmjs.com → sdc-build-wp → Settings) shows the same fields filled in.
 
