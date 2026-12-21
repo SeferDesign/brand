@@ -37,3 +37,20 @@ func pointerOrTouch(_ pointer: CGFloat, _ touch: CGFloat) -> CGFloat {
     touch
     #endif
 }
+
+extension BrandTheme {
+    /// The mark color of a client's or project's status: "active" is green, "paused" amber, anything else ("done", "archived") the quiet grey.
+    /// Draw it as a dot beside the status's name, never alone.
+    public func status(_ name: String) -> Color {
+        switch name.lowercased() {
+        case "active": statusActive
+        case "paused": statusPaused
+        default: statusDone
+        }
+    }
+}
+
+extension Brand {
+    /// `BrandTheme.status(_:)` of the theme in use.
+    public static func status(_ name: String) -> Color { theme.status(name) }
+}

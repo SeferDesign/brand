@@ -15,7 +15,7 @@ The company's identity, and the style every Sefer Design Co. product shares: one
 | Business card front and back, AI and PDF | `business-cards/` |
 | **Tokens**: colors (light and dark), type, radius, motion, the icon set; the single source of truth | `tokens/tokens.json` |
 | **Guidelines**: how every app looks and behaves ([index](guidelines/README.md)) | `guidelines/` |
-| npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, plus the guidelines, logos and icons (no React) | `packages/npm/` |
+| npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, the `brand` command (an Apple app's Lucide catalog and `AccentColor.colorset`), plus the guidelines, logos and icons (no React) | `packages/npm/` |
 | npm package `@seferdesign/ui`: the shared React controls (color picker, rich select, grouped menus, chips, filter bar, motion) | `packages/ui/` |
 | Swift package, two products: `SeferBrand` (`BrandTheme` colors, fonts, layout, motion, `Lucide` icon views) and `SeferUI` (the same controls for SwiftUI) | `packages/apple/` (its manifest, `Package.swift`, stays at the root: SwiftPM reads it there) |
 | The projects that use the package, and the scripts that release it and roll it out | `projects.json`, `scripts/release.mjs`, `scripts/sync-projects.mjs`, `.claude/skills/brand-sync/` |
@@ -98,6 +98,26 @@ RichMenuPicker(selection: $source, options: [.init("github", "GitHub", mark: .so
 ```
 
 The web package's names, install and Tailwind setup are in [packages/ui/README.md](packages/ui/README.md); the Apple twin of each control has the same name (`ColorPicker` is `ColorField`, `RichSelect` is `RichMenuPicker`, `DropdownMenuGroups` is `MenuGroups`). On Apple, source logos come from the app's asset catalog (`LogoGitHub`, `LogoClickUp`, `LogoLinear`, `LogoJira`, `LogoBitbucket`), as the Lucide icons do.
+
+### Widgets and share extensions
+
+`SeferBrand` is safe in an app extension: it uses no API that extensions lack, and CI builds it with `-application-extension` (macOS and iOS). A widget or share extension target links the `SeferBrand` product like the app does, and gets the same roles, `BrandFont` sizes (`BrandFont.small`, `.tiny`, `.title`...) and status colors, in place of `Color.orange`, `.red` and system text styles. Two things differ in an extension, which is a process of its own: call `Brand.use(.pm)` in its entry point (or read `BrandTheme.pm` directly), because the theme the app set is not shared; and a target that draws `Lucide("bell")` needs the icon in its own asset catalog (build it with `brand lucide`, below, or share the app's catalog folder with the target). In a widget, an urgent or late mark is `danger` and work under way is `in-progress`.
+
+### What an Apple app generates from the brand
+
+An asset catalog and an accent color cannot ship inside a Swift package, so the npm package carries a `brand` command that writes them from the tokens. It needs only Node (the app's Lucide step already used npm).
+
+```sh
+npx @seferdesign/brand lucide icons.txt --out PM/Assets.xcassets/Lucide   # the Lucide catalog: one image set per name in the app's list
+npx @seferdesign/brand accent pm --out PM/Assets.xcassets                  # AccentColor.colorset: the app's primary, light and dark
+# until it is on npmjs.org: npx --package <release tarball URL> brand lucide ...
+```
+
+`icons.txt` is the app's own list of Lucide names (`plus-bold` is `plus` with a stroke of 3, `search-medium` 2.5, `heart-filled` filled in), and the catalog is built from the `lucide-static` in the tokens (`icons.staticVersion`); an icon that leaves the list leaves the catalog. `accent` takes the app's name in the tokens; an app with no theme yet gets the base's ink. Set the target's accent color name to `AccentColor` (Xcode's default) and the Mac takes its system accent and text caret from it. Both commands rewrite only what changed, so run them from a `make` target and commit the result.
+
+### Status colors
+
+A client's or project's status has three roles, in both packages: `status-active` (`theme.statusActive`, `bg-status-active`), `status-paused` and `status-done`. `Brand.status("paused")` (Swift) and `statusColor("paused", "pm", "dark")` (JS) pick the one for a status name; anything but active and paused is done. They are marks (a dot beside the label), not text.
 
 ### Icons: Lucide
 

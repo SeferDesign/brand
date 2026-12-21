@@ -9,7 +9,7 @@ const FILL_AND_TEXT = ['primary', 'sidebar-primary', 'destructive', 'danger', 's
 function scopes(role) {
   if (role === 'foreground' || role.endsWith('-foreground')) return ['TEXT_FILL']
   if (STROKES.includes(role)) return ['STROKE_COLOR']
-  if (FILL_AND_TEXT.includes(role)) return ['ALL_FILLS', 'STROKE_COLOR']
+  if (FILL_AND_TEXT.includes(role) || role.startsWith('status-')) return ['ALL_FILLS', 'STROKE_COLOR']
   return ['FRAME_FILL', 'SHAPE_FILL']
 }
 

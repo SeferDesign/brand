@@ -35,6 +35,16 @@ private func hex(_ color: Color, dark: Bool) -> String {
     #expect(hex(BrandCompany.sun, dark: true) == "#d98e1f")
 }
 
+@Test func statusColorsAreTheTokens() {
+    #expect(hex(BrandTheme.pm.status("active"), dark: false) == "#2f7a55")
+    #expect(hex(BrandTheme.pm.status("Paused"), dark: true) == "#e0b04a")
+    #expect(hex(BrandTheme.pm.status("done"), dark: false) == "#9a9ca4")
+    #expect(hex(BrandTheme.pm.status("archived"), dark: true) == "#6b6d75")
+    Brand.use(.pm)
+    #expect(Brand.status("active") == BrandTheme.pm.statusActive)
+    Brand.use(.base)
+}
+
 @Test func menuImagesAreTemplates() {
     let image = Lucide.menuImage("bell") // the app's own catalog holds the icon; here there is none, and the image is still a 16 pt template
     #expect(image.isTemplate)

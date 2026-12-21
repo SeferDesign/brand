@@ -51,6 +51,9 @@
   --info: #496d99;
   --info-soft: #eef3f9;
   --in-progress: #d98e1f;
+  --status-active: #2f7a55;
+  --status-paused: #9a6700;
+  --status-done: #9a9ca4;
   --border: #e6e6ea;
   --divider: rgb(0 0 0 / 8%);
   --window-edge: rgb(0 0 0 / 16%);
@@ -99,6 +102,9 @@
     --info: #9bb9dc;
     --info-soft: #202d3e;
     --in-progress: #f0ae42;
+    --status-active: #7fc79d;
+    --status-paused: #e0b04a;
+    --status-done: #6b6d75;
     --border: #2c2d32;
     --divider: rgb(255 255 255 / 7%);
     --window-edge: rgb(255 255 255 / 18%);
@@ -146,6 +152,9 @@
   --info: #9bb9dc;
   --info-soft: #202d3e;
   --in-progress: #f0ae42;
+  --status-active: #7fc79d;
+  --status-paused: #e0b04a;
+  --status-done: #6b6d75;
   --border: #2c2d32;
   --divider: rgb(255 255 255 / 7%);
   --window-edge: rgb(255 255 255 / 18%);

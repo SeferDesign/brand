@@ -14,6 +14,9 @@
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "brand": "./bin/brand.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -38,6 +41,7 @@
   },
   "files": [
     "dist",
+    "bin",
     "guidelines",
     "images/icons/*.svg",
     "images/logo/**/*.svg",

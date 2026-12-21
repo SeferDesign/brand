@@ -109,7 +109,7 @@ const data = {
   app: source.app,
   roles: Object.fromEntries(roleNames.map((r) => [r, source.roles[r].use])),
   themes,
-  icons: { set: icons.set, size: icons.size, strokeWidth: icons.strokeWidth },
+  icons: { set: icons.set, staticVersion: icons.staticVersion, size: icons.size, strokeWidth: icons.strokeWidth },
   apps: Object.fromEntries(appNames.map((a) => [a, { icon: source.apps[a].icon, theme: source.apps[a].theme ? a : null }])),
 }
 
@@ -124,6 +124,13 @@ export function colors(theme = 'base', mode = 'light') {
   const found = themes[theme]
   if (!found) throw new Error(\`No theme "\${theme}" (have \${Object.keys(themes).join(', ')})\`)
   return found[mode]
+}
+
+/** The mark color of a client's or project's status: "active" is green, "paused" amber, anything else ("done", "archived") the quiet grey. */
+export function statusColor(status, theme = 'base', mode = 'light') {
+  const c = colors(theme, mode)
+  const key = String(status).toLowerCase()
+  return key === 'active' ? c['status-active'] : key === 'paused' ? c['status-paused'] : c['status-done']
 }
 
 export default tokens
@@ -167,7 +174,7 @@ ${companyColors}
   roles: Record<Role, string>
   themes: Record<ThemeName, Theme>
   /** The icons every app draws: Lucide. The package carries no icons. */
-  icons: { set: 'lucide'; size: number; strokeWidth: number }
+  icons: { set: 'lucide'; staticVersion: string; size: number; strokeWidth: number }
   /** \`icon\` is the strip color of the app's icon; \`theme\` names its entry in \`themes\`, or is null until it has one. */
   apps: Record<AppName, { icon: string; theme: ThemeName | null }>
 }
@@ -180,6 +187,8 @@ export const themes: Tokens['themes']
 export const icons: Tokens['icons']
 export const apps: Tokens['apps']
 export function colors(theme?: ThemeName, mode?: Mode): Colors
+/** The mark color of a client's or project's status ("active", "paused", otherwise done). */
+export function statusColor(status: string, theme?: ThemeName, mode?: Mode): string
 export default tokens
 `
 }
