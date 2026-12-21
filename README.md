@@ -8,7 +8,7 @@ The company's identity, and the style every Sefer Design Co. product shares: one
 | --- | --- |
 | Brand identity and app icon designs (Doop canvas) | [doop.vpn.rsefer.com/c/oRkgxNbITs](https://doop.vpn.rsefer.com/c/oRkgxNbITs) |
 | Brand identity (PDF) | `brand-identity.pdf` |
-| App icons, dark and light (`biz`, `pm`, `dispatch`, `reader`, `github-actions`), SVG; rounded, plus `-square` variants with square corners | `images/icons/` |
+| App icons, one per app, dark and light, SVG; rounded, plus `-square` variants with square corners | `images/icons/` |
 | Apple app icon bundles (`<app>/Icon.icon`), layered, for Xcode / Icon Composer | `images/icons/apple/` |
 | Logo wordmark: black and white, SVG, PNG, EPS, DST (embroidery) | `images/logo/wordmark/` |
 | Logo icon: S monogram, square and rounded square marks, SVG, PNG | `images/logo/icon/` |
@@ -17,6 +17,7 @@ The company's identity, and the style every Sefer Design Co. product shares: one
 | **Guidelines**: how every app looks and behaves ([index](guidelines/README.md)) | `guidelines/` |
 | npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, plus the guidelines, logos and icons | `packages/npm/` |
 | Swift package `SeferBrand`: `BrandTheme` colors, fonts, layout, motion, `Lucide` icon views | `packages/apple/` (its manifest, `Package.swift`, stays at the root: SwiftPM reads it there) |
+| The projects that use the package, and the scripts that release it and roll it out | `projects.json`, `scripts/release.mjs`, `scripts/sync-projects.mjs`, `.claude/skills/brand-sync/` |
 | Figma variables, generated from the tokens | `packages/figma/` |
 | Doop tokens and a style guide, generated from the tokens and guidelines | `packages/doop/` |
 
@@ -33,8 +34,6 @@ An app's `AGENTS.md` points at the [guidelines](guidelines/README.md) instead of
 ```sh
 npm install @seferdesign/brand
 ```
-
-The package lives in `packages/npm`, and npm cannot install a subfolder of a git repo, so this needs it published to a registry (the release flow, not set up yet). Until then, `npm pack` in `packages/npm` makes a tarball an app can install (`npm install ../brand/packages/npm/seferdesign-brand-0.1.0.tgz`).
 
 ```css
 @import "tailwindcss";
@@ -78,11 +77,19 @@ Every app draws its icons from [Lucide](https://lucide.dev), never an SF Symbol.
 
 Neither reads this repo, so each gets a generated file. They are for starting or updating a design file; the tokens stay the source.
 
-- **Figma:** `packages/figma/sync.js` makes the tokens Figma variables (Company, Base, pm, Foundations) and brings them back in step when run again. Run it in a file with the Figma MCP's `use_figma`. On a plan with one mode per collection (Starter) each theme becomes two collections, "pm / Light" and "pm / Dark"; with modes it is one collection with Light and Dark.
+- **Figma:** `packages/figma/sync.js` makes the tokens Figma variables (Company, Base, one per app theme, Foundations) and brings them back in step when run again. Run it in a file with the Figma MCP's `use_figma`. On a plan with one mode per collection (Starter) each theme becomes two collections, "<app> / Light" and "<app> / Dark"; with modes it is one collection with Light and Dark.
 - **Doop:** `packages/doop/<theme>.json` is a `create_tokens` batch (light as the default, dark as a theme) and `packages/doop/guidelines.md` is a style guide for `set_guidelines`. The brand canvas linked above keeps its own token names, so map ours onto them instead of adding a second set.
 
 ## Working in this repo
 
-Edit `tokens/tokens.json` (or a guideline), then `npm run build`. That rewrites the generated files in `packages/` (`npm/dist/`, `apple/Sources/SeferBrand/Generated/`, `figma/`, `doop/`); commit the result. `npm run check` and CI fail if it is out of date; `npm test` also checks every theme's contrast, and `swift test` the Swift package. The npm package copies the guidelines, logos and icons in when it is packed. A version is a git tag (`v0.1.0`).
+Edit `tokens/tokens.json` (or a guideline), then `npm run build`. That rewrites the generated files in `packages/` (`npm/dist/`, `apple/Sources/SeferBrand/Generated/`, `figma/`, `doop/`); commit the result. `npm run check` and CI fail if it is out of date; `npm test` also checks every theme's contrast, and `swift test` the Swift package. The npm package copies the guidelines, logos and icons in when it is packed.
+
+### Releasing
+
+One version covers both packages. `npm run release -- <patch|minor|major|1.2.3>` runs the checks and `swift test`, writes the version to `packages/npm/package.json`, commits `Release vX.Y.Z` and tags it; add `--push` to push (or run the `git push origin main vX.Y.Z` it prints). Pushing the tag runs `.github/workflows/release.yml`, which publishes the npm package to [npmjs.org](https://www.npmjs.com/package/@seferdesign/brand) and creates the GitHub release with generated notes. Swift needs nothing more: SwiftPM reads the tag. `--dry-run` shows what it would do. The first release is the version already in `package.json` (`0.1.0`).
+
+### Updating the projects
+
+`projects.json` lists the projects that use the package. `npm run sync` reports where each stands and `npm run sync -- --help` shows how to update one (it never commits). To roll a release out to every project, with the code changes and a pull request each, run the `/brand-sync` skill (`.claude/skills/brand-sync/`). A project whose app has no theme in the tokens has to get one (and a release) before it can adopt the package.
 
 A new app is `apps.<name>` in the tokens plus an icon: the steps are in [guidelines/brand.md](guidelines/brand.md). It then gets `css/<name>.css`, `BrandTheme.<name>` and an entry in the JS themes. [AGENTS.md](AGENTS.md) has the rules for working here.

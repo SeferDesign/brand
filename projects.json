@@ -1,0 +1,44 @@
+{
+  "$comment": "The projects that take their style from this package, for scripts/sync-projects.mjs and the /brand-sync skill. `dir` is the checkout's folder next to this repo (override the parent with SDC_ROOT); `app` is its name in tokens.json (`apps`), or null for a project that uses the company palette. A client is `npm` (a package.json that depends on @seferdesign/brand; `workspace` is its npm workspace, if any) or `apple` (an Xcode project that depends on the SeferBrand Swift package). `verify` runs from the project's root after an update. Add a project here when it adopts the package.",
+  "projects": {
+    "biz": {
+      "app": "biz",
+      "clients": {
+        "web": { "kind": "npm", "dir": "web", "workspace": "web", "verify": ["npm run lint", "npm test --workspace web", "npm run build --workspace web"] },
+        "apple": { "kind": "apple", "dir": "apple", "xcodeproj": "apple/SeferBiz.xcodeproj", "verify": ["make -C apple check", "make -C apple test"] }
+      }
+    },
+    "pm": {
+      "app": "pm",
+      "clients": {
+        "web": { "kind": "npm", "dir": "web", "workspace": "web", "verify": ["npm run lint", "npm test --workspace web", "npm run build --workspace web"] },
+        "apple": { "kind": "apple", "dir": "apple", "xcodeproj": "apple/PM.xcodeproj", "verify": ["make -C apple check", "make -C apple test"] }
+      }
+    },
+    "dispatch": {
+      "app": "dispatch",
+      "clients": {
+        "web": { "kind": "npm", "dir": "web", "workspace": "web", "verify": ["npm run lint", "npm test --workspace web", "npm run build --workspace web"] },
+        "apple": { "kind": "apple", "dir": "apple", "xcodeproj": "apple/Dispatch.xcodeproj", "verify": ["make -C apple check", "make -C apple test"] }
+      }
+    },
+    "github-actions-dashboard": {
+      "app": "github-actions",
+      "clients": {
+        "apple": { "kind": "apple", "dir": ".", "xcodeproj": "actionsdashboard.xcodeproj", "verify": ["make check", "make test"] }
+      }
+    },
+    "rssreader": {
+      "app": "reader",
+      "clients": {
+        "apple": { "kind": "apple", "dir": ".", "xcodeproj": "rssreader.xcodeproj", "verify": ["make check", "make test-unit"] }
+      }
+    },
+    "seferdesign.com": {
+      "app": null,
+      "clients": {
+        "web": { "kind": "npm", "dir": ".", "verify": ["npm run build"] }
+      }
+    }
+  }
+}

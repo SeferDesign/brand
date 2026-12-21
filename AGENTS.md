@@ -19,6 +19,9 @@
 - A token or role added for one platform goes to both, or the README says why not. Web and Apple use the same names (`primary` is the app accent on both).
 - The Swift package needs iOS 27 and macOS 27; don't add support for older systems.
 
+## Projects that use this
+- `projects.json` lists them; `scripts/sync-projects.mjs` and the `/brand-sync` skill (`.claude/skills/brand-sync/`) roll a release out. Add a project there when it adopts the package. A sync never edits this repo: a missing token or a new app theme is changed here, released, and then synced.
+
 ## Icons
 - Lucide only, never an SF Symbol (`guidelines/icons.md`). This repo does not carry the icons; `tokens.json` only names the set, and each app brings its own. Don't add icon files here.
 
@@ -28,4 +31,4 @@
 
 ## Public repo
 - Nothing private goes in tracked files: no emails, account ids, hostnames of private systems or secrets.
-- Releases are git tags. Don't tag or publish unless asked.
+- Releases are git tags, cut with `npm run release` (README, "Releasing"). Don't tag, push a tag or publish unless asked. Don't run `npm run sync -- --apply` or `/brand-sync` unless asked: they change other projects.

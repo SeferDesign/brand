@@ -4,7 +4,7 @@ From @seferdesign/brand (the guidelines folder). Use the canvas's tokens as var(
 
 # Brand
 
-From `brand-identity.pdf`. Two things share the name: the **company** (seferdesign.com, the wordmark, print) and the **apps** (pm, biz, dispatch, reader, github-actions). They look related on purpose, and are not the same thing.
+From `brand-identity.pdf`. Two things share the name: the **company** (seferdesign.com, the wordmark, print) and the **apps** (one per entry in `apps` in the tokens). They look related on purpose, and are not the same thing.
 
 ## The company
 

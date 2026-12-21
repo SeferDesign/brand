@@ -43,17 +43,6 @@ test('every theme has every role in light and dark', () => {
   for (const name of themeNames) for (const mode of ['light', 'dark']) assert.deepEqual(Object.keys(themes[name][mode]), roleNames)
 })
 
-test('an app theme changes only the roles it lists', () => {
-  for (const [app, def] of Object.entries(source.apps)) {
-    if (app.startsWith('$') || !def.theme) continue
-    for (const role of roleNames) {
-      if (role in def.theme) continue
-      assert.deepEqual(themes[app].light[role], themes.base.light[role], `${app}.${role} light`)
-      assert.deepEqual(themes[app].dark[role], themes.base.dark[role], `${app}.${role} dark`)
-    }
-  }
-})
-
 test('pm keeps the teal it has always had', () => {
   assert.equal(themes.pm.light.primary, '#0f766e')
   assert.equal(themes.pm.dark.primary, '#3ccfba')

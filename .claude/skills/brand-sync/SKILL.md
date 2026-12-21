@@ -1,0 +1,49 @@
+---
+name: brand-sync
+description: Bring the Sefer Design Co. projects listed in projects.json up to the latest release of the brand package and apply the style to them. Use when asked to sync, update, roll out or adopt the brand package or its guidelines across projects. Run from the brand repo.
+---
+
+# Brand sync
+
+Rolls the latest release of this repo's npm package (`@seferdesign/brand`) and Swift package (`SeferBrand`) out to every project in `projects.json`, one pull request per project. The mechanical part is `scripts/sync-projects.mjs`; the judgment part is an agent per project.
+
+Run this from the brand repo. Never edit the brand repo during a sync: if a project needs a value the tokens lack, stop and report it (see "Stop and report").
+
+## 1. See where things stand
+
+1. `git fetch --tags`, then `node scripts/sync-projects.mjs` (it only reports). Show the user the result as a short table: project, client, current version or "not adopted", literals still in the code, and any warning.
+2. There must be a release. If the report says "No release yet", stop: release first (`npm run release -- <patch|minor|major>`, then `git push origin main vX.Y.Z`, which is the user's to run or to approve). Never tag or publish on your own.
+3. Decide the set: the projects the user named, else every project that is behind or not adopted. Say which, and why any are left out. A project whose app has no theme in `tokens.json` ("no theme for …") cannot be adopted yet: its accent has to be added to the tokens and released first. That is a decision about the app's color, so ask the user which color rather than reading one out of the app.
+4. A project's **first adoption** is a bigger change than an update (its own theme file and literals give way to the package). Do the first one on its own, show the user the PR, and start the rest only after they have seen it.
+
+## 2. One agent per project
+
+Start one agent per project, in parallel, each with the brief below (fill in the `<…>`). Each works in its own git worktree of the project, so nothing touches the user's checkout:
+
+```
+git -C <project dir> fetch origin
+git -C <project dir> worktree add <project dir>-brand-sync -b brand-sync/v<version> origin/<default branch>
+```
+
+### Brief for each agent
+
+> You are bringing **<project>** up to brand package **v<version>** (`<brand repo path>`). Work only in the worktree `<worktree>`; don't touch the main checkout or the brand repo. Read the project's `AGENTS.md` first and follow it, plus the brand repo's `guidelines/` (`README.md` is the index).
+>
+> 1. Run `node <brand repo>/scripts/sync-projects.mjs --only <project> --path <worktree> --apply` (add `--offline` if there is no network). It sets the dependency and runs the project's checks. Its output lists the literal colors and icons still in the code.
+> 2. **If a client is not adopted yet**, adopt it. Web: `npm install @seferdesign/brand@<version>` import `@seferdesign/brand/css/<theme>` and `@seferdesign/brand/tailwind` in place of the project's own copy of those variables, and delete what they replace. Apple: add the Swift package `https://github.com/SeferDesign/brand.git` (up to next major from `<version>`) to the Xcode project, link `SeferBrand` to the app target, apply `.brandTheme(.<theme>)` at the root, and replace the project's own theme type with `BrandTheme`.
+> 3. **Replace literals** the report lists: colors become roles (`--primary`, `bg-muted`, `theme.mutedForeground`), type and radius come from the tokens, and an SF Symbol or other icon set becomes a Lucide icon (see `guidelines/icons.md`). Keep behavior and layout the same; where a literal has no matching role, don't invent one.
+> 4. Make sure the project's `AGENTS.md` points at the guidelines (the snippet is in `guidelines/README.md`) and drop any rule it now duplicates.
+> 5. Run the project's checks again (its `verify` list in `projects.json`). For anything that changes how a screen looks, run the app and check light and dark (and phone width where there is a compact layout); take screenshots for your report but don't commit them.
+> 6. Commit on the branch with a clear message ending `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`, push it, and open a pull request whose description says what changed, what was verified and how, and what is left, ending `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Don't merge, tag or publish.
+>
+> **Stop and report** (don't work around it) if: a role or token the project needs is missing; the app's theme is not in the tokens; its checks fail for a reason unrelated to the brand package; or the change would alter behavior. Say exactly what is needed from the brand repo.
+>
+> Your last line: `PR <url>, head <sha>, checks <pass|fail>`, or `STOPPED: <what is needed>`.
+
+## 3. Report
+
+Collect each agent's last line and give the user one table: project, PR, checks, and anything stopped with what it needs. Mention the open worktrees (`<project dir>-brand-sync`); remove one with `git -C <project dir> worktree remove <path>` only after its PR is merged or closed and the user agrees.
+
+## Stop and report
+
+Things for the brand repo, never fixed from a project: a missing token or role, a new app theme, a guideline that is wrong. List them for the user; once they are in the tokens, release and run the sync again.

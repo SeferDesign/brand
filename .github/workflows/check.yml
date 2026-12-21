@@ -19,7 +19,7 @@ jobs:
         working-directory: packages/npm
 
   swift:
-    runs-on: macos-latest
+    runs-on: xcode-27 # the package needs Swift tools 6.4 and the macOS 27 SDK, which macos-latest does not have
     steps:
       - uses: actions/checkout@v4
       - run: swift test
