@@ -6,7 +6,7 @@
 //   node scripts/sync-projects.mjs --only pm --apply       update pm to the latest release, then run its checks
 //   node scripts/sync-projects.mjs --only pm --path DIR    work in DIR (a git worktree of pm) instead of pm's own checkout
 //
-// Options: --version 1.2.3 (instead of the latest release), --local (install this checkout's npm package as a tarball, to try
+// Options: --version 1.2.3 (instead of the latest release), --local (install this checkout's npm packages as tarballs, to try
 // it before a release), --no-verify, --no-resolve (do not run xcodebuild -resolvePackageDependencies), --allow-dirty, --offline.
 //
 // --apply changes dependency files only (package.json and its lockfile, the Xcode project and Package.resolved). It never
@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
 import { spawnSync, execFileSync } from 'node:child_process'
 import { root, appNames, themedApps } from './tokens.mjs'
-import { manifest, projectDir, latestRelease, packageVersion, isVersion, compare, npmRange, xcodeRef, setXcodeRef, PACKAGE } from './lib/projects.mjs'
+import { manifest, projectDir, latestRelease, packageVersion, isVersion, compare, npmRange, xcodeRef, setXcodeRef, PACKAGE, UI_PACKAGE, PACKAGES } from './lib/projects.mjs'
 
 const { values: o } = parseArgs({
   options: {
@@ -64,6 +64,8 @@ function inspect(name) {
     if (c.kind === 'npm') {
       const file = join(cdir, 'package.json')
       client.current = existsSync(file) ? npmRange(readFileSync(file, 'utf8')) : null
+      // A project that also uses the UI controls takes them at the same version: one release covers both.
+      client.ui = existsSync(file) ? npmRange(readFileSync(file, 'utf8'), UI_PACKAGE) : null
       const web = [`${c.dir}/*.css`, `${c.dir}/*.scss`, `${c.dir}/*.js`, `${c.dir}/*.jsx`, `${c.dir}/*.ts`, `${c.dir}/*.tsx`, `${c.dir}/*.mjs`,
         ':(exclude)**/public/**', ':(exclude)**/test/**', ':(exclude)**/tests/**', ':(exclude)**/*.min.*', ':(exclude)**/cache/**']
       client.literals['colors'] = count(dir, '#[0-9a-fA-F]{6}([^0-9a-zA-Z]|$)', web)
@@ -90,6 +92,7 @@ function report(info) {
     const state = c.current ? `uses ${c.current}${target && !c.current.endsWith(target) ? `  (latest ${target})` : ''}` : 'not adopted'
     const lit = Object.entries(c.literals).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(', ') || 'none'
     console.log(`  ${cname.padEnd(6)} ${c.kind === 'npm' ? PACKAGE : 'SeferBrand'}: ${state}\n         still literal: ${lit}`)
+    if (c.ui) console.log(`         ${UI_PACKAGE}: uses ${c.ui}${target && !c.ui.endsWith(target) ? `  (latest ${target})` : ''}`)
   }
   if (info.themed === false) console.log(`  ! no theme for "${manifest.projects[info.name].app}" in tokens.json: its accent has to be added there (and released) first`)
   console.log(`  AGENTS.md points at the guidelines: ${info.guidelines ? 'yes' : 'no'}`)
@@ -106,16 +109,21 @@ function applyClient(info, cname) {
 
   if (c.kind === 'npm') {
     const installIn = info.dir
-    let spec = `${PACKAGE}@${target}`
+    // @seferdesign/brand, and @seferdesign/ui too where the project uses it: both are at the release's version.
+    const names = state.ui ? [PACKAGE, UI_PACKAGE] : [PACKAGE]
+    let specs = names.map((name) => `${name}@${target}`)
     if (o.local) {
       const out = mkdtempSync(join(tmpdir(), 'brand-pack-'))
-      const packed = run(`npm pack --pack-destination ${out} --silent`, join(root, 'packages/npm'))
-      if (packed.status !== 0) return { ok: false, note: `npm pack failed:\n${packed.stderr}` }
-      spec = join(out, packed.stdout.trim().split('\n').at(-1))
+      specs = []
+      for (const name of names) {
+        const packed = run(`npm pack --pack-destination ${out} --silent`, join(root, PACKAGES[name]))
+        if (packed.status !== 0) return { ok: false, note: `npm pack failed:\n${packed.stderr}` }
+        specs.push(join(out, packed.stdout.trim().split('\n').at(-1)))
+      }
     }
-    const r = run(`npm install ${JSON.stringify(spec)}${c.workspace ? ` --workspace ${c.workspace}` : ''}`, installIn)
+    const r = run(`npm install ${specs.map((spec) => JSON.stringify(spec)).join(' ')}${c.workspace ? ` --workspace ${c.workspace}` : ''}`, installIn)
     if (r.status !== 0) return { ok: false, note: `npm install failed:\n${(r.stderr || r.stdout).split('\n').slice(-12).join('\n')}` }
-    return { ok: true, note: o.local ? 'installed this checkout as a tarball: do not commit it' : `now ${npmRange(readFileSync(join(cdir, 'package.json'), 'utf8'))}` }
+    return { ok: true, note: o.local ? 'installed this checkout as a tarball: do not commit it' : `now ${npmRange(readFileSync(join(cdir, 'package.json'), 'utf8'))}${state.ui ? ` (and ${UI_PACKAGE})` : ''}` }
   }
 
   if (o.local) return { ok: false, note: '--local is for npm; for Swift, point the project at this checkout in Xcode (Add Local package)' }

@@ -6,7 +6,7 @@
 
 | Platform | Use |
 | --- | --- |
-| Web (React) | `lucide-react` (an optional peer dependency of `@seferdesign/brand`): `import { Bell } from "lucide-react"`. |
+| Web (React) | `lucide-react` (a peer dependency of `@seferdesign/ui`; the brand package itself has no React): `import { Bell } from "lucide-react"`. |
 | Web (anything else), email, WordPress | `lucide-static`: its `icons/<name>.svg` files (`currentColor`, 24 px). |
 | Apple | An asset catalog in the app, with one image set per icon called `lucide-<name>`, built from `lucide-static` (SVG, black, 16 pt, template rendering, vector preserved). The brand package draws them: `Lucide("bell")`, `Label("Title", icon: "bell")`, `Button("Title", icon: "bell") { }`. |
 

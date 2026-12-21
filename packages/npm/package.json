@@ -49,14 +49,6 @@
   "engines": {
     "node": ">=20"
   },
-  "peerDependencies": {
-    "lucide-react": "*"
-  },
-  "peerDependenciesMeta": {
-    "lucide-react": {
-      "optional": true
-    }
-  },
   "publishConfig": {
     "access": "public",
     "provenance": true

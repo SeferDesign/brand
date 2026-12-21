@@ -1,0 +1,28 @@
+/* The arrival motion of every Sefer Design Co. web app (the Apple apps' `reveal`; see SeferUI). Needs @seferdesign/brand's theme CSS for the
+   --motion-* variables, which are 0 for people who ask their system for less motion, so nothing slides or fades in for them.
+
+     @import "@seferdesign/ui/css";
+
+   `motion-arrive` on a container: its children (a page's heading, then its lanes) fade in and rise a few pixels, one after another. Put it
+   on the page's content when the site first opens, not on every page after (that would feel slow). `motion-fade` is for a single thing that
+   appears where it stands (a lane that is opened). Both ease out and finish in under a third of a second. */
+@keyframes motion-rise {
+  from { opacity: 0; transform: translateY(var(--motion-rise, 8px)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes motion-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.motion-arrive > * { animation: motion-rise var(--motion-reveal, 300ms) ease-out both; }
+.motion-arrive > :nth-child(2) { animation-delay: var(--motion-stagger, 50ms); }
+.motion-arrive > :nth-child(3) { animation-delay: calc(var(--motion-stagger, 50ms) * 2); }
+.motion-arrive > :nth-child(4) { animation-delay: calc(var(--motion-stagger, 50ms) * 3); }
+.motion-arrive > :nth-child(5) { animation-delay: calc(var(--motion-stagger, 50ms) * 4); }
+.motion-arrive > :nth-child(n + 6) { animation-delay: calc(var(--motion-stagger, 50ms) * 5); }
+.motion-fade { animation: motion-fade var(--motion-fade, 220ms) ease-out both; }
+
+/* Without the brand's variables a system that asks for less motion still gets none. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-arrive > *, .motion-fade { animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+}

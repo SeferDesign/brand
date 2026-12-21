@@ -6,6 +6,9 @@ import { execFileSync } from 'node:child_process'
 import { root } from '../tokens.mjs'
 
 export const PACKAGE = '@seferdesign/brand'
+export const UI_PACKAGE = '@seferdesign/ui'
+/** The npm packages of this repo, each in its own folder under packages/. One version covers all of them and the Swift package. */
+export const PACKAGES = { [PACKAGE]: 'packages/npm', [UI_PACKAGE]: 'packages/ui' }
 export const manifest = JSON.parse(readFileSync(join(root, 'projects.json'), 'utf8'))
 
 /** Where the projects live: next to this repo, or under SDC_ROOT. */
@@ -40,15 +43,15 @@ export function latestRelease({ fetch = true } = {}) {
   return tags.sort(compare).at(-1) ?? null
 }
 
-/** The version in packages/npm/package.json, the one place a release version is written. */
+/** The version in packages/npm/package.json: the one a release reads (packages/ui/package.json is written to match, and a test keeps them equal). */
 export const packageVersion = () => JSON.parse(readFileSync(join(root, 'packages/npm/package.json'), 'utf8')).version
 
 // ---------------------------------------------------------------- how a project depends on the package
 
-/** The range an npm package.json asks of @seferdesign/brand, or null. */
-export function npmRange(packageJsonText) {
+/** The range an npm package.json asks of @seferdesign/brand (or of `name`, such as @seferdesign/ui), or null. */
+export function npmRange(packageJsonText, name = PACKAGE) {
   const pkg = JSON.parse(packageJsonText)
-  return pkg.dependencies?.[PACKAGE] ?? pkg.devDependencies?.[PACKAGE] ?? pkg.peerDependencies?.[PACKAGE] ?? null
+  return pkg.dependencies?.[name] ?? pkg.devDependencies?.[name] ?? pkg.peerDependencies?.[name] ?? null
 }
 
 const REF_BLOCK = /(\t\t\w+ \/\* XCRemoteSwiftPackageReference "[^"]+" \*\/ = \{\n)([\s\S]*?)(\n\t\t\};)/g

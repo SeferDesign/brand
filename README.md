@@ -1,6 +1,6 @@
 # Sefer Design Co. Brand
 
-The company's identity, and the style every Sefer Design Co. product shares: one token file, an npm package and a Swift package built from it, shared guidelines, logos and app icons.
+The company's identity, and the style every Sefer Design Co. product shares: one token file, an npm package and a Swift package built from it, the shared UI controls for web and Apple, guidelines, logos and app icons.
 
 ## What is here
 
@@ -15,8 +15,9 @@ The company's identity, and the style every Sefer Design Co. product shares: one
 | Business card front and back, AI and PDF | `business-cards/` |
 | **Tokens**: colors (light and dark), type, radius, motion, the icon set; the single source of truth | `tokens/tokens.json` |
 | **Guidelines**: how every app looks and behaves ([index](guidelines/README.md)) | `guidelines/` |
-| npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, plus the guidelines, logos and icons | `packages/npm/` |
-| Swift package `SeferBrand`: `BrandTheme` colors, fonts, layout, motion, `Lucide` icon views | `packages/apple/` (its manifest, `Package.swift`, stays at the root: SwiftPM reads it there) |
+| npm package `@seferdesign/brand`: CSS, Tailwind v4, JS, plus the guidelines, logos and icons (no React) | `packages/npm/` |
+| npm package `@seferdesign/ui`: the shared React controls (color picker, rich select, grouped menus, chips, filter bar, motion) | `packages/ui/` |
+| Swift package, two products: `SeferBrand` (`BrandTheme` colors, fonts, layout, motion, `Lucide` icon views) and `SeferUI` (the same controls for SwiftUI) | `packages/apple/` (its manifest, `Package.swift`, stays at the root: SwiftPM reads it there) |
 | The projects that use the package, and the scripts that release it and roll it out | `projects.json`, `scripts/release.mjs`, `scripts/sync-projects.mjs`, `.claude/skills/brand-sync/` |
 | Figma variables, generated from the tokens | `packages/figma/` |
 | Doop tokens and a style guide, generated from the tokens and guidelines | `packages/doop/` |
@@ -79,9 +80,28 @@ Text("Hi").foregroundStyle(Brand.mutedForeground)   // a role, anywhere
 Lucide("bell", size: 14 * BrandFont.scale)          // sizes beside text grow 1.1x on iPhone and iPad
 ```
 
+### Shared controls (web: `@seferdesign/ui`, Apple: `SeferUI`)
+
+The controls that [guidelines/interface.md](guidelines/interface.md) says every app builds the same way ship here, so an app imports them instead of writing its own: a color picker (swatches, none, any color, hex), the rich select / rich menu picker with its source-logo, color-dot and avatar marks, the grouped menu wrapper (skips empty groups, never doubles a divider), Hairline, capsule Chip, GroupStrip and FilterBar, and the arrival motion. They are drawn with the roles above, so they follow the app's theme.
+
+```sh
+npm install @seferdesign/ui   # React, Radix and lucide-react are its peer dependencies; @seferdesign/brand itself has no React
+```
+
+```swift
+// the app target links SeferUI next to SeferBrand; an app that wants only the style links SeferBrand alone
+// target: .product(name: "SeferUI", package: "brand")
+import SeferUI
+
+ColorField(hex: $hex)
+RichMenuPicker(selection: $source, options: [.init("github", "GitHub", mark: .source("github")), .init("acme", "Acme", mark: .color(.blue))])
+```
+
+The web package's names, install and Tailwind setup are in [packages/ui/README.md](packages/ui/README.md); the Apple twin of each control has the same name (`ColorPicker` is `ColorField`, `RichSelect` is `RichMenuPicker`, `DropdownMenuGroups` is `MenuGroups`). On Apple, source logos come from the app's asset catalog (`LogoGitHub`, `LogoClickUp`, `LogoLinear`, `LogoJira`, `LogoBitbucket`), as the Lucide icons do.
+
 ### Icons: Lucide
 
-Every app draws its icons from [Lucide](https://lucide.dev), never an SF Symbol. This repo does not carry them; it names the set and each app brings its own: `lucide-react` on the web, and on Apple an asset catalog built from `lucide-static`, drawn by the package's `Lucide("bell")`, `Label("Title", icon: "bell")` and `Button("Title", icon: "bell") { }` (with `.menuIcons()` on a menu). Where each platform gets them and how to use them: [guidelines/icons.md](guidelines/icons.md).
+Every app draws its icons from [Lucide](https://lucide.dev), never an SF Symbol. This repo does not carry them; it names the set and each app brings its own: `lucide-react` on the web (a peer dependency of `@seferdesign/ui`), and on Apple an asset catalog built from `lucide-static`, drawn by the package's `Lucide("bell")`, `Label("Title", icon: "bell")` and `Button("Title", icon: "bell") { }` (with `.menuIcons()` on a menu). Where each platform gets them and how to use them: [guidelines/icons.md](guidelines/icons.md).
 
 ### Figma and Doop
 
@@ -92,11 +112,11 @@ Neither reads this repo, so each gets a generated file. They are for starting or
 
 ## Working in this repo
 
-Edit `tokens/tokens.json` (or a guideline), then `npm run build`. That rewrites the generated files in `packages/` (`npm/dist/`, `apple/Sources/SeferBrand/Generated/`, `figma/`, `doop/`); commit the result. `npm run check` and CI fail if it is out of date; `npm test` also checks every theme's contrast, and `swift test` the Swift package. The npm package copies the guidelines, logos and icons in when it is packed.
+Edit `tokens/tokens.json` (or a guideline), then `npm run build`. That rewrites the generated files in `packages/` (`npm/dist/`, `apple/Sources/SeferBrand/Generated/`, `figma/`, `doop/`); commit the result. `npm run check` and CI fail if it is out of date; `npm test` also checks every theme's contrast and the packaging of both npm packages, and `swift test` the Swift package. The npm package copies the guidelines, logos and icons in when it is packed. `packages/ui/` and `packages/apple/Sources/SeferUI/` are written by hand (nothing to build): a new token role and the control that uses it are one pull request.
 
 ### Releasing
 
-One version covers both packages. `npm run release -- <patch|minor|major|1.2.3>` runs the checks and `swift test`, writes the version to `packages/npm/package.json`, commits `Release vX.Y.Z` and tags it; add `--push` to push (or run the `git push origin main vX.Y.Z` it prints). Pushing the tag runs `.github/workflows/release.yml`, which attaches the npm package's tarball to the GitHub release (generated notes) and, when the repository secret `NPM_TOKEN` is set, publishes it to [npmjs.org](https://www.npmjs.com/package/@seferdesign/brand) too. Swift needs nothing more: SwiftPM reads the tag. `--dry-run` shows what it would do. The first release is the version already in `package.json` (`0.1.0`).
+One tag and one version cover everything: `@seferdesign/brand`, `@seferdesign/ui` and the Swift products `SeferBrand` and `SeferUI`. A change to only one of them (a UI-only fix, say) still bumps the shared version, so "pm is on brand 0.2.0" describes the whole look. `npm run release -- <patch|minor|major|1.2.3>` runs the checks and `swift test`, writes the version to `packages/npm/package.json` and `packages/ui/package.json`, commits `Release vX.Y.Z` and tags it; add `--push` to push (or run the `git push origin main vX.Y.Z` it prints). Pushing the tag runs `.github/workflows/release.yml`, which attaches both npm tarballs to the GitHub release (generated notes) and, when the repository secret `NPM_TOKEN` is set, publishes them to npmjs.org too ([brand](https://www.npmjs.com/package/@seferdesign/brand), then [ui](https://www.npmjs.com/package/@seferdesign/ui)). Swift needs nothing more: SwiftPM reads the tag. `--dry-run` shows what it would do. The first release is the version already in `package.json` (`0.1.0`).
 
 ### Updating the projects
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Cuts a release: one version for both packages. The npm package's version is written to packages/npm/package.json, and the tag
-// `vX.Y.Z` is what the Swift package (and `scripts/sync-projects.mjs`) reads. Pushing the tag runs .github/workflows/release.yml,
-// which publishes the npm package to npmjs.org and creates the GitHub release.
+// Cuts a release: one tag and one version for everything here, even when only one package changed. The version is written to
+// packages/npm/package.json (@seferdesign/brand) and packages/ui/package.json (@seferdesign/ui), and the tag `vX.Y.Z` is what the Swift
+// products (SeferBrand and SeferUI) and `scripts/sync-projects.mjs` read. Pushing the tag runs .github/workflows/release.yml, which
+// publishes both npm packages to npmjs.org (when a token is set) and creates the GitHub release.
 //
 //   node scripts/release.mjs <patch|minor|major|1.2.3> [--push] [--dry-run] [--skip-swift]
 //
@@ -11,7 +12,7 @@ import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { spawnSync, execFileSync } from 'node:child_process'
 import { root } from './tokens.mjs'
-import { bump, compare, isVersion, packageVersion, latestRelease } from './lib/projects.mjs'
+import { bump, compare, isVersion, packageVersion, latestRelease, PACKAGES } from './lib/projects.mjs'
 
 const { values: o, positionals } = parseArgs({
   allowPositionals: true,
@@ -52,17 +53,22 @@ step('npm run check', 'npm', ['run', 'check', '--silent'])
 step('npm test', 'npm', ['test', '--silent'])
 if (!o['skip-swift']) step('swift test', 'swift', ['test'])
 
-if (next !== current) {
-  const file = join(root, 'packages/npm/package.json')
-  writeFileSync(file, readFileSync(file, 'utf8').replace(/("version": ")[^"]+(")/, `$1${next}$2`))
-  git('add', 'packages/npm/package.json')
-  git('commit', '-m', `Release ${tag}`)
+// Every package takes the new version, so a change to one of them (a UI-only change, say) still moves the shared version.
+const files = Object.values(PACKAGES).map((dir) => `${dir}/package.json`)
+const stale = files.filter((f) => JSON.parse(readFileSync(join(root, f), 'utf8')).version !== current)
+if (next !== current || stale.length) {
+  for (const f of files) {
+    const file = join(root, f)
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/("version": ")[^"]+(")/, `$1${next}$2`))
+  }
+  git('add', ...files)
+  if (git('status', '--porcelain', '--', ...files)) git('commit', '-m', `Release ${tag}`)
 }
 git('tag', '-a', tag, '-m', `Release ${tag}`)
 console.log(`\nTagged ${tag}.`)
 if (o.push && hasRemote) {
   step('git push', 'git', ['push', 'origin', defaultBranch, tag])
-  console.log('Pushed. The release workflow publishes the npm package and creates the GitHub release.')
+  console.log('Pushed. The release workflow publishes the npm packages and creates the GitHub release.')
 } else {
   console.log(`Publish it with: git push origin ${defaultBranch} ${tag}`)
 }

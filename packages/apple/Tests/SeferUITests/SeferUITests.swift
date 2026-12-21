@@ -1,0 +1,24 @@
+import SwiftUI
+import Testing
+@testable import SeferUI
+
+@Test func hexIsReadInAnyCase() {
+    #expect(HexColor.normalize("3A7BD5") == "#3a7bd5")
+    #expect(HexColor.normalize("#3a7bd5") == "#3a7bd5")
+    #expect(HexColor.normalize(" #37D ") == "#3377dd")
+    #expect(HexColor.normalize("#3a7bd") == nil)
+    #expect(HexColor.normalize("blue") == nil)
+    #expect(HexColor.normalize("") == nil)
+    #expect(HexColor.normalize(nil) == nil)
+}
+
+@Test func hexIsWrittenFromColorComponents() {
+    #expect(HexColor.hex(red: 0, green: 0.5, blue: 1) == "#0080ff")
+    #expect(HexColor.hex(red: -1, green: 2, blue: 0) == "#00ff00") // clamped
+}
+
+@Test func thePaletteIsSixteenDistinctColors() {
+    #expect(HexColor.palette.count == 16)
+    #expect(Set(HexColor.palette.map(\.value)).count == 16)
+    #expect(HexColor.palette.allSatisfy { HexColor.normalize($0.value) == $0.value })
+}
