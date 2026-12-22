@@ -1,10 +1,22 @@
 {
   "fill": {
-    "solid": "srgb:0.08627,0.23922,0.47843,1.00000"
+    "solid": "srgb:0.12157,0.33333,0.64706,1.00000"
   },
   "groups": [
     {
       "layers": [
+        {
+          "glass": false,
+          "image-name": "strip.svg",
+          "name": "App color",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        },
         {
           "glass": false,
           "image-name": "dot.svg",
@@ -21,18 +33,6 @@
           "glass": false,
           "image-name": "glyph.svg",
           "name": "Letters",
-          "position": {
-            "scale": 1,
-            "translation-in-points": [
-              0,
-              0
-            ]
-          }
-        },
-        {
-          "glass": false,
-          "image-name": "block.svg",
-          "name": "App color",
           "position": {
             "scale": 1,
             "translation-in-points": [
