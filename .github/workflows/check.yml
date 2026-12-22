@@ -19,10 +19,3 @@ jobs:
         working-directory: packages/npm
       - run: npm pack --dry-run
         working-directory: packages/ui
-
-  swift:
-    runs-on: xcode-27 # the package needs Swift tools 6.4 and the macOS 27 SDK, which macos-latest does not have
-    steps:
-      - uses: actions/checkout@v4
-      - run: swift test
-      - run: swift build --target SeferBrand -Xswiftc -application-extension # a widget or share extension links SeferBrand

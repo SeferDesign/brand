@@ -4,7 +4,7 @@ One command cuts a release, one tag publishes it:
 
 ```sh
 git checkout main && git pull
-npm run release -- --push     # checks, tests, swift test, writes the version, commits, tags, pushes
+npm run release -- --push     # checks, tests, swift test and build, writes the version, commits, tags, pushes
 ```
 
 `--dry-run` shows the version and what stands in the way, and changes nothing. Without `--push` the release is committed and tagged locally, and the script prints the `git push` that publishes it. Never tag by hand: the tag has to match the version in both `package.json` files, and the workflow refuses a tag that does not.
@@ -27,7 +27,8 @@ An app asks for `^2026.12.1` (npm) or "up to next major from 2026.12.1" (Xcode).
 2. Runs `npm run check` and `npm test`.
 3. Publishes `@seferdesign/brand`, then `@seferdesign/ui` (it peers on brand), to [npmjs.org](https://www.npmjs.com/org/seferdesign) with provenance. A version that is already there is skipped, so a run that failed halfway can be run again from the Actions tab.
 4. Creates the GitHub release with generated notes and both tarballs attached.
-5. In a second job on the macOS 27 runner: `swift test`, then a throwaway package that depends on this tag from GitHub and builds `SeferBrand` and `SeferUI`, the way Xcode will in an app.
+
+The workflow has no Mac job (GitHub's `xcode-27` runner often never picked it up). `npm run release` runs the Swift checks on your Mac before it tags.
 
 Swift needs no publishing: SwiftPM reads the tag from the public repository. There is no registry to sign up for.
 

@@ -50,7 +50,11 @@ const step = (label, cmd, args) => {
 }
 step('npm run check', 'npm', ['run', 'check', '--silent'])
 step('npm test', 'npm', ['test', '--silent'])
-if (!o['skip-swift']) step('swift test', 'swift', ['test'])
+// CI has no Mac, so this is where a release is checked in Swift (the second build is what a widget or share extension links).
+if (!o['skip-swift']) {
+  step('swift test', 'swift', ['test'])
+  step('swift build SeferBrand for an extension', 'swift', ['build', '--target', 'SeferBrand', '-Xswiftc', '-application-extension'])
+}
 
 // Every package takes the new version, so a change to one of them (a UI-only change, say) still moves the shared version.
 const files = Object.values(PACKAGES).map((dir) => `${dir}/package.json`)
