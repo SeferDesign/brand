@@ -50,6 +50,7 @@ The Swift manifest, `Package.swift`, stays at the repo root: SwiftPM reads a rem
 | Brand identity (PDF) | `brand-identity.pdf` |
 | App icons, one per app, dark and light, SVG; rounded, plus `-square` variants with square corners | `images/icons/` |
 | Apple app icon bundles (`<app>/Icon.icon`), layered, for Xcode / Icon Composer | `images/icons/apple/` |
+| Test-build icons, generated: `<app>-test.svg`, `-test-square.svg` and `<app>/IconTest.icon` ([when to use them](guidelines/brand.md)) | `images/icons/` |
 | Logo wordmark: black and white, SVG, PNG, EPS, DST (embroidery) | `images/logo/wordmark/` |
 | Logo icon: S monogram, square and rounded square marks, SVG, PNG | `images/logo/icon/` |
 | Business card front and back, AI and PDF | `business-cards/` |

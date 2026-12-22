@@ -3,6 +3,7 @@
 //   packages/npm/dist/css/*, index.js, index.d.ts, tokens.json        (npm package)
 //   packages/apple/Sources/SeferBrand/Generated/BrandTokens.swift      (Swift package)
 //   packages/figma/sync.js, packages/doop/*                            (Figma variables, Doop canvases)
+//   images/icons/*-test*.svg, images/icons/apple/<app>/IconTest.icon   (each app's test-build icon)
 // The output is committed, so installing either package needs no build step.
 //   node scripts/build.mjs           write the files
 //   node scripts/build.mjs --check   fail if the committed files are out of date (CI)
@@ -11,6 +12,7 @@ import { dirname, join, relative } from 'node:path'
 import { root, source, parseColor, roleNames, appNames, themedApps, themes, themeNames, icons } from './tokens.mjs'
 import { figmaOutputs } from './figma.mjs'
 import { doopOutputs } from './doop.mjs'
+import { testIconOutputs } from './test-icons.mjs'
 
 const check = process.argv.includes('--check')
 
@@ -435,6 +437,7 @@ const outputs = {
   'packages/apple/Sources/SeferBrand/Generated/BrandTokens.swift': swiftFile(),
   ...figmaOutputs(),
   ...doopOutputs(),
+  ...testIconOutputs(),
 }
 
 /** Folders that are generated whole: a file there that no output names (an icon removed from the list) is stale. */
