@@ -3,7 +3,7 @@
 
 ## Source of truth
 - `tokens/tokens.json` holds every color, size, radius and motion value. Change it, then run `npm run build`; commit the result.
-- Everything under `packages/` that `npm run build` writes (`npm/dist/`, `apple/Sources/SeferBrand/Generated/`, `figma/`, `doop/`) is generated. Never edit it by hand; `npm run check` (and CI) fails when it is stale.
+- Everything under `packages/` that `npm run build` writes (`npm/dist/`, `apple/Sources/SeferBrand/Generated/`, `figma/`, `doop/`) is generated, as are the test-build icons (`images/icons/*-test*.svg`, `images/icons/apple/*/IconTest.icon`, from `scripts/test-icons.mjs`). Never edit it by hand; `npm run check` (and CI) fails when it is stale.
 - `guidelines/` is written by hand and shared by every app (index in `guidelines/README.md`). An app's own `AGENTS.md` points at it instead of copying it. `packages/doop/guidelines.md` is built from it and must stay under Doop's 24,000 characters. Where a guideline and the tokens disagree, the tokens win.
 - A new app: `guidelines/brand.md` ("A new app").
 
