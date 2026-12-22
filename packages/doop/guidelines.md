@@ -121,6 +121,20 @@ Controls that every app builds the same way, so a person who knows one knows the
 
 - A description pulled from GitHub, ClickUp, Linear or Jira is shown as Markdown, never as raw HTML. A command line prints the source text.
 
+## Sidebar
+
+- An app's sidebar is the shared one (`Sidebar` and its parts, web; `SidebarList`, `SidebarSection` and `SidebarRow`, Apple): pages in named sections, the open page filled, the account at the foot.
+- A section's name starts where its rows' icons do, never indented past them. A section that folds has a chevron after its name (the web's at the far end).
+
+## Search and commands (web)
+
+- ⌘K (Ctrl-K) opens one `CommandPalette`, from a `CommandPaletteTrigger` in the sidebar's header, never a button in the page's header. Before anything is typed it offers what a person most likely wants (create, views, commands); typing finds records and pages. Every item has an icon.
+- On Apple a launcher is the app's own, and an app with no need for one has none.
+
+## Sign in (web)
+
+- The sign-in page is `LoginForm`: the app's mark, email, password, two-factor code, "Forgot your password?" (small and quiet) and a passkey. An app gives it how to sign in, never its own markup or classes.
+
 ## Mac
 
 - A page's own controls (view switches, filters, New, Edit, Delete) go in the window's toolbar. The iPhone and iPad keep them in the page's title. The Mac has one window.

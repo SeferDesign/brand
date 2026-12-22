@@ -13,6 +13,9 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | Layout. |
 | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` | Arrival motion. |
 | `Button`, `Badge`, `Alert`, `Card`, `Empty`, `Table`, `Tabs`, `Textarea`, `Kbd`, `Skeleton`, `Spinner`, `Toaster`, `PageHeading` | none | The basic components every app uses: shadcn-style, in the brand's roles, one set for all apps. Web only: SwiftUI has `Button`, `GroupBox`, `Table`, `TabView`, `ProgressView` and the rest natively, drawn by `BrandTheme`; `PageHeading` is an Apple screen's navigation title. |
+| `Sidebar…`, `SidebarSection` | `SidebarList`, `SidebarSection`, `SidebarRow` | The sidebar: named sections of pages, a drawer on a narrow screen. |
+| `CommandPalette`, `CommandPaletteTrigger` | none | ⌘K search and commands, opened from the sidebar. Web only: an Apple launcher is the app's own. |
+| `LoginForm` | none | The sign-in page. Web only. |
 | `ThemeSwitch` | none | Light, Dark or System, with a Light and a Dark preview. Web only: the cookie and `data-theme` are the web's, and an Apple app keeps its own appearance setting. |
 | `shell.css`: `page-heading`, `section-heading`, `record-form`, `task-list`... | none | The page shell's classes. Web only: SwiftUI has no class names; the roles and sizes behind them are `BrandTheme` and `BrandLayout`. |
 | `@seferdesign/ui/eslint` | none | The shared jsx-a11y lint block. Web only. |
@@ -20,7 +23,7 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 ## Use it
 
 ```sh
-npm install @seferdesign/ui @seferdesign/brand react react-dom lucide-react @radix-ui/react-dropdown-menu @radix-ui/react-slot @radix-ui/react-tabs sonner
+npm install @seferdesign/ui @seferdesign/brand react react-dom lucide-react @radix-ui/react-dropdown-menu @radix-ui/react-slot @radix-ui/react-tabs @radix-ui/react-dialog @radix-ui/react-tooltip cmdk sonner
 ```
 
 ```css
@@ -65,6 +68,41 @@ import { Button, Card, CardHeader, CardTitle, CardContent, Badge } from "@seferd
 
 <Card><CardHeader><CardTitle>Retainer <Badge variant="success">On track</Badge></CardTitle></CardHeader>
   <CardContent><Button size="sm" variant="outline">Open</Button></CardContent></Card>
+```
+
+### Sidebar and command palette
+
+`CommandPalette` wraps the shell (so ⌘K works while a narrow screen's drawer is shut) and `CommandPaletteTrigger` sits in the sidebar's header. The app filters and searches: give `groups` for the current `query`.
+
+```jsx
+<SidebarProvider defaultOpen={sidebarOpen}>          {/* read the sidebar_state cookie on the server */}
+  <CommandPalette query={query} onQueryChange={setQuery} loading={loading} placeholder="Search clients, invoices…"
+    groups={[{ heading: "Create", items: [{ key: "new-invoice", label: "New invoice", detail: "Create a client invoice", icon: FileText, href: "/invoices/new" }] }]}
+    onSelect={(item) => router.push(item.href)}>
+    <Sidebar collapsible="icon">
+      <SidebarHeader><Brand /><CommandPaletteTrigger /></SidebarHeader>
+      <SidebarContent>
+        <SidebarSection id="work" label="Focus" folded={folded.includes("work")} onToggle={toggleSection}>   {/* no onToggle: never folds */}
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild isActive={path === "/"} tooltip="Today"><Link href="/"><CalendarCheck /><span>Today</span></Link></SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarSection>
+      </SidebarContent>
+      <SidebarRail />
+    </Sidebar>
+    <SidebarInset><SidebarTrigger />{children}</SidebarInset>
+  </CommandPalette>
+</SidebarProvider>
+```
+
+The sidebar is 16rem wide; `style={{ "--sidebar-width": "15.25rem" }}` on the provider changes it. `useSidebar()` gives `state`, `isMobile`, `setOpenMobile` and `toggleSidebar`.
+
+### Sign in
+
+```jsx
+<LoginForm brand={<Brand />} Link={NextLink}
+  onSubmit={async ({ email, password, code }) => { await api("/auth/login", { email, password, otp_attempt: code }); router.replace(returnTo); }}
+  onPasskey={async () => { await signInWithPasskey(); router.replace(returnTo); }} />   {/* throw an Error to show its message */}
 ```
 
 ### Theme switch
