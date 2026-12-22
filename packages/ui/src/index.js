@@ -22,5 +22,12 @@ export { Skeleton } from './skeleton.jsx'
 export { Spinner } from './spinner.jsx'
 export { Toaster } from './toaster.jsx'
 export { default as ThemeSwitch, ThemeSample } from './ThemeSwitch.jsx'
+export {
+  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu,
+  SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail,
+  SidebarSection, SidebarTrigger, useSidebar,
+} from './sidebar.jsx'
+export { CommandPalette, CommandPaletteTrigger } from './command-palette.jsx'
+export { LoginForm } from './login.jsx'
 export { palette, normalizeHex } from './colors.js'
 export { cn } from './cn.js'

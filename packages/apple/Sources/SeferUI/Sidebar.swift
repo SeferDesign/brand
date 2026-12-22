@@ -1,0 +1,141 @@
+import SwiftUI
+import SeferBrand
+
+// The sidebar of every Apple app, drawn the same way: a list of named sections of rows. A section's name starts where its rows' icons do.
+// The web package (`@seferdesign/ui`) has the twin: Sidebar, SidebarSection.
+
+/// The sizes the sidebar's rows and section names share, so the two cannot drift apart.
+public nonisolated enum SidebarMetrics {
+    /// The list's own margin from the sidebar's edges.
+    public static let listPadding: CGFloat = 8
+    /// Between a row's edge and the column its icon is centered in.
+    public static let rowPadding: CGFloat = 10
+    public static let iconColumn: CGFloat = 20
+    public static let iconSize: CGFloat = 16 * BrandFont.scale
+    /// A section's name starts at its rows' icons: the row's padding and the space beside the icon in its column.
+    public static let labelInset: CGFloat = rowPadding + (iconColumn - iconSize) / 2
+}
+
+/// The scrolling part of a sidebar: `SidebarRow`s and `SidebarSection`s.
+public struct SidebarList<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    public init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    public var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 2) { content }
+                .padding(.horizontal, SidebarMetrics.listPadding)
+                .padding(.top, SidebarMetrics.listPadding)
+        }
+    }
+}
+
+/// A section's name and its rows. With `onToggle` the name is a button that folds the section away (and brings it back); the app keeps
+/// `isFolded`, so it can save it with the person.
+public struct SidebarSection<Content: View>: View {
+    var title: String
+    var isFolded: Bool
+    var onToggle: (() -> Void)?
+    @ViewBuilder var content: Content
+    @Environment(\.brandTheme) private var theme
+
+    public init(_ title: String, isFolded: Bool = false, onToggle: (() -> Void)? = nil, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.isFolded = isFolded
+        self.onToggle = onToggle
+        self.content = content()
+    }
+
+    private var label: some View {
+        HStack(spacing: 4) {
+            Text(title).font(BrandFont.small.weight(.medium))
+            if onToggle != nil { Lucide(isFolded ? "chevron-right" : "chevron-down", size: 10 * BrandFont.scale) }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(theme.subtleForeground)
+        .padding(.horizontal, SidebarMetrics.labelInset).padding(.top, 16).padding(.bottom, 3)
+        .contentShape(Rectangle())
+    }
+
+    public var body: some View {
+        if let onToggle {
+            Button(action: onToggle) { label }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(title), \(isFolded ? "hidden" : "shown")")
+                .accessibilityHint(isFolded ? "Shows the pages" : "Hides the pages")
+                .accessibilityAddTraits(.isHeader)
+        } else {
+            label.accessibilityAddTraits(.isHeader)
+        }
+        if !isFolded || onToggle == nil { content }
+    }
+}
+
+/// One page in the sidebar: its Lucide icon and name, filled when it is the page open and lit under the pointer when it is not.
+/// `isQuiet` greys a page with nothing in it (it still opens); `count` is a red badge, said as `countLabel`.
+public struct SidebarRow: View {
+    var title: String
+    var icon: String
+    var isSelected: Bool
+    var isQuiet: Bool
+    var count: Int
+    var countLabel: String?
+    var action: () -> Void
+    @Environment(\.brandTheme) private var theme
+
+    public init(_ title: String, icon: String, isSelected: Bool = false, isQuiet: Bool = false, count: Int = 0, countLabel: String? = nil, action: @escaping () -> Void) {
+        self.title = title
+        self.icon = icon
+        self.isSelected = isSelected
+        self.isQuiet = isQuiet
+        self.count = count
+        self.countLabel = countLabel
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Lucide(icon, size: SidebarMetrics.iconSize).frame(width: SidebarMetrics.iconColumn)
+                    .foregroundStyle(isSelected ? theme.foreground : theme.subtleForeground.opacity(isQuiet ? 0.6 : 1))
+                Text(title).font(.system(size: 13.5 * BrandFont.scale, weight: isSelected ? .medium : .regular))
+                    .foregroundStyle(isSelected ? theme.foreground : isQuiet ? theme.subtleForeground : theme.mutedForeground)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                Spacer(minLength: 4)
+                if count > 0 {
+                    Text("\(count)").font(.system(size: 11 * BrandFont.scale, weight: .medium)).monospacedDigit().foregroundStyle(.white)
+                        .padding(.horizontal, 5).padding(.vertical, 1).background(theme.danger, in: Capsule())
+                        .accessibilityLabel(countLabel ?? "\(count)")
+                }
+            }
+            .padding(.horizontal, SidebarMetrics.rowPadding).frame(height: BrandLayout.touchHeight)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(SidebarRowStyle(isSelected: isSelected))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+private struct SidebarRowStyle: ButtonStyle {
+    var isSelected: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        Lit(configuration: configuration, isSelected: isSelected)
+    }
+
+    private struct Lit: View {
+        var configuration: ButtonStyleConfiguration
+        var isSelected: Bool
+        @Environment(\.brandTheme) private var theme
+        @State private var hovering = false
+
+        var body: some View {
+            configuration.label
+                .background(isSelected || configuration.isPressed ? theme.selected : hovering ? theme.hover : .clear, in: RoundedRectangle(cornerRadius: 6))
+                .onHover { hovering = $0 }
+        }
+    }
+}

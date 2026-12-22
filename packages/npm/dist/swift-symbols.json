@@ -47,6 +47,10 @@
       "OptionChipLabel",
       "QuietButtonStyle",
       "RichMenuPicker",
+      "SidebarList",
+      "SidebarMetrics",
+      "SidebarRow",
+      "SidebarSection",
       "SourceLogo"
     ],
     "members": [
