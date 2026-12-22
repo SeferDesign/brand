@@ -14,7 +14,7 @@
 - `packages/npm` ships files from the root (guidelines, logos, icons) by copying them in on `prepack` (`scripts/pack-assets.mjs`); the copies are git-ignored.
 
 ## Checks
-- `npm run check` and `npm test` (node:test, includes WCAG contrast of every theme and mode). `swift test` for the Swift package.
+- `npm run check` and `npm test` (node:test, includes WCAG contrast of every theme and mode). `swift test` for the Swift package. CI has no Mac, so run `swift test` and `swift build --target SeferBrand -Xswiftc -application-extension` before merging a Swift change.
 - Every text pair in every theme clears 4.5:1; there are no exceptions in the test.
 
 ## Keep both packages in step

@@ -10,7 +10,8 @@ Edit `tokens/tokens.json` (or a guideline), then `npm run build`. That rewrites 
 | --- | --- |
 | `npm run check` | Fails if the generated files are out of date (CI runs it too) |
 | `npm test` | Also checks every theme's contrast and the packaging of both npm packages |
-| `swift test` | The Swift package |
+| `swift test` | The Swift package. CI does not run it, so run it before merging a Swift change |
+| `swift build --target SeferBrand -Xswiftc -application-extension` | That `SeferBrand` still links into a widget or share extension |
 
 The npm package copies the guidelines, logos and icons in when it is packed. `packages/ui/` and `packages/apple/Sources/SeferUI/` are written by hand (nothing to build): a new token role and the control that uses it are one pull request.
 
@@ -19,10 +20,10 @@ The npm package copies the guidelines, logos and icons in when it is packed. `pa
 One tag and one version cover everything: `@seferdesign/brand`, `@seferdesign/ui` and the Swift products `SeferBrand` and `SeferUI`. The version is the date, `YEAR.MONTH.N` (`2026.12.1` is the first release of December 2026; nothing is zero-padded, because npm and SwiftPM read the tag as semver). A change to only one package (a UI-only fix, say) still gets one, so "pm is on brand 2026.12.2" describes the whole look.
 
 ```sh
-npm run release -- --push      # check, test, swift test, write the version, commit "Release vX", tag, push
+npm run release -- --push      # check, test, swift test and build, write the version, commit "Release vX", tag, push
 ```
 
-`--dry-run` shows the version and what stands in the way. Pushing the tag runs `.github/workflows/release.yml`: it publishes both npm packages to [npmjs.org](https://www.npmjs.com/org/seferdesign) (brand, then ui; with provenance; a version already there is skipped, so a failed run can be run again), creates the GitHub release with both tarballs, and builds the Swift products from the tag the way an app does. Swift needs no publishing: SwiftPM reads the tag.
+`--dry-run` shows the version and what stands in the way. Pushing the tag runs `.github/workflows/release.yml`: it publishes both npm packages to [npmjs.org](https://www.npmjs.com/org/seferdesign) (brand, then ui; with provenance; a version already there is skipped, so a failed run can be run again) and creates the GitHub release with both tarballs. It does not build Swift: the release script has done that on your Mac. Swift needs no publishing: SwiftPM reads the tag.
 
 [RELEASING.md](../RELEASING.md) has the npmjs.org setup (trusted publishing, so there is never a token) and what to do when a release fails.
 

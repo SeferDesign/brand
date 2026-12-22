@@ -51,27 +51,3 @@ jobs:
       - run: gh release create "${GITHUB_REF_NAME}" --generate-notes --verify-tag "$RUNNER_TEMP"/seferdesign-brand-*.tgz "$RUNNER_TEMP"/seferdesign-ui-*.tgz
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  # What an app does when it takes the Swift package: resolve this tag from GitHub and build both products, the way Xcode will.
-  swift:
-    runs-on: xcode-27 # the package needs Swift tools 6.4 and the macOS 27 SDK, which macos-latest does not have
-    steps:
-      - uses: actions/checkout@v4
-      - run: swift test
-      - name: A consumer resolves and builds the tag
-        run: |
-          version="${GITHUB_REF_NAME#v}"
-          dir="$(mktemp -d)"
-          mkdir -p "$dir/Sources/Consumer"
-          cat > "$dir/Package.swift" <<MANIFEST
-          // swift-tools-version: 6.4
-          import PackageDescription
-          let package = Package(
-              name: "Consumer",
-              platforms: [.macOS(.v27), .iOS(.v27)],
-              dependencies: [.package(url: "https://github.com/${GITHUB_REPOSITORY}.git", exact: "${version}")],
-              targets: [.target(name: "Consumer", dependencies: [.product(name: "SeferBrand", package: "brand"), .product(name: "SeferUI", package: "brand")], path: "Sources/Consumer")]
-          )
-          MANIFEST
-          printf 'import SeferBrand\nimport SeferUI\npublic let theme = BrandTheme.pm\n' > "$dir/Sources/Consumer/Consumer.swift"
-          cd "$dir" && swift build
