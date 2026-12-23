@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="nanit app icon, light, square">
+  <title>nanit (light, square)</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6F6F8"/></linearGradient>
+    <clipPath id="c"><rect width="200" height="200"/></clipPath>
+  </defs>
+  
+  <rect width="200" height="200" fill="url(#g)"/>
+  <rect y="176" width="200" height="24" fill="#4F5BC4" clip-path="url(#c)"/>
+  <path d="M33.77 153L44.31 153L44.31 111.37L44.52 111.37L73.43 153L82.87 153L82.87 93.81L72.37 93.81L72.37 135.28L72.12 135.28L43.29 93.81L33.77 93.81ZM92.3 153L102.51 153L102.51 127.78C102.51 121.5 106.24 117.23 112.11 117.23C117.93 117.23 120.81 120.72 120.81 126.91L120.81 153L131.02 153L131.02 124.86C131.02 114.77 125.56 108.62 116.01 108.62C109.4 108.62 104.97 111.66 102.72 116.33L102.51 116.33L102.51 109.52L92.3 109.52Z" fill="#1B1C1F"/>
+  <circle cx="144.26" cy="145.86" r="7.14" fill="#D98E1F"/>
+</svg>
