@@ -114,6 +114,11 @@ Controls that every app builds the same way, so a person who knows one knows the
 - The set is the same in every app, so a variant an app needs (a new button kind, a new alert tone) is added to the shared component, not to the app. On Apple, SwiftUI's own controls are drawn by `BrandTheme`, and a button gives a little under a press (`pressFeel`).
 - A badge is a capsule (it is the quiet kind of chip, for a state or a count); a button gives a little under a press; an alert is `destructive`, `success`, `info` or `warning`, each in its `-soft` background and its own text role.
 
+## Toasts and status
+
+- What something did, or how far it is, is a toast at the bottom of the window (`Toaster`, web; `.toast(_:)`, Apple). One that is done goes by itself; one still going stays.
+- An installed Apple app says which release it is at the foot of its sidebar (`SidebarStatusLine`); a click looks for a newer one.
+
 ## Appearance
 
 - The web's light, dark or system choice is one `ThemeSwitch` (`<ThemeSwitch app="pm" initial={choice} />`) with a small Light and a Dark preview under it, so the choice can be judged before it is made; it sets `data-theme` and the app's cookie (`themeCookie`, `themeOf`; design.md). It has no Apple twin: the cookie and `data-theme` are the web's, and an Apple app keeps its own appearance setting.

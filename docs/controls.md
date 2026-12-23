@@ -9,6 +9,9 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | Grouped menu wrapper (skips empty groups, never doubles a divider) | `DropdownMenuGroups` | `MenuGroups` |
 | Hairline, capsule Chip, GroupStrip, FilterBar | same names | same names |
 | Arrival motion | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` |
+| Toast | `Toaster` | `Toast`, `ToastCard`, `.toast(_:)` |
+| Progress of a long step | Apple only | `StepProgressBar` |
+| Sidebar's status line (release, last sync) | Apple only | `SidebarStatusLine` |
 | Sidebar, with named sections that can fold | `Sidebar…`, `SidebarSection` | `SidebarList`, `SidebarSection`, `SidebarRow` |
 | Search and command palette (⌘K), opened from the sidebar | `CommandPalette`, `CommandPaletteTrigger` | web only |
 | Sign-in page | `LoginForm` | web only |
@@ -54,3 +57,9 @@ Source logos come from the app's asset catalog (`LogoGitHub`, `LogoClickUp`, `Lo
 - **The command palette:** pm's Mac launcher is a floating window with its own global shortcut, tied to pm's tasks and agents; biz has no need for one. A second app that wants a launcher is the time to share it.
 - **`LoginForm`:** an Apple app signs in to a server it is told about, so its screen asks for more than the web page does.
 - **The ESLint block.**
+
+## Why some pieces are Apple only
+
+- **`StepProgressBar` and `SidebarStatusLine`:** they came with updating an installed app from its checkout ([app-utils](https://github.com/SeferDesign/app-utils)). A web app is deployed with its server, so it has nothing to update; a web twin waits for a web app that needs one.
+
+The toast and status line use the Lucide icons `hourglass`, `circle-check` and `triangle-alert`, plus whichever the app passes, from its own asset catalog.

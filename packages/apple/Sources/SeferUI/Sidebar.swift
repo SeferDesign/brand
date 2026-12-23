@@ -139,3 +139,63 @@ private struct SidebarRowStyle: ButtonStyle {
         }
     }
 }
+
+/// A small line at the foot of the sidebar: a status with a Lucide icon (a release number, the last sync). With `action` it is a
+/// button, lit under the pointer; `isBusy` turns the icon into a spinner and stops the button.
+public struct SidebarStatusLine: View {
+    /// `quiet` for what only informs, `muted` for what can be acted on, `attention` for what is waiting to be.
+    public enum Tone: Sendable { case quiet, muted, attention }
+
+    var text: String
+    var icon: String
+    var tone: Tone
+    var isBusy: Bool
+    var trailingIcon: String?
+    var action: (() -> Void)?
+    @Environment(\.brandTheme) private var theme
+    @State private var hovering = false
+
+    public init(_ text: String, icon: String, tone: Tone = .quiet, isBusy: Bool = false, trailingIcon: String? = nil, action: (() -> Void)? = nil) {
+        self.text = text
+        self.icon = icon
+        self.tone = tone
+        self.isBusy = isBusy
+        self.trailingIcon = trailingIcon
+        self.action = action
+    }
+
+    private var color: Color {
+        switch tone {
+        case .quiet: theme.subtleForeground
+        case .muted: theme.mutedForeground
+        case .attention: theme.inProgress
+        }
+    }
+
+    private var label: some View {
+        HStack(spacing: 6) {
+            Group {
+                if isBusy { ProgressView().controlSize(.mini).scaleEffect(0.8) } else { Lucide(icon, size: 10 * BrandFont.scale) }
+            }
+            .frame(width: 10 * BrandFont.scale)
+            Text(text).font(BrandFont.tiny).lineLimit(1).truncationMode(.middle)
+            Spacer(minLength: 0)
+            if let trailingIcon, !isBusy { Lucide(trailingIcon, size: 10 * BrandFont.scale).foregroundStyle(theme.subtleForeground) }
+        }
+        .foregroundStyle(color)
+        .padding(.horizontal, SidebarMetrics.rowPadding).padding(.vertical, 4)
+        .contentShape(Rectangle())
+    }
+
+    public var body: some View {
+        if let action {
+            Button(action: action) { label }
+                .buttonStyle(.plain)
+                .background(hovering ? theme.hover : .clear, in: RoundedRectangle(cornerRadius: 6))
+                .onHover { hovering = $0 }
+                .disabled(isBusy)
+        } else {
+            label.accessibilityElement(children: .combine)
+        }
+    }
+}

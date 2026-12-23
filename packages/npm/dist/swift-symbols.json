@@ -51,14 +51,19 @@
       "SidebarMetrics",
       "SidebarRow",
       "SidebarSection",
-      "SourceLogo"
+      "SidebarStatusLine",
+      "SourceLogo",
+      "StepProgressBar",
+      "Toast",
+      "ToastCard"
     ],
     "members": [
       "dropdown",
       "pop",
       "pressFeel",
       "reveal",
-      "softFocus"
+      "softFocus",
+      "toast"
     ],
     "inits": {
       "Label": [
