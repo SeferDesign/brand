@@ -46,7 +46,6 @@ test('pm keeps the teal it has always had', () => {
 
 test('every app icon color is in the icon the repo ships', () => {
   for (const [app, def] of Object.entries(source.apps)) {
-    // nanit keeps its own icon: there is none here to check.
     if (app.startsWith('$') || !existsSync(join(root, `images/icons/apple/${app}/Icon.icon`))) continue
     const svg = readFileSync(join(root, `images/icons/${app}-light.svg`), 'utf8').toLowerCase()
     assert.ok(svg.includes(`fill="${def.icon}"`), `${app}: ${def.icon} is not in ${app}-light.svg`)
