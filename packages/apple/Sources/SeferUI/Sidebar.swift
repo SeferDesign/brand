@@ -151,16 +151,18 @@ public struct SidebarStatusLine: View {
     var tone: Tone
     var isBusy: Bool
     var trailingIcon: String?
+    var lines: Int
     var action: (() -> Void)?
     @Environment(\.brandTheme) private var theme
     @State private var hovering = false
 
-    public init(_ text: String, icon: String, tone: Tone = .quiet, isBusy: Bool = false, trailingIcon: String? = nil, action: (() -> Void)? = nil) {
+    public init(_ text: String, icon: String, tone: Tone = .quiet, isBusy: Bool = false, trailingIcon: String? = nil, lines: Int = 1, action: (() -> Void)? = nil) {
         self.text = text
         self.icon = icon
         self.tone = tone
         self.isBusy = isBusy
         self.trailingIcon = trailingIcon
+        self.lines = lines
         self.action = action
     }
 
@@ -173,12 +175,13 @@ public struct SidebarStatusLine: View {
     }
 
     private var label: some View {
-        HStack(spacing: 6) {
+        HStack(alignment: lines > 1 ? .top : .center, spacing: 6) {
             Group {
                 if isBusy { ProgressView().controlSize(.mini).scaleEffect(0.8) } else { Lucide(icon, size: 10 * BrandFont.scale) }
             }
             .frame(width: 10 * BrandFont.scale)
-            Text(text).font(BrandFont.tiny).lineLimit(1).truncationMode(.middle)
+            Text(text).font(BrandFont.tiny).lineLimit(lines).truncationMode(.middle).multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: lines > 1)
             Spacer(minLength: 0)
             if let trailingIcon, !isBusy { Lucide(trailingIcon, size: 10 * BrandFont.scale).foregroundStyle(theme.subtleForeground) }
         }
