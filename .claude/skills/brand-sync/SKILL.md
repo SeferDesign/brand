@@ -5,7 +5,7 @@ description: Bring the Sefer Design Co. projects listed in projects.json up to t
 
 # Brand sync
 
-Rolls the latest release of this repo's npm packages (`@seferdesign/brand`, and `@seferdesign/ui` where a project uses it) and Swift package (`SeferBrand`, and `SeferUI` where an app links it) out to every project in `projects.json`, one pull request per project. The mechanical part is `scripts/sync-projects.mjs`; the judgment part is an agent per project.
+Rolls the latest release of this repo's npm packages (`@seferdesign/brand`, and `@seferdesign/ui` where a project uses it) and Swift package (`SeferBrand`, and `SeferUI` where an app links it; a `swift` client in `projects.json` asks for it in its `Package.swift`) out to every project in `projects.json`, one pull request per project. The mechanical part is `scripts/sync-projects.mjs`; the judgment part is an agent per project.
 
 Run this from the brand repo. Never edit the brand repo during a sync: if a project needs a value the tokens lack, stop and report it (see "Stop and report").
 

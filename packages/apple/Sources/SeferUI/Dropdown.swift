@@ -38,7 +38,12 @@ private struct DropdownAnchor: NSViewRepresentable {
         let coordinator = context.coordinator
         coordinator.close = { isPresented = false }
         if isPresented {
-            if coordinator.panel == nil && !coordinator.replaced { coordinator.show(from: view, content: content, theme: theme) }
+            if coordinator.panel == nil {
+                if !coordinator.replaced { coordinator.show(from: view, content: content, theme: theme) }
+            } else {
+                // The list stays open while what it shows changes (several choices ticked, one after another).
+                coordinator.update(content: content, theme: theme)
+            }
         } else {
             coordinator.replaced = false
             coordinator.hide()
@@ -64,15 +69,7 @@ private struct DropdownAnchor: NSViewRepresentable {
                 DispatchQueue.main.async { other.close() }
             }
             Self.open = self
-            let host = NSHostingView(rootView: AnyView(
-                content
-                    .brandTheme(theme)
-                    .background(theme.raised)
-                    .clipShape(RoundedRectangle(cornerRadius: DropdownShape.panelRadius, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: DropdownShape.panelRadius, style: .continuous).strokeBorder(theme.divider, lineWidth: 1))
-                    // The panel is a little bigger than the list so the shadow has room, and the list sits in the middle of it.
-                    .padding(12)
-            ))
+            let host = NSHostingView(rootView: Self.framed(content, theme: theme))
             host.sizingOptions = [.intrinsicContentSize]
             let size = host.fittingSize
             let panel = DropdownPanel(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
@@ -102,6 +99,22 @@ private struct DropdownAnchor: NSViewRepresentable {
                 // Choosing a row closes it first; a click anywhere else ends up here.
                 MainActor.assumeIsolated { self?.dismissed() }
             }
+        }
+
+        func update(content: AnyView, theme: BrandTheme) {
+            (panel?.contentView as? NSHostingView<AnyView>)?.rootView = Self.framed(content, theme: theme)
+        }
+
+        private static func framed(_ content: AnyView, theme: BrandTheme) -> AnyView {
+            AnyView(
+                content
+                    .brandTheme(theme)
+                    .background(theme.raised)
+                    .clipShape(RoundedRectangle(cornerRadius: DropdownShape.panelRadius, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: DropdownShape.panelRadius, style: .continuous).strokeBorder(theme.divider, lineWidth: 1))
+                    // The panel is a little bigger than the list so the shadow has room, and the list sits in the middle of it.
+                    .padding(12)
+            )
         }
 
         /// A list with a search field starts with the cursor in it, so typing narrows the list at once. SwiftUI's own focus does not always land

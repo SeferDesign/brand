@@ -26,9 +26,12 @@ function isHex(digits) {
   return /[a-f]/i.test(digits) || /^(\d)\1+$/.test(digits)
 }
 
+// Tailwind's own palette (`text-teal-600`, `dark:hover:bg-red-500/20`), which skips the roles as a hex value does.
+const PALETTE_CLASS = /(?<![\w-])(?:bg|text|border(?:-[trblxyse])?|ring(?:-offset)?|inset-ring|inset-shadow|outline|fill|stroke|from|via|to|shadow|drop-shadow|decoration|divide|accent|caret|placeholder)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)(?![\w-])/g
+
 /** The color literals in a piece of text: hex colors (`#fff`, `#1A2B3C`, `#1a2b3c80`) and color functions with numbers in them
  *  (`rgb(0 0 0 / 50%)`, `hsl(210, 40%, 50%)`, `oklch(0.5 0.1 200)`). `rgb(var(--x))` and `hsl(${h} 50% 50%)` take their value from a role or
- *  data, so they are not literals. */
+ *  data, so they are not literals. A class from Tailwind's palette (`text-teal-600`) is one too. */
 export function colorLiterals(text) {
   const found = []
   for (const m of text.matchAll(HEX)) {
@@ -38,13 +41,16 @@ export function colorLiterals(text) {
     found.push(m[0])
   }
   for (const m of text.matchAll(FUNCTION_COLOR)) found.push(m[0].replace(/\(\s*[\d.]$/, '(…)'))
+  for (const m of text.matchAll(PALETTE_CLASS)) found.push(m[0])
   return found
 }
 
 // ---------------------------------------------------------------- what each kind of client counts
 
 const OTHER_ICONS = /(?:from|require\()\s*['"](?:react-icons|@heroicons|@radix-ui\/react-icons|@tabler\/icons|@fortawesome|@phosphor-icons|@mui\/icons-material|bootstrap-icons|feather-icons|iconoir)/
-const SWIFT_COLOR = /\b(?:Color|NSColor|UIColor)\(\s*(?:\.\w+\s*,\s*)?(?:red|hue|hex|white)\b|\bColor\.(?:red|orange|yellow|green|mint|teal|cyan|blue|indigo|purple|pink|brown)\b|\b0x[0-9A-Fa-f]{6}\b/
+// A color made from written values (`Color(red: 0.1, …)`, `Color(hex: "#ff0000")`, `Color(hex: client.color ?? "#888888")`), a system hue or
+// a hex number. A color made from data (`Color(hex: client.color)`, `Color(red: rgb.r, …)`) is not one.
+const SWIFT_COLOR = /\b(?:Color|NSColor|UIColor)\(\s*(?:\.\w+\s*,\s*)?(?:(?:red|hue|white):\s*[\d.]|hex:\s*(?:\d|[^()\n]*"#?[0-9A-Fa-f]{3,8}"))|\bColor\.(?:red|orange|yellow|green|mint|teal|cyan|blue|indigo|purple|pink|brown)\b|\b0x[0-9A-Fa-f]{6}\b/
 const SF_SYMBOL = /\bsystem(?:Name|Image|SymbolName)\s*:/
 
 export const RULES = {

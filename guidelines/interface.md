@@ -7,6 +7,7 @@ Controls that every app builds the same way, so a person who knows one knows the
 ## Pickers and dropdowns
 
 - **Where the options have something to show, show it**: a source's logo, a client's color, an account's avatar, an icon. Use the rich select (`RichSelect`, web) and rich menu picker (`RichMenuPicker`, Apple), not a plain `<select>` or `Picker`. The marks are a source's logo (`SourceLogo`), a color dot (`ColorDot`, `.color`) and an avatar (`Avatar`, `.avatar`). A plain one is fine when there is nothing to add (a number of days).
+- A long list is searched, and several can be chosen at once where that is what is meant: the same control with `searchable` and `multiple` (`RichMenuPicker(selections:)` on Apple, which searches a list of five or more by itself). Do not build a combobox.
 - A list that drops down from a control is one component; do not build a second kind per page.
 
 ## Menus
@@ -22,6 +23,8 @@ Controls that every app builds the same way, so a person who knows one knows the
 ## Chips, strips and filters
 
 - A chip is a capsule with a hairline outline and small quiet text (`Chip`); what is only a note about a list (a day's birthdays) is a quiet strip of chips above it, not rows in it (`GroupStrip`). A line between two parts of a page is a `Hairline`, in the divider color, never the system's separator.
+- What has been picked is shown as chips, each with its own remove button (`Chip` with `onRemove`; `action` for another button).
+- How much is done or used is a `ProgressBar`, with a `marker` where it should be by now; never a bar drawn in the app.
 - Every list page's filters are one `FilterBar` under its title: an optional leading control, the search, the filters (each only its icon until something is chosen), and a quiet Clear while any is set.
 - Things arrive with `motion-arrive` (web) and `reveal` (Apple), and a pressed button gives a little (`pressFeel`); see design.md for the values.
 
@@ -31,11 +34,20 @@ Controls that every app builds the same way, so a person who knows one knows the
 - The set is the same in every app, so a variant an app needs (a new button kind, a new alert tone) is added to the shared component, not to the app. On Apple, SwiftUI's own controls are drawn by `BrandTheme`, and a button gives a little under a press (`pressFeel`).
 - A badge is a capsule (it is the quiet kind of chip, for a state or a count); a button gives a little under a press; an alert is `destructive`, `success`, `info` or `warning`, each in its `-soft` background and its own text role.
 
+## Buttons on Apple
+
+- `.quiet` and `.prominent` are the everyday two (`.quietFill` in a grid, `.prominentLarge` for a screen's main call to action). Cancel is `.cancel`, a way to finish something in a color is `.tinted(_)`, and a bare icon or a row that should light up under the pointer is `.hoverIcon` or `.hover`. On the web these are `Button`'s variants and sizes.
+- A search box over a list is `SearchField`, or `SearchChip` in a row of filters (Apple; on the web it is the `FilterBar`'s search or the command palette).
+
+## Dialogs (web)
+
+- A dialog is `Dialog` and a pane from the side is `Sheet`, both with a title. Apple uses SwiftUI's own sheets and alerts.
+
 ## Toasts and status
 
 - What something did, or how far it is, is a toast at the bottom of the window (`Toaster`, web; `.toast(_:)`, Apple). One that is done goes by itself; one still going stays.
 - What the status line below started (a check for a newer release, an update) is said in that line, not a toast, and only toasted where no sidebar is on screen.
-- An installed Apple app says which release it is at the foot of its sidebar (`SidebarStatusLine`); a click looks for a newer one.
+- An installed Apple app says which release it is at the foot of its sidebar (`SidebarStatusLine`); a click looks for a newer one. A line that failed is `danger` and one that just succeeded is `success`.
 
 ## Appearance
 

@@ -127,7 +127,9 @@ export interface Tokens {
   app: {
     font: { sans: string; mono: string }
     radius: number
-    type: Record<string, { size: number; weight: string; design?: string }>
+    radiusSmall: number
+    radiusMedium: number
+    type: Record<string, { size: number; weight: string; textStyle: string; design?: string }>
     touchScale: number
     layout: Record<string, { pointer: number; touch: number }>
     motion: Record<string, Record<string, number | string>>

@@ -7,10 +7,12 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 | Here | Apple | What |
 | --- | --- | --- |
 | `ColorPicker` | `ColorField` | Swatches, none, any color and a hex field. Never a bare text box for a color. |
-| `RichSelect` | `RichMenuPicker` | A select whose options carry a mark and a second line; `compactValue` shrinks it to its icon in a row of filters. |
+| `RichSelect` | `RichMenuPicker` | A select whose options carry a mark and a second line; `searchable` and `multiple` for a long list and for several at once; `compactValue` shrinks it to its icon in a row of filters. |
 | `SourceLogo`, `ColorDot`, `Avatar` | `SourceLogo`, `RichMenuPicker.Mark` | The marks: a source's logo, a color dot, a person's picture. |
 | `DropdownMenu…`, `DropdownMenuGroups` | `MenuGroups`, `MenuGroup` | Menu parts; the grouped wrapper skips empty groups and never doubles a divider. |
 | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | Layout. |
+| `ProgressBar` | `ProgressBar` | A thin bar of what is done or used, with an optional marker for where it should be by now. |
+| `Dialog…`, `Sheet…` | none | A dialog and a side sheet. Web only: SwiftUI has its own. |
 | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` | Arrival motion. |
 | `Button`, `Badge`, `Alert`, `Card`, `Empty`, `Table`, `Tabs`, `Textarea`, `Kbd`, `Skeleton`, `Spinner`, `Toaster`, `PageHeading` | none | The basic components every app uses: shadcn-style, in the brand's roles, one set for all apps. Web only: SwiftUI has `Button`, `GroupBox`, `Table`, `TabView`, `ProgressView` and the rest natively, drawn by `BrandTheme`; `PageHeading` is an Apple screen's navigation title. |
 | `Sidebar…`, `SidebarSection` | `SidebarList`, `SidebarSection`, `SidebarRow` | The sidebar: named sections of pages, a drawer on a narrow screen. |
@@ -23,7 +25,7 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 ## Use it
 
 ```sh
-npm install @seferdesign/ui @seferdesign/brand react react-dom lucide-react @radix-ui/react-dropdown-menu @radix-ui/react-slot @radix-ui/react-tabs @radix-ui/react-dialog @radix-ui/react-tooltip cmdk sonner
+npm install @seferdesign/ui @seferdesign/brand react react-dom lucide-react @radix-ui/react-dropdown-menu @radix-ui/react-popover @radix-ui/react-slot @radix-ui/react-tabs @radix-ui/react-dialog @radix-ui/react-tooltip cmdk sonner
 ```
 
 ```css
@@ -68,6 +70,19 @@ import { Button, Card, CardHeader, CardTitle, CardContent, Badge } from "@seferd
 
 <Card><CardHeader><CardTitle>Retainer <Badge variant="success">On track</Badge></CardTitle></CardHeader>
   <CardContent><Button size="sm" variant="outline">Open</Button></CardContent></Card>
+```
+
+### Searching and choosing several
+
+```jsx
+<RichSelect multiple aria-label="Clients" placeholder="All clients" value={clients} onValueChange={setClients} options={options} />
+
+// A list read from somewhere else, where typing something that is not in it is allowed.
+<RichSelect multiple aria-label="Repositories" value={repos} onValueChange={setRepos} options={found} loading={loading}
+  onOpenChange={(open) => open && load()} onCreate={(text) => setRepos([...repos, text])} />
+{repos.map((repo) => <Chip key={repo} onRemove={() => setRepos(repos.filter((each) => each !== repo))}>{repo}</Chip>)}
+// A button with a word, shown while the chip is pointed at (always, on a touch screen)
+<Chip icon={<Cake />} action={{ label: 'Message about Jane', text: 'Message', icon: <MessageSquare />, reveal: 'hover', onClick: message }}>Jane</Chip>
 ```
 
 ### Sidebar and command palette

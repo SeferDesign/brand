@@ -65,4 +65,19 @@ export function npmRange(packageJsonText, name = PACKAGE) {
 // Reading and editing an Xcode project's reference to the package is shared with `brand adopt` (it ships in the npm package).
 export { xcodeRef, setXcodeRef } from '../../packages/npm/bin/xcode.mjs'
 
+// A Swift package depends on brand in its Package.swift: `.package(url: "https://github.com/SeferDesign/brand", from: "1.2.3")`.
+const SWIFT_REF = /(\.package\(\s*url:\s*"https:\/\/github\.com\/SeferDesign\/brand(?:\.git)?"\s*,\s*from:\s*")(\d+\.\d+\.\d+)(")/i
+
+/** The version a Package.swift asks of brand `from:`, or null when it does not depend on it that way. */
+export const swiftRef = (manifestText) => SWIFT_REF.exec(manifestText)?.[2] ?? null
+
+/** The Package.swift asking `from: version`, or null when there is no such reference to change. */
+export const setSwiftRef = (manifestText, version) => (swiftRef(manifestText) ? manifestText.replace(SWIFT_REF, `$1${version}$3`) : null)
+
+// A Makefile without a package.json pins the `brand` command it runs: `npx --yes @seferdesign/brand@1.2.3 literals`.
+const PIN = /(@seferdesign\/brand@)\d+\.\d+\.\d+/g
+
+/** The text with every pinned `brand` command at `version`, or null when it pins none. */
+export const setPinned = (text, version) => (text.search(PIN) < 0 ? null : text.replace(PIN, `$1${version}`))
+
 export const exists = existsSync

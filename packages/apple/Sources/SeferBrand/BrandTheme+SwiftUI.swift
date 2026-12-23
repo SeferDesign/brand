@@ -30,7 +30,7 @@ public struct BrandTextStyle: Sendable, Equatable {
 }
 
 /// What differs between a pointer (Mac) and a finger (iPhone, iPad).
-func pointerOrTouch(_ pointer: CGFloat, _ touch: CGFloat) -> CGFloat {
+package func pointerOrTouch(_ pointer: CGFloat, _ touch: CGFloat) -> CGFloat {
     #if os(macOS)
     pointer
     #else

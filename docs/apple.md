@@ -42,6 +42,8 @@ npx @seferdesign/brand accent pm --out PM/Assets.xcassets                  # Acc
 
 ## Widgets and share extensions
 
+`BrandFont` sizes follow Dynamic Type on iPhone and iPad; `BrandFont.sized(17, weight: .semibold)` makes a size the set does not have that does too. A widget that only calls `Brand.use` also sets `.brandTheme(…)` on views that hold SeferUI controls, which read the environment. `BrandLayout` has the three corners (`radius`, `radiusMedium`, `radiusSmall`) and `BrandMotion.quickFade` is the fade of a control lighting up.
+
 `SeferBrand` is safe in an app extension: it uses no API that extensions lack, and CI builds it with `-application-extension` (macOS and iOS). A widget or share extension target links the `SeferBrand` product like the app does, and gets the same roles, `BrandFont` sizes (`.small`, `.tiny`, `.title`...) and status colors, in place of `Color.orange`, `.red` and system text styles. In a widget, an urgent or late mark is `danger` and work under way is `in-progress`.
 
 An extension is a process of its own, so two things differ:

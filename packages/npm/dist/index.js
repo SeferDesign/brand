@@ -54,34 +54,43 @@ export const tokens = {
       "mono": "ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, monospace"
     },
     "radius": 10,
+    "radiusSmall": 6,
+    "radiusMedium": 8,
     "type": {
       "body": {
         "size": 14,
-        "weight": "regular"
+        "weight": "regular",
+        "textStyle": "body"
       },
       "rowTitle": {
         "size": 14,
-        "weight": "medium"
+        "weight": "medium",
+        "textStyle": "body"
       },
       "small": {
         "size": 12.5,
-        "weight": "regular"
+        "weight": "regular",
+        "textStyle": "subheadline"
       },
       "tiny": {
         "size": 11.5,
-        "weight": "regular"
+        "weight": "regular",
+        "textStyle": "caption"
       },
       "title": {
         "size": 28,
-        "weight": "semibold"
+        "weight": "semibold",
+        "textStyle": "title"
       },
       "heading": {
         "size": 14,
-        "weight": "medium"
+        "weight": "medium",
+        "textStyle": "body"
       },
       "mono": {
         "size": 12,
         "weight": "regular",
+        "textStyle": "footnote",
         "design": "monospaced"
       }
     },
@@ -115,6 +124,11 @@ export const tokens = {
         "duration": 0.22,
         "curve": "ease-out",
         "use": "Something fading in where it stands."
+      },
+      "quickFade": {
+        "duration": 0.12,
+        "curve": "ease-out",
+        "use": "A control lighting up under the pointer or a press."
       },
       "release": {
         "response": 0.28,

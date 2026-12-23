@@ -49,6 +49,7 @@ function themeCss() {
     'motion-reveal': `${app.motion.reveal.duration * 1000}ms`,
     'motion-fold': `${app.motion.fold.duration * 1000}ms`,
     'motion-fade': `${app.motion.fade.duration * 1000}ms`,
+    'motion-quick-fade': `${app.motion.quickFade.duration * 1000}ms`,
     'motion-stagger': `${Math.round(app.motion.stagger.duration * 1000)}ms`,
     'motion-rise': `${app.motion.rise.distance}px`,
   }
@@ -56,7 +57,7 @@ function themeCss() {
     `/* ${HEADER}\n   The base theme: shared neutrals, status colors, radius, fonts and motion. An app's own file (css/<app>.css) imports this and changes its accent. */`,
     `:root {\n${cssBlock('  ', shared)}\n}`,
     modeBlocks(themes.base),
-    `/* Less motion: nothing slides or fades in. */\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --motion-reveal: 0ms;\n    --motion-fold: 0ms;\n    --motion-fade: 0ms;\n    --motion-stagger: 0ms;\n    --motion-rise: 0px;\n  }\n}`,
+    `/* Less motion: nothing slides or fades in. */\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --motion-reveal: 0ms;\n    --motion-fold: 0ms;\n    --motion-fade: 0ms;\n    --motion-quick-fade: 0ms;\n    --motion-stagger: 0ms;\n    --motion-rise: 0px;\n  }\n}`,
   ].join('\n\n') + '\n'
 }
 
@@ -84,8 +85,8 @@ ${company.join('\n')}
   --font-sans: var(--brand-font-sans);
   --font-mono: var(--brand-font-mono);
   --font-company: var(--brand-font-company);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - ${source.app.radius - source.app.radiusSmall}px);
+  --radius-md: calc(var(--radius) - ${source.app.radius - source.app.radiusMedium}px);
   --radius-lg: var(--radius);
 }
 
@@ -197,7 +198,9 @@ ${companyColors}
   app: {
     font: { sans: string; mono: string }
     radius: number
-    type: Record<string, { size: number; weight: string; design?: string }>
+    radiusSmall: number
+    radiusMedium: number
+    type: Record<string, { size: number; weight: string; textStyle: string; design?: string }>
     touchScale: number
     layout: Record<string, { pointer: number; touch: number }>
     motion: Record<string, Record<string, number | string>>
@@ -256,14 +259,16 @@ ${lines.join(',\n')}
     )`
 }
 
+/** The point size of each system text style on iOS at the standard Dynamic Type setting. */
+const TEXT_STYLE_SIZE = { title: 28, body: 17, subheadline: 15, footnote: 13, caption: 12 }
+
 function swiftFonts() {
   const { type } = source.app
-  const lines = Object.entries(type).map(([k, t]) => {
-    const design = t.design ? `, design: .${t.design}` : ''
-    const weight = t.weight === 'regular' ? '' : `, weight: .${t.weight}`
-    return `    public static let ${camel(k)} = Font.system(size: ${t.size} * scale${weight}${design})`
-  })
-  return lines.join('\n')
+  return Object.entries(type).map(([k, t]) => {
+    if (!TEXT_STYLE_SIZE[t.textStyle]) throw new Error(`app.type.${k}: textStyle "${t.textStyle}" is not one of ${Object.keys(TEXT_STYLE_SIZE).join(', ')}`)
+    const extra = `${t.weight === 'regular' ? '' : `, weight: .${t.weight}`}${t.design ? `, design: .${t.design}` : ''}`
+    return `    public static let ${camel(k)} = font(${t.size}, .${t.textStyle}${extra})`
+  }).join('\n')
 }
 
 function swiftMotion() {
@@ -276,6 +281,8 @@ function swiftMotion() {
     public static let fold = ${anim(m.fold)}
     /// ${m.fade.use}
     public static let fade = ${anim(m.fade)}
+    /// ${m.quickFade.use}
+    public static let quickFade = ${anim(m.quickFade)}
     /// ${m.release.use}
     public static let release = Animation.spring(response: ${m.release.response}, dampingFraction: ${m.release.damping})
     /// ${m.rise.use}
@@ -349,7 +356,8 @@ public enum BrandAppIcon {
 ${apps}
 }
 
-/// The app family's type, in SF Pro. iPhone and iPad read from further away and are touched, so they are ${app.touchScale} times larger.
+/// The app family's type, in SF Pro. iPhone and iPad read from further away and are touched, so they are ${app.touchScale} times larger, and there
+/// they grow and shrink with the person's Dynamic Type setting. A Mac has no such setting.
 public enum BrandFont {
     /// 1 on the Mac, ${app.touchScale} on iPhone and iPad. Multiply a size that sits beside text by it (an icon, a badge, a gap) so it grows with the type.
     #if os(macOS)
@@ -359,12 +367,48 @@ public enum BrandFont {
     #endif
 
 ${swiftFonts()}
+
+    /// A size of your own in the same type: ${app.touchScale} times larger on iPhone and iPad, where it follows Dynamic Type as \`style\` does.
+    public static func sized(_ size: CGFloat, _ style: Font.TextStyle = .body, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
+        font(size, style, weight: weight, design: design)
+    }
+
+    private static func font(_ size: CGFloat, _ style: Font.TextStyle, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
+        #if os(macOS)
+        Font.system(size: size, weight: weight, design: design)
+        #else
+        // A text style scales with Dynamic Type; scaled from the style's standard size, it is \`size * scale\` at the standard setting.
+        Font.system(style, design: design, weight: weight).scaled(by: size * scale / standardSize(style))
+        #endif
+    }
+
+    #if !os(macOS)
+    private static func standardSize(_ style: Font.TextStyle) -> CGFloat {
+        switch style {
+        case .largeTitle: 34
+        case .title: 28
+        case .title2: 22
+        case .title3: 20
+        case .callout: 16
+        case .subheadline: 15
+        case .footnote: 13
+        case .caption: 12
+        case .caption2: 11
+        default: 17
+        }
+    }
+    #endif
 }
 
 /// Sizes that differ between a pointer and a finger.
 public enum BrandLayout {
 ${layout}
+    /// A card, a panel, a dialog.
     public static let radius: CGFloat = ${app.radius}
+    /// Something set in a card: a well, a thumbnail, a search field.
+    public static let radiusMedium: CGFloat = ${app.radiusMedium}
+    /// A row, a button, a field.
+    public static let radiusSmall: CGFloat = ${app.radiusSmall}
 }
 
 /// The icon set every app draws. The package carries none of the icons themselves (see \`Lucide\`).

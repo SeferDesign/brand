@@ -54,8 +54,8 @@ public struct OptionChipLabel: View {
         }
         .font(BrandFont.body).foregroundStyle(theme.foreground)
         .padding(.horizontal, 8).frame(minHeight: 24)
-        .background(hovering ? theme.selected : on ? theme.primary.opacity(0.12) : theme.hover, in: RoundedRectangle(cornerRadius: 6))
-        .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(on ? theme.primary.opacity(0.45) : theme.divider, lineWidth: 1))
-        .contentShape(RoundedRectangle(cornerRadius: 6))
+        .background(hovering ? theme.selected : on ? theme.primary.opacity(0.12) : theme.hover, in: RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
+        .overlay(RoundedRectangle(cornerRadius: BrandLayout.radiusSmall).strokeBorder(on ? theme.primary.opacity(0.45) : theme.divider, lineWidth: 1))
+        .contentShape(RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
     }
 }

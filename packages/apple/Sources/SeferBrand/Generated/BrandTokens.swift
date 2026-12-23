@@ -752,7 +752,8 @@ public enum BrandAppIcon {
     public static let nanit = Color(Tone(0x4F5BC4))
 }
 
-/// The app family's type, in SF Pro. iPhone and iPad read from further away and are touched, so they are 1.1 times larger.
+/// The app family's type, in SF Pro. iPhone and iPad read from further away and are touched, so they are 1.1 times larger, and there
+/// they grow and shrink with the person's Dynamic Type setting. A Mac has no such setting.
 public enum BrandFont {
     /// 1 on the Mac, 1.1 on iPhone and iPad. Multiply a size that sits beside text by it (an icon, a badge, a gap) so it grows with the type.
     #if os(macOS)
@@ -761,13 +762,44 @@ public enum BrandFont {
     public static let scale: CGFloat = 1.1
     #endif
 
-    public static let body = Font.system(size: 14 * scale)
-    public static let rowTitle = Font.system(size: 14 * scale, weight: .medium)
-    public static let small = Font.system(size: 12.5 * scale)
-    public static let tiny = Font.system(size: 11.5 * scale)
-    public static let title = Font.system(size: 28 * scale, weight: .semibold)
-    public static let heading = Font.system(size: 14 * scale, weight: .medium)
-    public static let mono = Font.system(size: 12 * scale, design: .monospaced)
+    public static let body = font(14, .body)
+    public static let rowTitle = font(14, .body, weight: .medium)
+    public static let small = font(12.5, .subheadline)
+    public static let tiny = font(11.5, .caption)
+    public static let title = font(28, .title, weight: .semibold)
+    public static let heading = font(14, .body, weight: .medium)
+    public static let mono = font(12, .footnote, design: .monospaced)
+
+    /// A size of your own in the same type: 1.1 times larger on iPhone and iPad, where it follows Dynamic Type as `style` does.
+    public static func sized(_ size: CGFloat, _ style: Font.TextStyle = .body, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
+        font(size, style, weight: weight, design: design)
+    }
+
+    private static func font(_ size: CGFloat, _ style: Font.TextStyle, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
+        #if os(macOS)
+        Font.system(size: size, weight: weight, design: design)
+        #else
+        // A text style scales with Dynamic Type; scaled from the style's standard size, it is `size * scale` at the standard setting.
+        Font.system(style, design: design, weight: weight).scaled(by: size * scale / standardSize(style))
+        #endif
+    }
+
+    #if !os(macOS)
+    private static func standardSize(_ style: Font.TextStyle) -> CGFloat {
+        switch style {
+        case .largeTitle: 34
+        case .title: 28
+        case .title2: 22
+        case .title3: 20
+        case .callout: 16
+        case .subheadline: 15
+        case .footnote: 13
+        case .caption: 12
+        case .caption2: 11
+        default: 17
+        }
+    }
+    #endif
 }
 
 /// Sizes that differ between a pointer and a finger.
@@ -775,7 +807,12 @@ public enum BrandLayout {
     public static let rowHeight: CGFloat = pointerOrTouch(40, 44)
     public static let touchHeight: CGFloat = pointerOrTouch(30, 44)
     public static let headerHeight: CGFloat = pointerOrTouch(36, 44)
+    /// A card, a panel, a dialog.
     public static let radius: CGFloat = 10
+    /// Something set in a card: a well, a thumbnail, a search field.
+    public static let radiusMedium: CGFloat = 8
+    /// A row, a button, a field.
+    public static let radiusSmall: CGFloat = 6
 }
 
 /// The icon set every app draws. The package carries none of the icons themselves (see `Lucide`).
@@ -792,6 +829,8 @@ public enum BrandMotion {
     public static let fold = Animation.easeInOut(duration: 0.2)
     /// Something fading in where it stands.
     public static let fade = Animation.easeOut(duration: 0.22)
+    /// A control lighting up under the pointer or a press.
+    public static let quickFade = Animation.easeOut(duration: 0.12)
     /// A pressed button springing back (Apple; the web scales it with a short transition).
     public static let release = Animation.spring(response: 0.28, dampingFraction: 0.55)
     /// How far something drifts while it fades in.

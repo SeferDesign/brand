@@ -48,6 +48,25 @@ test('what only looks like a color is not one: issue numbers, links, ids, entiti
   assert.deepEqual(colorLiterals('a#abc'), [])
 })
 
+test('a class from Tailwind\'s palette is a literal; a role class is not', () => {
+  assert.deepEqual(colorLiterals('className="text-teal-600 dark:hover:bg-red-500/20 border-t-slate-200"'), ['text-teal-600', 'bg-red-500', 'border-t-slate-200'])
+  assert.deepEqual(colorLiterals('bg-primary text-muted-foreground bg-chart-2 text-white from-transparent stroke-2 to-blue'), [])
+})
+
+test('a Swift color made from data is not a literal', () => {
+  const dir = checkout({
+    'App/View.swift': [
+      'let a = Color(hex: client.color)',
+      'let b = Color(hex: project?.clientColor) ?? Theme.tertiary',
+      'let c = Color(red: rgb.r, green: rgb.g, blue: rgb.b)',
+      'let d = NSColor(white: level, alpha: 1)',
+      'let e = Color(hex: client.color ?? "#888888")',
+      'let f = Color(hex: 0x14312e)',
+    ].join('\n') + '\n',
+  })
+  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 2, 'SF Symbols': 0 })
+})
+
 test('the count finds literals per category, and skips tests, generated code, comments and allowed lines', () => {
   const dir = checkout({
     'app/page.jsx': "const a = '#ffffff'\nconst b = 'rgb(0 0 0 / .2)'\nconst ok = 'var(--primary)'\n// a note about #ff0000\n",

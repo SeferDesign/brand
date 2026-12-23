@@ -26,18 +26,19 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 
 - **Apps use the system face** (SF Pro) at 14 pt text, 12.5 small, 11.5 tiny, 28 for a page title, a medium weight for a row's title. The company's Inter is for seferdesign.com and print only.
 - iPhone and iPad read from further away and are touched: type is 1.1 times larger there. On the web, a text field is at least 16 px under 48 rem wide, so iOS does not zoom when it is focused.
+- On iPhone and iPad type follows Dynamic Type: use `BrandFont` (or `BrandFont.sized` for a size of your own), never `.system(size:)` or a system text style, and give a control a least height, not a fixed one.
 
 ## Shape and space
 
 - One line per row: 40 pt with a pointer, 44 with a finger (`layout.row-height`). Wrap rather than truncate on a phone; controls drop under the title.
-- Radius is 10 (`radius-lg`); `radius-md` (8) and `radius-sm` (6) for smaller things. A panel's corner is the row's corner plus the gap around the rows, so the panel and the highlight inside it are concentric.
+- Radius is 10 (`radius-lg`, `BrandLayout.radius`); `radius-md` (8, `radiusMedium`) and `radius-sm` (6, `radiusSmall`) for smaller things. A panel's corner is the row's corner plus the gap around the rows, so the panel and the highlight inside it are concentric.
 - On the web the page's frame is the shell classes of `@seferdesign/ui/shell`, not each app's own: `page-heading` (title left, actions right), `section-heading`, the form's `record-form` and `form-field`, and `task-list` of `task-row`s. They are drawn with the roles, so they follow the theme.
 - Lines between parts are hairlines in the `border` or `divider` role, one pixel. Do not use a system separator where it paints darker than the card's own border.
 - Chips are capsules. A group gets a quiet strip (`muted`), not a box.
 
 ## Motion
 
-- Quiet and short: a part of a page fades in and rises 8 pt over 300 ms (`ease-out`), the next 50 ms after; a lane folds in 200 ms; a pressed button gives a few percent and springs back. Values are in `app.motion`.
+- Quiet and short: a part of a page fades in and rises 8 pt over 300 ms (`ease-out`), the next 50 ms after; a lane folds in 200 ms; a pressed button gives a few percent and springs back; a control lights up under the pointer in 120 ms (`motion-quick-fade`, `BrandMotion.quickFade`). Values are in `app.motion`.
 - Stagger only the first page of a session. Every page after just appears, so moving about never feels slow, and rows beyond the first screenful never wait.
 - **Reduced motion is a cut**: no slides or fades, nothing that has to move to be understood. The CSS variables (`--motion-*`) go to zero under `prefers-reduced-motion`; on Apple check `accessibilityReduceMotion`. A spinner still turns, slowly: still, it looks like a hang.
 

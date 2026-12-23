@@ -16,6 +16,7 @@
   --motion-reveal: 300ms;
   --motion-fold: 200ms;
   --motion-fade: 220ms;
+  --motion-quick-fade: 120ms;
   --motion-stagger: 50ms;
   --motion-rise: 8px;
 }
@@ -191,6 +192,7 @@
     --motion-reveal: 0ms;
     --motion-fold: 0ms;
     --motion-fade: 0ms;
+    --motion-quick-fade: 0ms;
     --motion-stagger: 0ms;
     --motion-rise: 0px;
   }

@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { manifest, nextVersion, isCalVer, compare, isVersion, npmRange, xcodeRef, setXcodeRef } from '../scripts/lib/projects.mjs'
+import { manifest, nextVersion, isCalVer, compare, isVersion, npmRange, xcodeRef, setXcodeRef, swiftRef, setSwiftRef, setPinned } from '../scripts/lib/projects.mjs'
 import { appNames, root } from '../scripts/tokens.mjs'
 
 test('projects.json names real apps and well-formed clients', () => {
@@ -10,7 +10,7 @@ test('projects.json names real apps and well-formed clients', () => {
     assert.ok(p.app === null || appNames.includes(p.app), `${name}: "${p.app}" is not an app in tokens.json`)
     assert.ok(Object.keys(p.clients).length, `${name} has no client`)
     for (const [cname, c] of Object.entries(p.clients)) {
-      assert.ok(['npm', 'apple'].includes(c.kind), `${name}.${cname}: kind`)
+      assert.ok(['npm', 'apple', 'swift'].includes(c.kind), `${name}.${cname}: kind`)
       assert.ok(c.dir, `${name}.${cname}: dir`)
       assert.ok(Array.isArray(c.verify) && c.verify.length, `${name}.${cname}: verify commands`)
       if (c.kind === 'apple') assert.ok(c.xcodeproj, `${name}.${cname}: xcodeproj`)
@@ -70,6 +70,19 @@ test('an Xcode project is read and updated for the brand package only', () => {
   assert.equal(setXcodeRef('nothing here', '1.0.0'), null)
 })
 
+test('a Package.swift is read and updated for the brand package only', () => {
+  const text = `dependencies: [
+    .package(url: "https://github.com/SeferDesign/app-utils", from: "2026.12.2"),
+    .package(url: "https://github.com/SeferDesign/brand", from: "2026.12.4"),
+  ],`
+  assert.equal(swiftRef(text), '2026.12.4')
+  const next = setSwiftRef(text, '2026.12.6')
+  assert.equal(swiftRef(next), '2026.12.6')
+  assert.match(next, /app-utils", from: "2026\.12\.2"/)
+  assert.equal(swiftRef(text.replace('SeferDesign/brand', 'someone/else')), null)
+  assert.equal(setSwiftRef('nothing here', '1.0.0'), null)
+})
+
 test('the release is set up: workflow, publish config, and one version for both packages', () => {
   assert.ok(existsSync(join(root, '.github/workflows/release.yml')))
   const pkg = JSON.parse(readFileSync(join(root, 'packages/npm/package.json'), 'utf8'))
@@ -87,4 +100,10 @@ test('the release workflow publishes both npm packages (brand first), and skips 
   assert.doesNotMatch(workflow, /NPM_TOKEN|NODE_AUTH_TOKEN/, 'trusted publishing: no token is stored anywhere')
   assert.match(workflow, /v20\[0-9\]\{2\}/, 'a tag that is not a calendar version does not release')
   assert.ok(existsSync(join(root, 'RELEASING.md')), 'the npmjs.org setup is written down')
+})
+
+test('a Makefile that pins the brand command moves with the release', () => {
+  const text = 'BRAND := npx --yes @seferdesign/brand@2026.12.3\n\t$(BRAND) literals\n\tnpx @seferdesign/brand@2026.12.4 lucide\n'
+  assert.equal(setPinned(text, '2026.12.6'), 'BRAND := npx --yes @seferdesign/brand@2026.12.6\n\t$(BRAND) literals\n\tnpx @seferdesign/brand@2026.12.6 lucide\n')
+  assert.equal(setPinned('check:\n\techo ok\n', '2026.12.6'), null)
 })

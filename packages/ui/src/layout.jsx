@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import { Children } from 'react'
 import { cn } from './cn.js'
 import { Input } from './input.jsx'
@@ -14,19 +15,56 @@ export function Hairline({ vertical = false, className, ...props }) {
 }
 
 /**
- * A capsule chip: a hairline outline, small quiet text, an optional icon (any element, tinted by `tint`, which is a CSS color) and a color
- * dot (`color`, a client's or a calendar's). Pass `as="a"` with an `href` (or `as="button"`) for one you can press.
+ * A capsule chip: a hairline outline, small quiet text, an optional icon (any element, tinted by `tint`, which is a CSS color), a color
+ * dot (`color`, a client's or a calendar's) and a quieter `detail` after the text. Pass `as="a"` with an `href` (or `as="button"`) for one you
+ * can press.
+ *
+ * A chip that can be taken away takes `onRemove` (named by `removeLabel`, else "Remove <text>"). For another button at its end, `action` is
+ * { label, icon, onClick }, and optionally: `text`, a word shown after the icon; `href`, which makes it a link; `reveal: 'hover'`, which keeps it
+ * out of sight until the chip is pointed at or tabbed to (where there is no pointer to hover with, it always shows). A chip with a button of
+ * its own stays a span: a button cannot sit inside a link or another button.
  */
-export function Chip({ as: Tag = 'span', icon, color, tint, className, children, ...props }) {
+export function Chip({ as: Tag = 'span', icon, color, tint, detail, onRemove, removeLabel, action, className, children, ...props }) {
+  const buttons = [
+    action,
+    onRemove ? { label: removeLabel ?? (typeof children === 'string' ? `Remove ${children}` : 'Remove'), icon: <X />, onClick: onRemove } : null,
+  ].filter(Boolean)
   return (
     <Tag
       data-slot="chip"
-      className={cn('inline-flex h-6 max-w-full items-center gap-1.5 rounded-full border border-divider bg-muted/40 px-2 text-xs font-medium text-muted-foreground outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 [a&]:hover:bg-hover [button&]:hover:bg-hover [&_svg]:size-3.5 [&_svg]:shrink-0', className)}
+      className={cn('group/chip inline-flex h-6 min-w-0 max-w-full items-center gap-1.5 rounded-full border border-divider bg-muted/40 px-2 text-xs font-medium text-muted-foreground outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 [a&]:hover:bg-hover [button&]:hover:bg-hover [&_svg]:size-3.5 [&_svg]:shrink-0', buttons.length && 'pr-0.5', className)}
       {...props}
     >
       {color ? <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} /> : null}
       {icon ? <span aria-hidden="true" className="inline-flex shrink-0" style={tint ? { color: tint } : undefined}>{icon}</span> : null}
       <span className="min-w-0 truncate">{children}</span>
+      {detail ? <span className="min-w-0 truncate font-normal">{detail}</span> : null}
+      {buttons.length ? (
+        <span className="-ml-0.5 inline-flex shrink-0 items-center">
+          {buttons.map((button) => <ChipButton key={button.label} {...button} />)}
+        </span>
+      ) : null}
+    </Tag>
+  )
+}
+
+function ChipButton({ label, icon, text, href, reveal, onClick, disabled }) {
+  const Tag = href ? 'a' : 'button'
+  return (
+    <Tag
+      {...(href ? { href } : { type: 'button', disabled })}
+      aria-label={label}
+      title={text ? undefined : label}
+      onClick={onClick}
+      className={cn(
+        'inline-flex h-5 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-full outline-none hover:bg-hover hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50',
+        text ? 'px-1.5 text-foreground [&_svg]:size-3' : 'w-5',
+        reveal === 'hover' && 'max-w-0 px-0 opacity-0 transition-[max-width,opacity,padding] focus-visible:max-w-32 focus-visible:opacity-100 group-hover/chip:max-w-32 group-hover/chip:opacity-100 [@media(hover:none)]:max-w-32 [@media(hover:none)]:opacity-100',
+        reveal === 'hover' && text && 'focus-visible:px-1.5 group-hover/chip:px-1.5 [@media(hover:none)]:px-1.5',
+      )}
+    >
+      <span aria-hidden="true" className="inline-flex">{icon}</span>
+      {text ? <span>{text}</span> : null}
     </Tag>
   )
 }

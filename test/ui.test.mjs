@@ -92,7 +92,7 @@ test('SeferUI is a second Swift product that depends on SeferBrand and nothing e
 test('every control the web package has an Apple twin of is named in both', () => {
   const web = src.map(({ text }) => text).join('\n')
   const swift = readdirSync(join(root, 'packages/apple/Sources/SeferUI')).map((f) => read(`packages/apple/Sources/SeferUI/${f}`)).join('\n')
-  for (const [webName, swiftName] of [['ColorPicker', 'ColorField'], ['RichSelect', 'RichMenuPicker'], ['SourceLogo', 'SourceLogo'], ['Hairline', 'Hairline'], ['Chip', 'Chip'],
+  for (const [webName, swiftName] of [['ColorPicker', 'ColorField'], ['RichSelect', 'RichMenuPicker'], ['ProgressBar', 'ProgressBar'], ['SourceLogo', 'SourceLogo'], ['Hairline', 'Hairline'], ['Chip', 'Chip'],
     ['GroupStrip', 'GroupStrip'], ['FilterBar', 'FilterBar'], ['DropdownMenuGroups', 'MenuGroup']]) {
     assert.match(web, new RegExp(`\\b${webName}\\b`), `web has ${webName}`)
     assert.match(swift, new RegExp(`struct ${swiftName}\\b`), `Apple has ${swiftName}`)

@@ -4,7 +4,7 @@ import SeferBrand
 /// The radius of a list that floats over the page (the Mac's dropdown, the iPhone's sheet): a row's, plus the gap around the rows, so the
 /// panel's corners and the highlight inside it are concentric.
 public enum DropdownShape {
-    public static let rowRadius: CGFloat = 6
+    public static let rowRadius: CGFloat = BrandLayout.radiusSmall
     public static let gap: CGFloat = 4
     public static var panelRadius: CGFloat { rowRadius + gap }
 }
@@ -43,7 +43,12 @@ public struct RichMenuPicker<Value: Hashable>: View {
         }
     }
 
-    @Binding public var selection: Value
+    /// The chosen values: one for a single choice, any number with `multiple`.
+    @Binding private var selected: [Value]
+    /// Several can be chosen: a row ticks or unticks its value and the list stays open.
+    public var multiple: Bool
+    /// What the closed field says when more than one is chosen.
+    public var summary: ([Option]) -> String
     /// The value that means "no filter" in a row of filters: while it is chosen the field shrinks to the mark of that choice alone (no title, no
     /// arrow), and opens into the full field once something else is. `label` names the field for VoiceOver and the tooltip ("Client").
     public var collapsedAt: Value?
@@ -62,7 +67,9 @@ public struct RichMenuPicker<Value: Hashable>: View {
     @State private var open = false
 
     public init(selection: Binding<Value>, collapsedAt: Value? = nil, label: String? = nil, options: [Option], placeholder: String = "Choose…", searchFrom: Int = 5, quiet: Bool = false, shortcut: KeyEquivalent? = nil) {
-        _selection = selection
+        _selected = Binding(get: { [selection.wrappedValue] }, set: { if let value = $0.first { selection.wrappedValue = value } })
+        multiple = false
+        summary = { "\($0.count) selected" }
         self.collapsedAt = collapsedAt
         self.label = label
         self.options = options
@@ -72,8 +79,26 @@ public struct RichMenuPicker<Value: Hashable>: View {
         self.shortcut = shortcut
     }
 
-    private var chosen: Option? { options.first { $0.value == selection } }
-    private var collapsed: Bool { collapsedAt != nil && collapsedAt == selection && chosen != nil }
+    /// Several can be chosen, and none is "no filter": the field says the one chosen, or `summary` of them.
+    public init(selections: Binding<[Value]>, label: String? = nil, options: [Option], placeholder: String = "Choose…", searchFrom: Int = 5, quiet: Bool = false, shortcut: KeyEquivalent? = nil,
+                summary: @escaping ([Option]) -> String = { "\($0.count) selected" }) {
+        _selected = selections
+        multiple = true
+        self.summary = summary
+        collapsedAt = nil
+        self.label = label
+        self.options = options
+        self.placeholder = placeholder
+        self.searchFrom = searchFrom
+        self.quiet = quiet
+        self.shortcut = shortcut
+    }
+
+    private var picked: [Option] { options.filter { selected.contains($0.value) } }
+    private var chosen: Option? { picked.count == 1 ? picked[0] : nil }
+    private var collapsed: Bool { !multiple && collapsedAt != nil && collapsedAt == selected.first && chosen != nil }
+    /// The closed field's words, or nil while nothing is chosen.
+    private var closedText: String? { chosen.map { $0.closedTitle ?? $0.title } ?? (picked.isEmpty ? nil : summary(picked)) }
 
     /// The tooltip of a field with a shortcut: "Client ⌘1" (the placeholder names the field when there is no label).
     private var shortcutHint: String {
@@ -105,6 +130,8 @@ public struct RichMenuPicker<Value: Hashable>: View {
                     Self.markView(chosen.mark, theme: theme)
                     if !collapsed { Text(chosen.closedTitle ?? chosen.title).lineLimit(1) }
                     if let detail = chosen.detail, !quiet, !collapsed { Text(detail).font(BrandFont.small).foregroundStyle(theme.mutedForeground).lineLimit(1) }
+                } else if let closedText {
+                    Text(closedText).lineLimit(1)
                 } else {
                     Text(placeholder).foregroundStyle(theme.mutedForeground).lineLimit(1)
                 }
@@ -114,13 +141,13 @@ public struct RichMenuPicker<Value: Hashable>: View {
             .foregroundStyle(quiet ? theme.mutedForeground : theme.foreground)
             .padding(.horizontal, 8)
             .frame(minHeight: 24)
-            .contentShape(RoundedRectangle(cornerRadius: 6))
+            .contentShape(RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
         }
         .buttonStyle(FieldStyle(quiet: quiet))
         .softFocus()
         .opacity(enabled ? 1 : 0.4)
         .accessibilityLabel(label ?? chosen?.title ?? placeholder)
-        .accessibilityValue(chosen?.title ?? placeholder)
+        .accessibilityValue(multiple && !picked.isEmpty ? picked.map(\.title).joined(separator: ", ") : chosen?.title ?? placeholder)
         .help(collapsed ? (label ?? chosen?.title ?? "") : shortcutHint)
         .accessibilityHint("Opens a list to choose from")
         #if os(macOS)
@@ -132,9 +159,13 @@ public struct RichMenuPicker<Value: Hashable>: View {
         }
         #endif
         .picking(isPresented: $open) {
-            Chooser(options: options, selection: selection, searchable: options.count >= searchFrom) { value in
-                selection = value
-                open = false
+            Chooser(options: options, selection: selected, searchable: options.count >= searchFrom) { value in
+                guard multiple else {
+                    selected = [value]
+                    open = false
+                    return
+                }
+                if selected.contains(value) { selected.removeAll { $0 == value } } else { selected.append(value) }
             }
             .softFocus()
             #if !os(macOS)
@@ -163,8 +194,8 @@ public struct RichMenuPicker<Value: Hashable>: View {
 
             var body: some View {
                 configuration.label
-                    .background(configuration.isPressed || hovering || focused ? theme.selected : quiet ? .clear : theme.hover, in: RoundedRectangle(cornerRadius: 6))
-                    .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(quiet && !hovering && !focused ? .clear : theme.divider, lineWidth: 1))
+                    .background(configuration.isPressed || hovering || focused ? theme.selected : quiet ? .clear : theme.hover, in: RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
+                    .overlay(RoundedRectangle(cornerRadius: BrandLayout.radiusSmall).strokeBorder(quiet && !hovering && !focused ? .clear : theme.divider, lineWidth: 1))
                     .onHover { hovering = $0 }
             }
         }
@@ -173,7 +204,7 @@ public struct RichMenuPicker<Value: Hashable>: View {
     /// The list in the popover: an optional search field over the rows. The first match is lit as you type, so Return chooses it.
     struct Chooser: View {
         var options: [Option]
-        var selection: Value
+        var selection: [Value]
         var searchable: Bool
         var choose: (Value) -> Void
         @State private var query = ""
@@ -245,7 +276,7 @@ public struct RichMenuPicker<Value: Hashable>: View {
                 .onKeyPress(.return) { chooseLit(); return .handled }
                 .onChange(of: query) { lit = 0 }
                 .onAppear {
-                    lit = options.firstIndex { $0.value == selection } ?? 0
+                    lit = options.firstIndex { selection.contains($0.value) } ?? 0
                     searching = searchable
                     if !searchable {
                         // The panel is made key a moment before its first layout, so ask again once it has settled.
@@ -258,7 +289,7 @@ public struct RichMenuPicker<Value: Hashable>: View {
         }
 
         private func row(_ option: Option, index: Int) -> some View {
-            let isSelected = option.value == selection
+            let isSelected = selection.contains(option.value)
             return Button { choose(option.value) } label: {
                 Row(isSelected: isSelected, lit: index == lit, option: option) { lit = index }
             }
@@ -297,7 +328,7 @@ public struct RichMenuPicker<Value: Hashable>: View {
             .foregroundStyle(theme.foreground)
             .padding(.horizontal, 8)
             .frame(minHeight: Self.height)
-            .background(lit ? theme.selected : .clear, in: RoundedRectangle(cornerRadius: 6))
+            .background(lit ? theme.selected : .clear, in: RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
             .contentShape(Rectangle())
             .onChange(of: focused) { if focused { focusedIn() } }
         }

@@ -6,13 +6,20 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | --- | --- | --- |
 | Color picker (swatches, none, any color, hex) | `ColorPicker` | `ColorField` |
 | Rich select, with source-logo, color-dot and avatar marks | `RichSelect` | `RichMenuPicker` |
+| …with a search box, and several at once | `searchable`, `multiple` | searches from five rows; `RichMenuPicker(selections:)` |
+| …loaded when opened, with "Add what I typed" | `loading`, `onOpenChange`, `onCreate`, `footer` | web only |
+| Thin progress bar or meter, with a marker | `ProgressBar` | `ProgressBar` |
+| Chip with a remove or action button | `Chip` with `onRemove`, `action` (`text`, `reveal: 'hover'`); press the whole chip with `as="button"` | `Chip` with `onRemove`, `action` (`title`, `onHover`); press the whole chip with `onTap` |
+| Dialog and side sheet | `Dialog…`, `Sheet…` | web only |
+| Hover, cancel, tinted and large buttons | `Button` variants and sizes | `.hover`, `.hoverIcon`, `.cancel`, `.tinted(_)`, `.prominentLarge`, `hoverFill()` |
+| Search box over a list | `FilterBar`'s search | `SearchField`, `SearchChip` |
 | Grouped menu wrapper (skips empty groups, never doubles a divider) | `DropdownMenuGroups` | `MenuGroups` |
 | Hairline, capsule Chip, GroupStrip, FilterBar | same names | same names |
 | Arrival motion | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` |
 | Toast | `Toaster` | `Toast`, `ToastCard`, `.toast(_:)` |
 | Progress of a long step | Apple only | `StepProgressBar` |
-| Sidebar's status line (release, last sync) | Apple only | `SidebarStatusLine` |
-| Sidebar, with named sections that can fold | `Sidebar…`, `SidebarSection` | `SidebarList`, `SidebarSection`, `SidebarRow` |
+| Sidebar's status line (release, last sync), with success and danger tones | Apple only | `SidebarStatusLine` |
+| Sidebar, with named sections that can fold | `Sidebar…`, `SidebarSection` | `SidebarList`, `SidebarSection`, `SidebarRow`, `SidebarRowLabel` |
 | Search and command palette (⌘K), opened from the sidebar | `CommandPalette`, `CommandPaletteTrigger` | web only |
 | Sign-in page | `LoginForm` | web only |
 | Light / dark / system switch | `ThemeSwitch` | web only |
@@ -49,7 +56,12 @@ SidebarList {
 
 Source logos come from the app's asset catalog (`LogoGitHub`, `LogoClickUp`, `LogoLinear`, `LogoJira`, `LogoBitbucket`), as the Lucide icons do.
 
+A `SidebarRow` can carry a `subtitle`, its own `icon` view and a `count` that is a red badge or, with `isCountQuiet`, a plain grey number; `SidebarRowLabel` draws the same inside a system `List` (on the iPad give that `List` `.tint(theme.selected)`, or it fills the selected row with the accent). On the web a `SidebarMenuButton` takes any children, so a row composes these itself.
+
 ## Why some pieces are web only
+
+- **`Dialog` and `Sheet`:** SwiftUI has `sheet`, `alert` and `confirmationDialog`.
+- **Loading and "Add what I typed":** an Apple screen browses a source's list in a sheet of its own, with the system's search.
 
 - **The basic components:** SwiftUI has its own `Button`, `GroupBox`, `Table`, `TabView` and `ProgressView`, drawn by `BrandTheme`. `PageHeading` is the screen's navigation title.
 - **`ThemeSwitch`:** the cookie and `data-theme` are the web's; an Apple app keeps its own appearance setting.
@@ -60,6 +72,18 @@ Source logos come from the app's asset catalog (`LogoGitHub`, `LogoClickUp`, `Lo
 
 ## Why some pieces are Apple only
 
+- **The extra button styles:** the web's `Button` has these as `variant` and `size`, and CSS has `:hover`.
+
 - **`StepProgressBar` and `SidebarStatusLine`:** they came with updating an installed app from its checkout ([app-utils](https://github.com/SeferDesign/app-utils)). A web app is deployed with its server, so it has nothing to update; a web twin waits for a web app that needs one.
 
-The toast and status line use the Lucide icons `hourglass`, `circle-check` and `triangle-alert`, plus whichever the app passes, from its own asset catalog.
+The icons the Apple controls draw come from the app's own asset catalog, so list what you use in its `brand lucide` file; a missing one is blank:
+
+| Control | Lucide icons |
+| --- | --- |
+| Toast, status line | `hourglass`, `circle-check`, `triangle-alert` |
+| `SearchField`, `SearchChip` | `search`, `x` |
+| `Chip` with `onRemove` | `x` |
+| `RichMenuPicker` | `chevron-down`, `check`, `search`, `x` |
+| `SidebarSection` that folds | `chevron-down`, `chevron-right` |
+
+Plus whichever the app passes.

@@ -1,7 +1,7 @@
 {
   "name": "@seferdesign/ui",
   "version": "2026.12.5",
-  "description": "Sefer Design Co. UI controls for React: color picker, rich select, grouped menus, chips, filter bar, sidebar, command palette, sign-in page, the basic components (button, card, alert, badge, table, tabs...) and the arrival motion. Styled with the roles of @seferdesign/brand.",
+  "description": "Sefer Design Co. UI controls for React: color picker, rich select, grouped menus, chips, progress bar, dialog and sheet, filter bar, sidebar, command palette, sign-in page, the basic components (button, card, alert, badge, table, tabs...) and the arrival motion. Styled with the roles of @seferdesign/brand.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
@@ -41,6 +41,7 @@
   "peerDependencies": {
     "@radix-ui/react-dialog": "^1.1.0",
     "@radix-ui/react-dropdown-menu": "^2.1.0",
+    "@radix-ui/react-popover": "^1.1.0",
     "@radix-ui/react-slot": "^1.5.1",
     "@radix-ui/react-tabs": "^1.2.2",
     "@radix-ui/react-tooltip": "^1.2.0",

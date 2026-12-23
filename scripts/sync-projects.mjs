@@ -9,7 +9,8 @@
 // Options: --version 1.2.3 (instead of the latest release), --local (install this checkout's npm packages as tarballs, to try
 // it before a release), --no-verify, --no-resolve (do not run xcodebuild -resolvePackageDependencies), --allow-dirty, --offline.
 //
-// --apply changes dependency files only (package.json and its lockfile, the Xcode project and Package.resolved). It never
+// --apply changes dependency files only (package.json and its lockfile, the Xcode project or Package.swift, Package.resolved, and the
+// `brand` version a Makefile pins). It never
 // commits, and it cannot adopt the package into a project that does not use it yet: that is `npm run adopt` (the `brand adopt` command),
 // which the /brand-sync skill runs.
 import { readFileSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs'
@@ -19,7 +20,7 @@ import { parseArgs } from 'node:util'
 import { spawnSync, execFileSync } from 'node:child_process'
 import { root, appNames, themedApps } from './tokens.mjs'
 import { countLiterals } from '../packages/npm/bin/literals.mjs'
-import { manifest, projectDir, latestRelease, packageVersion, isVersion, compare, npmRange, xcodeRef, setXcodeRef, PACKAGE, UI_PACKAGE, PACKAGES } from './lib/projects.mjs'
+import { manifest, projectDir, latestRelease, packageVersion, isVersion, compare, npmRange, xcodeRef, setXcodeRef, swiftRef, setSwiftRef, setPinned, PACKAGE, UI_PACKAGE, PACKAGES } from './lib/projects.mjs'
 
 const { values: o } = parseArgs({
   options: {
@@ -66,6 +67,11 @@ function inspect(name) {
       // A project that also uses the UI controls takes them at the same version: one release covers both.
       client.ui = existsSync(file) ? npmRange(readFileSync(file, 'utf8'), UI_PACKAGE) : null
       Object.assign(client.literals, literalsIn(cdir, 'web'))
+    } else if (c.kind === 'swift') {
+      const file = join(cdir, 'Package.swift')
+      const from = existsSync(file) ? swiftRef(readFileSync(file, 'utf8')) : null
+      client.current = from ? `^${from}` : null
+      Object.assign(client.literals, literalsIn(cdir, 'apple'))
     } else {
       const file = join(dir, c.xcodeproj, 'project.pbxproj')
       const ref = existsSync(file) ? xcodeRef(readFileSync(file, 'utf8')) : null
@@ -120,7 +126,23 @@ function applyClient(info, cname) {
     return { ok: true, note: o.local ? 'installed this checkout as a tarball: do not commit it' : `now ${npmRange(readFileSync(join(cdir, 'package.json'), 'utf8'))}${state.ui ? ` (and ${UI_PACKAGE})` : ''}` }
   }
 
-  if (o.local) return { ok: false, note: '--local is for npm; for Swift, point the project at this checkout in Xcode (Add Local package)' }
+  if (o.local) return { ok: false, note: c.kind === 'swift' ? `--local is for npm; for a Swift package, run \`swift package edit brand --path ${root}\`` : '--local is for npm; for Swift, point the project at this checkout in Xcode (Add Local package)' }
+  // The `brand` command an app without a package.json runs from its Makefile moves with the package it links.
+  for (const makefile of new Set([join(info.dir, 'Makefile'), join(cdir, 'Makefile')])) {
+    const pinned = existsSync(makefile) ? setPinned(readFileSync(makefile, 'utf8'), target) : null
+    if (pinned !== null) writeFileSync(makefile, pinned)
+  }
+  if (c.kind === 'swift') {
+    const manifestFile = join(cdir, 'Package.swift')
+    const text = setSwiftRef(readFileSync(manifestFile, 'utf8'), target)
+    if (text === null) return { ok: false, note: 'Package.swift does not ask brand `from:` a version: change it by hand' }
+    writeFileSync(manifestFile, text)
+    if (!o['no-resolve']) {
+      const r = run('swift package update brand', cdir)
+      if (r.status !== 0) return { ok: false, note: `swift could not resolve the package:\n${(r.stderr || r.stdout).split('\n').slice(-12).join('\n')}` }
+    }
+    return { ok: true, note: `from ${target}` }
+  }
   const file = join(info.dir, c.xcodeproj, 'project.pbxproj')
   const next = setXcodeRef(readFileSync(file, 'utf8'), target)
   if (next === null) return { ok: false, note: 'the package reference has no minimumVersion (it is pinned some other way): change it by hand' }

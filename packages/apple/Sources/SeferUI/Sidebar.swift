@@ -75,47 +75,111 @@ public struct SidebarSection<Content: View>: View {
 }
 
 /// One page in the sidebar: its Lucide icon and name, filled when it is the page open and lit under the pointer when it is not.
-/// `isQuiet` greys a page with nothing in it (it still opens); `count` is a red badge, said as `countLabel`.
-public struct SidebarRow: View {
-    var title: String
-    var icon: String
-    var isSelected: Bool
-    var isQuiet: Bool
-    var count: Int
-    var countLabel: String?
+/// `isQuiet` greys a page with nothing in it (it still opens); `count` is a red badge (a plain grey number with `isCountQuiet`), said as
+/// `countLabel`. `subtitle` is a second line. A row whose mark is not a Lucide icon (a status) passes its own as `icon`.
+public struct SidebarRow<Icon: View>: View {
+    var label: SidebarRowLabel<Icon>
     var action: () -> Void
-    @Environment(\.brandTheme) private var theme
 
-    public init(_ title: String, icon: String, isSelected: Bool = false, isQuiet: Bool = false, count: Int = 0, countLabel: String? = nil, action: @escaping () -> Void) {
-        self.title = title
-        self.icon = icon
-        self.isSelected = isSelected
-        self.isQuiet = isQuiet
-        self.count = count
-        self.countLabel = countLabel
+    public init(_ title: String, subtitle: String? = nil, isSelected: Bool = false, isQuiet: Bool = false, count: Int = 0, isCountQuiet: Bool = false, countLabel: String? = nil,
+                action: @escaping () -> Void, @ViewBuilder icon: () -> Icon) {
+        label = SidebarRowLabel(title, subtitle: subtitle, isSelected: isSelected, isQuiet: isQuiet, count: count, isCountQuiet: isCountQuiet, countLabel: countLabel, icon: icon)
         self.action = action
     }
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: 10) {
-                Lucide(icon, size: SidebarMetrics.iconSize).frame(width: SidebarMetrics.iconColumn)
-                    .foregroundStyle(isSelected ? theme.foreground : theme.subtleForeground.opacity(isQuiet ? 0.6 : 1))
-                Text(title).font(.system(size: 13.5 * BrandFont.scale, weight: isSelected ? .medium : .regular))
-                    .foregroundStyle(isSelected ? theme.foreground : isQuiet ? theme.subtleForeground : theme.mutedForeground)
-                    .lineLimit(1).minimumScaleFactor(0.8)
-                Spacer(minLength: 4)
-                if count > 0 {
-                    Text("\(count)").font(.system(size: 11 * BrandFont.scale, weight: .medium)).monospacedDigit().foregroundStyle(.white)
-                        .padding(.horizontal, 5).padding(.vertical, 1).background(theme.danger, in: Capsule())
-                        .accessibilityLabel(countLabel ?? "\(count)")
-                }
-            }
-            .padding(.horizontal, SidebarMetrics.rowPadding).frame(height: BrandLayout.touchHeight)
-            .contentShape(Rectangle())
+            label
+                .padding(.horizontal, SidebarMetrics.rowPadding)
+                .padding(.vertical, label.subtitle == nil ? 0 : 4)
+                .frame(minHeight: BrandLayout.touchHeight)
+                .contentShape(Rectangle())
         }
-        .buttonStyle(SidebarRowStyle(isSelected: isSelected))
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .buttonStyle(SidebarRowStyle(isSelected: label.isSelected))
+        .accessibilityAddTraits(label.isSelected ? .isSelected : [])
+    }
+}
+
+extension SidebarRow where Icon == SidebarRowIcon {
+    public init(_ title: String, icon: String, subtitle: String? = nil, isSelected: Bool = false, isQuiet: Bool = false, count: Int = 0, isCountQuiet: Bool = false, countLabel: String? = nil,
+                action: @escaping () -> Void) {
+        self.init(title, subtitle: subtitle, isSelected: isSelected, isQuiet: isQuiet, count: count, isCountQuiet: isCountQuiet, countLabel: countLabel, action: action) {
+            SidebarRowIcon(icon, isSelected: isSelected, isQuiet: isQuiet)
+        }
+    }
+}
+
+/// A row's Lucide icon, in the color the row's state gives it.
+public struct SidebarRowIcon: View {
+    var name: String
+    var isSelected: Bool
+    var isQuiet: Bool
+    @Environment(\.brandTheme) private var theme
+    @Environment(\.backgroundProminence) private var prominence
+
+    public init(_ name: String, isSelected: Bool = false, isQuiet: Bool = false) {
+        self.name = name
+        self.isSelected = isSelected
+        self.isQuiet = isQuiet
+    }
+
+    public var body: some View {
+        Lucide(name, size: SidebarMetrics.iconSize)
+            .foregroundStyle(sidebarInk(isSelected ? theme.foreground : theme.subtleForeground.opacity(isQuiet ? 0.6 : 1), on: prominence))
+    }
+}
+
+/// A row's color, or the system's own where a Mac's `List` has filled the selected row with the accent: only that stays readable there.
+private func sidebarInk(_ color: Color, on prominence: BackgroundProminence) -> AnyShapeStyle {
+    #if os(macOS)
+    if prominence == .increased { return AnyShapeStyle(.primary) }
+    #endif
+    return AnyShapeStyle(color)
+}
+
+/// What a sidebar row draws, without the button: for a sidebar that must stay a system `List` (a `NavigationLink` that pushes on the iPhone,
+/// swipe to delete). `SidebarRow` is this in a button.
+public struct SidebarRowLabel<Icon: View>: View {
+    var title: String
+    var subtitle: String?
+    var isSelected: Bool
+    var isQuiet: Bool
+    var count: Int
+    var isCountQuiet: Bool
+    var countLabel: String?
+    @ViewBuilder var icon: Icon
+    @Environment(\.brandTheme) private var theme
+    @Environment(\.backgroundProminence) private var prominence
+
+    public init(_ title: String, subtitle: String? = nil, isSelected: Bool = false, isQuiet: Bool = false, count: Int = 0, isCountQuiet: Bool = false, countLabel: String? = nil,
+                @ViewBuilder icon: () -> Icon) {
+        self.title = title
+        self.subtitle = subtitle
+        self.isSelected = isSelected
+        self.isQuiet = isQuiet
+        self.count = count
+        self.isCountQuiet = isCountQuiet
+        self.countLabel = countLabel
+        self.icon = icon()
+    }
+
+    public var body: some View {
+        HStack(spacing: 10) {
+            icon.frame(width: SidebarMetrics.iconColumn)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(BrandFont.sized(13.5, weight: isSelected ? .medium : .regular))
+                    .foregroundStyle(sidebarInk(isSelected ? theme.foreground : isQuiet ? theme.subtleForeground : theme.mutedForeground, on: prominence))
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                if let subtitle { Text(subtitle).font(BrandFont.tiny).foregroundStyle(sidebarInk(theme.mutedForeground, on: prominence)).lineLimit(1) }
+            }
+            Spacer(minLength: 4)
+            if count > 0 {
+                Text("\(count)").font(BrandFont.sized(11, .caption, weight: isCountQuiet ? .regular : .medium)).monospacedDigit()
+                    .foregroundStyle(isCountQuiet ? sidebarInk(theme.subtleForeground, on: prominence) : AnyShapeStyle(.white))
+                    .padding(.horizontal, 5).padding(.vertical, 1).background(isCountQuiet ? .clear : theme.danger, in: Capsule())
+                    .accessibilityLabel(countLabel ?? "\(count)")
+            }
+        }
     }
 }
 
@@ -134,7 +198,7 @@ private struct SidebarRowStyle: ButtonStyle {
 
         var body: some View {
             configuration.label
-                .background(isSelected || configuration.isPressed ? theme.selected : hovering ? theme.hover : .clear, in: RoundedRectangle(cornerRadius: 6))
+                .background(isSelected || configuration.isPressed ? theme.selected : hovering ? theme.hover : .clear, in: RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
                 .onHover { hovering = $0 }
         }
     }
@@ -143,8 +207,9 @@ private struct SidebarRowStyle: ButtonStyle {
 /// A small line at the foot of the sidebar: a status with a Lucide icon (a release number, the last sync). With `action` it is a
 /// button, lit under the pointer; `isBusy` turns the icon into a spinner and stops the button.
 public struct SidebarStatusLine: View {
-    /// `quiet` for what only informs, `muted` for what can be acted on, `attention` for what is waiting to be.
-    public enum Tone: Sendable { case quiet, muted, attention }
+    /// `quiet` for what only informs, `muted` for what can be acted on, `attention` for what is waiting to be, `success` for what just went
+    /// well and `danger` for what failed.
+    public enum Tone: Sendable { case quiet, muted, attention, success, danger }
 
     var text: String
     var icon: String
@@ -171,6 +236,8 @@ public struct SidebarStatusLine: View {
         case .quiet: theme.subtleForeground
         case .muted: theme.mutedForeground
         case .attention: theme.inProgress
+        case .success: theme.success
+        case .danger: theme.danger
         }
     }
 
@@ -194,7 +261,7 @@ public struct SidebarStatusLine: View {
         if let action {
             Button(action: action) { label }
                 .buttonStyle(.plain)
-                .background(hovering ? theme.hover : .clear, in: RoundedRectangle(cornerRadius: 6))
+                .background(hovering ? theme.hover : .clear, in: RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
                 .onHover { hovering = $0 }
                 .disabled(isBusy)
         } else {
