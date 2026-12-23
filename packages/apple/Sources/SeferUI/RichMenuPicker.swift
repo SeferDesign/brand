@@ -10,7 +10,7 @@ public enum DropdownShape {
 }
 
 /// A field to pick one of several things, where each row can carry a mark (a source's logo, a client's color, an icon) and a
-/// second piece of text, and the closed field shows the choice's mark in full color. It opens a list in a popover, as the web package's
+/// second piece of text, and the closed field shows the choice's mark in full color. It opens a list (a dropdown on the Mac, a sheet on the iPhone and iPad), as the web package's
 /// `RichSelect` does, and a long list (clients, projects, tasks) gets a search field: type to narrow it, arrows to move, Return to
 /// choose. Use it where a plain `Picker` would lose the marks.
 public struct RichMenuPicker<Value: Hashable>: View {
@@ -169,7 +169,7 @@ public struct RichMenuPicker<Value: Hashable>: View {
             }
             .softFocus()
             #if !os(macOS)
-            // On the iPhone a sheet, as in Linear: tall when there is a search field (the keyboard takes half of it), else as high as its rows.
+            // On the iPhone and iPad a sheet, as in Linear: tall when there is a search field (the keyboard takes half of it), else as high as its rows.
             .presentationDetents(options.count >= searchFrom ? [.large] : [.medium, .large])
             .presentationDragIndicator(.visible)
             .presentationCornerRadius(DropdownShape.panelRadius)
@@ -213,8 +213,15 @@ public struct RichMenuPicker<Value: Hashable>: View {
         /// A list with no search field takes the keyboard itself, so the arrows and Return work on its rows.
         @FocusState private var listFocused: Bool
         @Environment(\.brandTheme) private var theme
-        @Environment(\.horizontalSizeClass) private var sizeClass
-        private var compact: Bool { sizeClass == .compact }
+        /// The Mac's dropdown is as high as its rows, up to a limit; the iPhone's and iPad's is a sheet, so the list takes what it has, under
+        /// room for the drag indicator.
+        #if os(macOS)
+        private static var listHeight: CGFloat { 300 }
+        private static var searchTop: CGFloat { 9 }
+        #else
+        private static var listHeight: CGFloat { .infinity }
+        private static var searchTop: CGFloat { 26 }
+        #endif
 
         private var shown: [Option] {
             let text = query.trimmingCharacters(in: .whitespaces)
@@ -250,7 +257,7 @@ public struct RichMenuPicker<Value: Hashable>: View {
                                     .buttonStyle(.plain).accessibilityLabel("Clear search")
                             }
                         }
-                        .padding(.horizontal, 12).padding(.bottom, 9).padding(.top, compact ? 26 : 9)
+                        .padding(.horizontal, 12).padding(.bottom, 9).padding(.top, Self.searchTop)
                         Hairline()
                     }
                     ScrollView {
@@ -264,8 +271,7 @@ public struct RichMenuPicker<Value: Hashable>: View {
                         }
                         .padding(4)
                     }
-                    // The Mac's popover and the iPad's are a fixed size; the iPhone's is a sheet, so the list takes what it has.
-                    .frame(maxHeight: compact ? .infinity : 300)
+                    .frame(maxHeight: Self.listHeight)
                 }
                 .frame(minWidth: 280, idealWidth: 340)
                 .focusable(!searchable)
@@ -337,12 +343,13 @@ public struct RichMenuPicker<Value: Hashable>: View {
 
 extension View {
     /// The Mac drops the list down from the field in the app's own panel (`dropdown`, corners to match the rows); the iPhone and iPad
-    /// use the system's sheet and popover.
+    /// use a sheet at any width. Not a popover: at regular width (iPad, an open iPhone Duo) the system squeezes one into the room
+    /// between the field and the keyboard, which can leave only the search box.
     @ViewBuilder public func picking<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
         #if os(macOS)
         dropdown(isPresented: isPresented, content: content)
         #else
-        popover(isPresented: isPresented, arrowEdge: .bottom, content: content)
+        sheet(isPresented: isPresented, content: content)
         #endif
     }
 }

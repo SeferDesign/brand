@@ -8,7 +8,7 @@ import SwiftUI
 /// The system popover's corners are far rounder than a row's and cannot be changed.
 ///
 /// It closes when it loses focus (a click elsewhere, ⌘Tab) or on Esc, and sets `isPresented` back to false. On the iPhone and iPad there is
-/// no such panel: `picking` uses the system's sheet and popover there.
+/// no such panel: `picking` uses a sheet there.
 extension View {
     public func dropdown<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
         modifier(DropdownModifier(isPresented: isPresented, content: AnyView(content())))
