@@ -550,8 +550,63 @@ extension BrandTheme {
         sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
     )
 
+    /// nanit's look: the base with its own accent.
+    public static let nanit = BrandTheme(
+        name: "nanit",
+        background: Color(light: Tone(0xFFFFFF), dark: Tone(0x141517)),
+        foreground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        card: Color(light: Tone(0xFFFFFF), dark: Tone(0x1C1D20)),
+        cardForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        popover: Color(light: Tone(0xFFFFFF), dark: Tone(0x1C1D20)),
+        popoverForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        primary: Color(light: Tone(0x4F5BC4), dark: Tone(0x9AA3E6)),
+        primaryForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x0C0D0E)),
+        secondary: Color(light: Tone(0xF3F3F5), dark: Tone(0x26272B)),
+        secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1C1D20)),
+        mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0xA0A2AA)),
+        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x26272B)),
+        accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        accentSoft: Color(light: Tone(0xE9EBF7), dark: Tone(0x24273A)),
+        raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1C1D20)),
+        hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
+        selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
+        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
+        success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
+        successSoft: Color(light: Tone(0xEDF5EF), dark: Tone(0x1C3025)),
+        warning: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
+        warningSoft: Color(light: Tone(0xFBF3DF), dark: Tone(0x342C1D)),
+        info: Color(light: Tone(0x496D99), dark: Tone(0x9BB9DC)),
+        infoSoft: Color(light: Tone(0xEEF3F9), dark: Tone(0x202D3E)),
+        inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
+        statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
+        statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
+        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
+        chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
+        chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
+        chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
+        chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
+        divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
+        ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
+        sidebarForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        sidebarPrimary: Color(light: Tone(0x4F5BC4), dark: Tone(0x9AA3E6)),
+        sidebarPrimaryForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x0C0D0E)),
+        sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
+        sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+    )
+
     /// Every theme there is, by name.
-    public static let all: [BrandTheme] = [.base, .pm, .biz, .dispatch, .reader, .githubActions, .doors]
+    public static let all: [BrandTheme] = [.base, .pm, .biz, .dispatch, .reader, .githubActions, .doors, .nanit]
 }
 
 /// The app's theme, for code that is not a view (a menu bar item, a floating panel, a model) or that does not want the environment.
@@ -694,6 +749,7 @@ public enum BrandAppIcon {
     public static let reader = Color(Tone(0x5E9A5A))
     public static let githubActions = Color(Tone(0x7C5CBF))
     public static let doors = Color(Tone(0xB8366E))
+    public static let nanit = Color(Tone(0x4F5BC4))
 }
 
 /// The app family's type, in SF Pro. iPhone and iPad read from further away and are touched, so they are 1.1 times larger.

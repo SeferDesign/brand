@@ -3,7 +3,7 @@
 //   images/icons/<app>-test.svg, <app>-test-square.svg     flat, one appearance (the same in light and dark)
 //   images/icons/apple/<app>/IconTest.icon                 layered, for Xcode / Icon Composer
 // Every line is a filled shape, not a dashed stroke or a pattern, so Icon Composer draws what a browser does.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { root, source, appNames, parseColor } from './tokens.mjs'
 
@@ -110,7 +110,8 @@ function composer(app) {
 }
 
 export function testIconOutputs() {
-  return Object.fromEntries(appNames.flatMap((app) => {
+  // An app that keeps its own icon has no art here to build from.
+  return Object.fromEntries(appNames.filter((app) => existsSync(join(root, 'images/icons/apple', app, 'Icon.icon'))).flatMap((app) => {
     const folder = `images/icons/apple/${app}/IconTest.icon`
     return [
       [`images/icons/${app}-test.svg`, flatSvg(app, false)],
