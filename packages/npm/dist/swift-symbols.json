@@ -38,6 +38,7 @@
       "ColorField",
       "DropdownShape",
       "FilterBar",
+      "FilterMenu",
       "FlowLayout",
       "GroupStrip",
       "Hairline",

@@ -32,6 +32,7 @@ function matching(options, query) {
  *                  chosen, else `summary(value)` ("3 selected" by default).
  *   onCreate       offers what is typed as a row of its own (`createLabel(text)`), for a list that is not all there is.
  *   loading        the options are still on the way. Load them when `onOpenChange(true)` says the list has opened.
+ *   defaultOpen    the list is open as soon as the select appears (a filter just added from `FilterMenu`).
  *   footer         anything under the list (what could not be read, a Refresh button).
  *
  * In a form, `name` sends the choice (one field each with `multiple`) and `required` marks the field.
@@ -39,9 +40,9 @@ function matching(options, query) {
 export default function RichSelect({
   value, onValueChange, options, placeholder = 'Choose…', disabled = false, id, 'aria-label': ariaLabel, className, compactValue,
   multiple = false, searchable = false, onCreate, createLabel = (text) => `Add “${text}”`, loading, footer, onOpenChange,
-  summary = (chosen) => `${chosen.length} selected`, searchPlaceholder = 'Search…', emptyMessage, name, required = false,
+  summary = (chosen) => `${chosen.length} selected`, searchPlaceholder = 'Search…', emptyMessage, name, required = false, defaultOpen = false,
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [query, setQuery] = useState('');
   const chosen = multiple ? (value ?? []) : [];
   const isChosen = (option) => (multiple ? chosen.includes(option.value) : option.value === value);
@@ -81,7 +82,7 @@ export default function RichSelect({
   if (!panel) {
     return (
       <>
-        <DropdownMenu onOpenChange={onOpenChange}>
+        <DropdownMenu defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
           <DropdownMenuTrigger asChild disabled={disabled}>{trigger}</DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-56">
             {options.length === 0 ? <div className="px-2 py-1.5 text-sm text-muted-foreground">Nothing to choose</div> : null}

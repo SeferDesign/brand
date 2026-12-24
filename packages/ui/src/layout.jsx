@@ -91,6 +91,7 @@ export function GroupStrip({ label, className, children }) {
  *
  * `search` is `{ name, defaultValue, placeholder, label?, className? }` for the box (omit for none). `action` is the page's own path, which
  * Clear returns to (`clear` when that differs). `formKey` changes with the page's current filters, so the form starts again from them.
+ * `submit` is the button's words; `null` for none, when the filters submit the form themselves (`FilterMenu`).
  * `Link` is the router's link (Next's `Link`) for Clear; a plain anchor by default.
  */
 export function FilterBar({ action, clear = action, search, start, end, active = false, submit = 'Filter', formKey, Link = 'a', children }) {
@@ -101,7 +102,7 @@ export function FilterBar({ action, clear = action, search, start, end, active =
         {search ? <Input name={search.name} defaultValue={search.defaultValue || ''} placeholder={search.placeholder || 'Search…'} className={search.className || 'w-full sm:w-56'} aria-label={search.label || 'Search'} /> : null}
         {children}
         {end}
-        <button type="submit" className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-3 text-xs font-medium shadow-xs outline-none transition-[color,background-color,transform] duration-150 ease-out hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97]">{submit}</button>
+        {submit ? <button type="submit" className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-3 text-xs font-medium shadow-xs outline-none transition-[color,background-color,transform] duration-150 ease-out hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97]">{submit}</button> : null}
         {active ? <Link href={clear} className="text-sm text-muted-foreground hover:underline">Clear</Link> : null}
       </div>
     </form>

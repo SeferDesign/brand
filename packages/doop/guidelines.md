@@ -109,7 +109,7 @@ Controls that every app builds the same way, so a person who knows one knows the
 - A chip is a capsule with a hairline outline and small quiet text (`Chip`); what is only a note about a list (a day's birthdays) is a quiet strip of chips above it, not rows in it (`GroupStrip`). A line between two parts of a page is a `Hairline`, in the divider color, never the system's separator.
 - What has been picked is shown as chips, each with its own remove button (`Chip` with `onRemove`; `action` for another button).
 - How much is done or used is a `ProgressBar`, with a `marker` where it should be by now; never a bar drawn in the app.
-- Every list page's filters are one `FilterBar` under its title: an optional leading control, the search, the filters (each only its icon until something is chosen), and a quiet Clear while any is set.
+- Every list page's filters are one `FilterBar` under its title: an optional leading control, the search, the filters (each only its icon until something is chosen), and a quiet Clear while any is set. A list with more than a few filters puts them behind one button (`FilterMenu`), and each shows once it is set.
 - Things arrive with `motion-arrive` (web) and `reveal` (Apple), and a pressed button gives a little (`pressFeel`); see design.md for the values.
 
 ## Basic components

@@ -12,6 +12,7 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | Chip with a remove or action button | `Chip` with `onRemove`, `action` (`text`, `reveal: 'hover'`); press the whole chip with `as="button"` | `Chip` with `onRemove`, `action` (`title`, `onHover`); press the whole chip with `onTap` |
 | Dialog and side sheet | `Dialog…`, `Sheet…` | web only |
 | Hover, cancel, tinted and large buttons | `Button` variants and sizes | `.hover`, `.hoverIcon`, `.cancel`, `.tinted(_)`, `.prominentLarge`, `hoverFill()` |
+| A filter bar's filters behind one button | `FilterMenu` (and `RichSelect`'s `defaultOpen`) | `FilterMenu` (and `RichMenuPicker.opening`) |
 | Search box over a list | `FilterBar`'s search | `SearchField`, `SearchChip` |
 | Grouped menu wrapper (skips empty groups, never doubles a divider) | `DropdownMenuGroups` | `MenuGroups` |
 | Hairline, capsule Chip, GroupStrip, FilterBar | same names | same names |
@@ -84,6 +85,7 @@ The icons the Apple controls draw come from the app's own asset catalog, so list
 | `SearchField`, `SearchChip` | `search`, `x` |
 | `Chip` with `onRemove` | `x` |
 | `RichMenuPicker` | `chevron-down`, `check`, `search`, `x` |
+| `FilterMenu` | `list-filter`, `check` |
 | `SidebarSection` that folds | `chevron-down`, `chevron-right` |
 
 Plus whichever the app passes.

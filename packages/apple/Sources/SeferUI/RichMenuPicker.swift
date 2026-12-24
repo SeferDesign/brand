@@ -65,6 +65,16 @@ public struct RichMenuPicker<Value: Hashable>: View {
     @Environment(\.brandTheme) private var theme
     @Environment(\.isEnabled) private var enabled
     @State private var open = false
+    private var startsOpen = false
+    private var onClose: (() -> Void)?
+
+    /// Opens the list as soon as the field appears when `startsOpen` (a filter just added from a `FilterMenu`), and says when it closes.
+    public func opening(_ startsOpen: Bool, onClose: @escaping () -> Void) -> Self {
+        var copy = self
+        copy.startsOpen = startsOpen
+        copy.onClose = onClose
+        return copy
+    }
 
     public init(selection: Binding<Value>, collapsedAt: Value? = nil, label: String? = nil, options: [Option], placeholder: String = "Choose…", searchFrom: Int = 5, quiet: Bool = false, shortcut: KeyEquivalent? = nil) {
         _selected = Binding(get: { [selection.wrappedValue] }, set: { if let value = $0.first { selection.wrappedValue = value } })
@@ -123,7 +133,7 @@ public struct RichMenuPicker<Value: Hashable>: View {
         }
     }
 
-    public var body: some View {
+    private var field: some View {
         Button { open = true } label: {
             HStack(spacing: 6) {
                 if let chosen {
@@ -143,6 +153,10 @@ public struct RichMenuPicker<Value: Hashable>: View {
             .frame(minHeight: 24)
             .contentShape(RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
         }
+    }
+
+    public var body: some View {
+        field
         .buttonStyle(FieldStyle(quiet: quiet))
         .softFocus()
         .opacity(enabled ? 1 : 0.4)
@@ -150,6 +164,9 @@ public struct RichMenuPicker<Value: Hashable>: View {
         .accessibilityValue(multiple && !picked.isEmpty ? picked.map(\.title).joined(separator: ", ") : chosen?.title ?? placeholder)
         .help(collapsed ? (label ?? chosen?.title ?? "") : shortcutHint)
         .accessibilityHint("Opens a list to choose from")
+        // A moment after it appears, once the field has a place for the list to drop from.
+        .task { if startsOpen { try? await Task.sleep(for: .milliseconds(50)); open = true } }
+        .onChange(of: open) { if !open { onClose?() } }
         #if os(macOS)
         .background {
             if let shortcut {
