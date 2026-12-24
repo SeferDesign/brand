@@ -1,6 +1,6 @@
 {
   "name": "@seferdesign/ui",
-  "version": "2026.12.8",
+  "version": "2026.12.9",
   "description": "Sefer Design Co. UI controls for React: color picker, rich select, grouped menus, chips, progress bar, dialog and sheet, filter bar, sidebar, command palette, sign-in page, the basic components (button, card, alert, badge, table, tabs...) and the arrival motion. Styled with the roles of @seferdesign/brand.",
   "license": "UNLICENSED",
   "repository": {
