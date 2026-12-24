@@ -2,6 +2,7 @@
 // lucide-react are peer dependencies; the look is @seferdesign/brand's roles, through Tailwind v4.
 export { default as ColorPicker } from './ColorPicker.jsx'
 export { default as RichSelect } from './RichSelect.jsx'
+export { default as FilterMenu } from './FilterMenu.jsx'
 export { SourceLogo, ColorDot, Avatar } from './marks.jsx'
 export {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroups, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,

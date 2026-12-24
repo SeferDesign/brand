@@ -10,6 +10,7 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 | `RichSelect` | `RichMenuPicker` | A select whose options carry a mark and a second line; `searchable` and `multiple` for a long list and for several at once; `compactValue` shrinks it to its icon in a row of filters. |
 | `SourceLogo`, `ColorDot`, `Avatar` | `SourceLogo`, `RichMenuPicker.Mark` | The marks: a source's logo, a color dot, a person's picture. |
 | `DropdownMenu…`, `DropdownMenuGroups` | `MenuGroups`, `MenuGroup` | Menu parts; the grouped wrapper skips empty groups and never doubles a divider. |
+| `FilterMenu` | `FilterMenu` | A filter bar's filters behind one button; each shows once it is set. |
 | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | Layout. |
 | `ProgressBar` | `ProgressBar` | A thin bar of what is done or used, with an optional marker for where it should be by now. |
 | `Dialog…`, `Sheet…` | none | A dialog and a side sheet. Web only: SwiftUI has its own. |
