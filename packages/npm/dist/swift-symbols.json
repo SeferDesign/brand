@@ -44,6 +44,7 @@
       "Hairline",
       "HexColor",
       "HoverButtonStyle",
+      "ListSelection",
       "MenuGroup",
       "MenuGroups",
       "OptionChip",
@@ -67,8 +68,12 @@
       "ToastCard"
     ],
     "members": [
+      "dropTarget",
       "dropdown",
+      "hoverActions",
       "hoverFill",
+      "listKeys",
+      "listSelected",
       "pop",
       "pressFeel",
       "reveal",

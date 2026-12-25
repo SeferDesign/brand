@@ -8,6 +8,9 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | Rich select, with source-logo, color-dot and avatar marks | `RichSelect` | `RichMenuPicker` |
 | …with a search box, and several at once | `searchable`, `multiple` | searches from five rows; `RichMenuPicker(selections:)` |
 | …loaded when opened, with "Add what I typed" | `loading`, `onOpenChange`, `onCreate`, `footer` | web only |
+| A list's keyboard: arrows, Return, keys that act on the row | `useListKeys` | `listKeys`, `listSelected` |
+| Buttons on the row under the pointer | `hover-actions` (shell CSS) | `hoverActions` |
+| Outline on what a drag would drop on | `drop-target` with `data-over` (shell CSS) | `dropTarget` |
 | Thin progress bar or meter, with a marker | `ProgressBar` | `ProgressBar` |
 | Chip with a remove or action button | `Chip` with `onRemove`, `action` (`text`, `reveal: 'hover'`); press the whole chip with `as="button"` | `Chip` with `onRemove`, `action` (`title`, `onHover`); press the whole chip with `onTap` |
 | Dialog and side sheet | `Dialog…`, `Sheet…` | web only |
@@ -15,6 +18,7 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | A filter bar's filters behind one button | `FilterMenu` (and `RichSelect`'s `defaultOpen`) | `FilterMenu` (and `RichMenuPicker.opening`) |
 | Search box over a list | `FilterBar`'s search | `SearchField`, `SearchChip` |
 | Grouped menu wrapper (skips empty groups, never doubles a divider) | `DropdownMenuGroups` | `MenuGroups` |
+| A row's right-click menu | `ContextMenu` | SwiftUI `.contextMenu` |
 | Hairline, capsule Chip, GroupStrip, FilterBar | same names | same names |
 | Arrival motion | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` |
 | Toast | `Toaster` | `Toast`, `ToastCard`, `.toast(_:)` |

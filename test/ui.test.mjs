@@ -133,3 +133,9 @@ test('the sidebar, command palette and sign-in page are shared, with their peers
   // The Mac's section names line up with the row icons because both come from the same sizes.
   assert.match(swift, /labelInset: CGFloat = rowPadding \+ \(iconColumn - iconSize\) \/ 2/)
 })
+
+test("a list's keyboard is on both platforms", () => {
+  assert.match(read('packages/ui/src/index.js'), /useListKeys/)
+  const swift = read('packages/apple/Sources/SeferUI/ListInteraction.swift')
+  for (const name of ['listKeys', 'listSelected', 'hoverActions', 'dropTarget']) assert.match(swift, new RegExp(`func ${name}\\b`), name)
+})

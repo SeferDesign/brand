@@ -146,6 +146,12 @@ Controls that every app builds the same way, so a person who knows one knows the
 - An app's sidebar is the shared one (`Sidebar` and its parts, web; `SidebarList`, `SidebarSection` and `SidebarRow`, Apple): pages in named sections, the open page filled, the account at the foot.
 - A section's name starts where its rows' icons do, never indented past them. A section that folds has a chevron after its name (the web's at the far end).
 
+## Lists
+
+- A list of records works without the mouse: ↑ and ↓ select, Return opens, Escape clears, and the common actions have a key (`useListKeys`, web; `listKeys`, Apple).
+- A row's common actions also show on the row under the pointer (`hover-actions`, `hoverActions`) and in its right-click menu. Nothing is only on hover: a touch screen has a swipe or a menu.
+- Where a row can be moved (to a day, a group, a sidebar page), it can be dragged there, and what would take it is outlined (`drop-target`, `dropTarget`). A menu does the same move for the keyboard.
+
 ## Search and commands (web)
 
 - ⌘K (Ctrl-K) opens one `CommandPalette`, from a `CommandPaletteTrigger` in the sidebar's header, never a button in the page's header. Before anything is typed it offers what a person most likely wants (create, views, commands); typing finds records and pages. Every item has an icon.

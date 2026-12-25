@@ -22,3 +22,14 @@ import Testing
     #expect(Set(HexColor.palette.map(\.value)).count == 16)
     #expect(HexColor.palette.allSatisfy { HexColor.normalize($0.value) == $0.value })
 }
+
+@Test func aListSelectionStopsAtTheEnds() {
+    let ids = [1, 2, 3]
+    #expect(ListSelection.moved(nil, in: ids, by: 1) == 1)
+    #expect(ListSelection.moved(nil, in: ids, by: -1) == 3)
+    #expect(ListSelection.moved(2, in: ids, by: 1) == 3)
+    #expect(ListSelection.moved(3, in: ids, by: 1) == 3)
+    #expect(ListSelection.moved(1, in: ids, by: -1) == 1)
+    #expect(ListSelection.moved(9, in: ids, by: 1) == 1)
+    #expect(ListSelection.moved(1, in: [Int](), by: 1) == nil)
+}

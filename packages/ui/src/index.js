@@ -8,6 +8,7 @@ export {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroups, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger,
 } from './dropdown-menu.jsx'
+export { ContextMenu } from './context-menu.jsx'
 export { Hairline, Chip, GroupStrip, FilterBar, PageHeading } from './layout.jsx'
 export { Input } from './input.jsx'
 export { Textarea } from './textarea.jsx'
@@ -22,6 +23,7 @@ export { Kbd } from './kbd.jsx'
 export { Skeleton } from './skeleton.jsx'
 export { Spinner } from './spinner.jsx'
 export { ProgressBar } from './progress.jsx'
+export { useListKeys, movedIndex } from './list-keys.jsx'
 export { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from './dialog.jsx'
 export { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from './sheet.jsx'
 export { Toaster } from './toaster.jsx'

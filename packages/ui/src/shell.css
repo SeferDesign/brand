@@ -154,6 +154,18 @@
     transition: height 240ms ease, opacity 160ms ease, padding 240ms ease;
   }
 
+  /* The row the keyboard is on (`useListKeys`). */
+  .task-row:focus-visible {
+    --row-bg: color-mix(in srgb, var(--accent) 70%, var(--card));
+    background-color: var(--row-bg);
+    @apply outline-2 -outline-offset-2 outline-ring;
+  }
+
+  /* Something that can be dropped on: set `data-over` while it is being dragged over. */
+  .drop-target[data-over] {
+    @apply outline-2 -outline-offset-2 outline-primary;
+  }
+
   /* A snoozed row stays in the list, dimmed: what it says, not its buttons. */
   .task-row[data-snoozed] > :first-child {
     @apply opacity-55;

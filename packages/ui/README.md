@@ -10,6 +10,7 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 | `RichSelect` | `RichMenuPicker` | A select whose options carry a mark and a second line; `searchable` and `multiple` for a long list and for several at once; `compactValue` shrinks it to its icon in a row of filters. |
 | `SourceLogo`, `ColorDot`, `Avatar` | `SourceLogo`, `RichMenuPicker.Mark` | The marks: a source's logo, a color dot, a person's picture. |
 | `DropdownMenu…`, `DropdownMenuGroups` | `MenuGroups`, `MenuGroup` | Menu parts; the grouped wrapper skips empty groups and never doubles a divider. |
+| `ContextMenu` | `.contextMenu` | A row's right-click menu (also the Menu key), with the same groups. |
 | `FilterMenu` | `FilterMenu` | A filter bar's filters behind one button; each shows once it is set. |
 | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | Layout. |
 | `ProgressBar` | `ProgressBar` | A thin bar of what is done or used, with an optional marker for where it should be by now. |
@@ -150,7 +151,7 @@ import { ThemeSwitch } from "@seferdesign/ui";
 | `page-heading` (`h1`), `page-description`, `heading-actions` | A page's title on the left and its actions on the right |
 | `section-heading` (`h2`), `section-note` | A section, one step down |
 | `record-form`, `form-field`, `form-field-wide`, `form-label`, `form-help`, `form-error`, `form-section`, `form-actions`, `form-select` | A form: a label, its control and a line of help under it; two columns from 40 rem |
-| `task-list`, `task-row`, `task-title`, `task-meta`, `task-actions` (`hover-actions`) | A list of rows: what it is on the left, what you can do on the right. `data-snoozed` dims it, `data-leaving` folds it away |
+| `task-list`, `task-row`, `task-title`, `task-meta`, `task-actions` (`hover-actions`) | A list of rows: what it is on the left, what you can do on the right. `drop-target` outlines something while `data-over` is set; `data-snoozed` dims it, `data-leaving` folds it away |
 
 ### Lint
 
