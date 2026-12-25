@@ -268,7 +268,7 @@ public struct FilterBar<Leading: View, Chips: View>: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 14).padding(.vertical, 8)
+        .padding(.horizontal, BrandLayout.listInset).padding(.vertical, 8)
     }
 }
 
