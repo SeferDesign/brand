@@ -46,7 +46,16 @@ extension Label where Title == Text, Icon == Image {
 
 extension View {
     /// Draws the icons of a menu's items. A menu shows only titles unless it is told to show the icons too.
-    public func menuIcons() -> some View { labelStyle(.titleAndIcon) }
+    ///
+    /// On the Mac it also clears the tint (`brandTheme` sets one for the whole app): under any tint a menu gets its icons as fixed pictures
+    /// rather than templates, which are black in dark mode.
+    public func menuIcons() -> some View {
+        #if os(macOS)
+        labelStyle(.titleAndIcon).tint(nil)
+        #else
+        labelStyle(.titleAndIcon)
+        #endif
+    }
 }
 
 extension Button where Label == SwiftUI.Label<Text, Image> {
