@@ -102,12 +102,12 @@
 
   /* A list of task-style rows: what it is on the left, where it came from and what you can do with it on the right. */
   .task-list {
-    @apply divide-y divide-border overflow-hidden rounded-lg border border-border bg-card;
+    @apply divide-y divide-border overflow-hidden rounded-sm border border-border bg-card;
   }
 
   /* A group of rows as one card: its heading is a strip at the top of it (`task-group-head`), its list the rest (`task-group-body`). */
   .task-group {
-    @apply min-w-0 overflow-hidden rounded-lg border border-border bg-card;
+    @apply min-w-0 overflow-hidden rounded-sm border border-border bg-card;
   }
 
   .task-group-head {

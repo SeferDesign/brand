@@ -35,7 +35,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 - On the web the page's frame is the shell classes of `@seferdesign/ui/shell`, not each app's own: `page-heading` (title left, actions right), `section-heading`, the form's `record-form` and `form-field`, and `task-list` of `task-row`s. They are drawn with the roles, so they follow the theme.
 - Lines between parts are hairlines in the `border` or `divider` role, one pixel. Do not use a system separator where it paints darker than the card's own border.
 - Chips are capsules.
-- A group of rows under a heading is one card: the heading is a quiet strip (`muted`) at its top, the rows are set in by `layout.row-inset`, and cards stand `layout.list-gap` apart, `layout.list-inset` from the page's edges. No space is left under the last row. On the web that is `task-group`, on Apple `groupCard` (`SeferUI`).
+- A group of rows under a heading is one card: the heading is a quiet strip (`muted`) at its top, the rows are set in by `layout.row-inset`, and cards stand `layout.list-gap` apart, `layout.list-inset` from the page's edges. Its corners are `radius-sm` (6, `radiusSmall`), as a row's are. No space is left under the last row. On the web that is `task-group`, on Apple `groupCard` (`SeferUI`).
 
 ## Motion
 

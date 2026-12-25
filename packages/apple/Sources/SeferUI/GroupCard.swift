@@ -8,7 +8,7 @@ private struct GroupCard: ViewModifier {
     @Environment(\.brandTheme) private var theme
 
     func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: BrandLayout.radius)
+        let shape = RoundedRectangle(cornerRadius: BrandLayout.radiusSmall)
         content.clipShape(shape).overlay { shape.strokeBorder(theme.divider).allowsHitTesting(false) }
     }
 }
@@ -18,8 +18,8 @@ private struct GroupCardHeader: ViewModifier {
     var folded: Bool
 
     func body(content: Content) -> some View {
-        let bottom = folded ? BrandLayout.radius : 0
-        let shape = UnevenRoundedRectangle(topLeadingRadius: BrandLayout.radius, bottomLeadingRadius: bottom, bottomTrailingRadius: bottom, topTrailingRadius: BrandLayout.radius)
+        let bottom = folded ? BrandLayout.radiusSmall : 0
+        let shape = UnevenRoundedRectangle(topLeadingRadius: BrandLayout.radiusSmall, bottomLeadingRadius: bottom, bottomTrailingRadius: bottom, topTrailingRadius: BrandLayout.radiusSmall)
         // The page behind the corners, so rows do not show through them while the heading is pinned.
         content.clipShape(shape).overlay { shape.strokeBorder(theme.divider).allowsHitTesting(false) }.background(theme.background)
     }
@@ -49,7 +49,7 @@ private struct GroupCardEdge: View {
     var top: Bool
 
     var body: some View {
-        let radius = BrandLayout.radius
+        let radius = BrandLayout.radiusSmall
         let card = UnevenRoundedRectangle(topLeadingRadius: top ? radius : 0, bottomLeadingRadius: top ? 0 : radius,
                                           bottomTrailingRadius: top ? 0 : radius, topTrailingRadius: top ? radius : 0)
         ZStack {
