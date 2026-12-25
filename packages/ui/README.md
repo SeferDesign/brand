@@ -150,7 +150,7 @@ import { ThemeSwitch } from "@seferdesign/ui";
 | `page-heading` (`h1`), `page-description`, `heading-actions` | A page's title on the left and its actions on the right |
 | `section-heading` (`h2`), `section-note` | A section, one step down |
 | `record-form`, `form-field`, `form-field-wide`, `form-label`, `form-help`, `form-error`, `form-section`, `form-actions`, `form-select` | A form: a label, its control and a line of help under it; two columns from 40 rem |
-| `task-list`, `task-row`, `task-title`, `task-meta`, `task-actions` (`hover-actions`) | A list of rows: what it is on the left, what you can do on the right. `data-priority="urgent\|high"` washes a row, `data-urgency="overdue\|important"` adds an edge, `data-snoozed` dims it, `data-leaving` folds it away |
+| `task-list`, `task-row`, `task-title`, `task-meta`, `task-actions` (`hover-actions`) | A list of rows: what it is on the left, what you can do on the right. `data-snoozed` dims it, `data-leaving` folds it away |
 
 ### Lint
 

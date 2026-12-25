@@ -1,4 +1,4 @@
-// The literal count: colors written as values and icons from other sets, in an app's tracked source. `brand literals` runs it in an app's CI
+// The literal count: colors written as values, icons from other sets, sparkles icons and `·` separators, in an app's tracked source. `brand literals` runs it in an app's CI
 // against a baseline, and scripts/sync-projects.mjs reports it for every project, so both read the same numbers. The ESLint rule
 // (../eslint.js) reuses `colorLiterals`, so a string is a color literal by one definition everywhere.
 //
@@ -52,6 +52,10 @@ const OTHER_ICONS = /(?:from|require\()\s*['"](?:react-icons|@heroicons|@radix-u
 // a hex number. A color made from data (`Color(hex: client.color)`, `Color(red: rgb.r, …)`) is not one.
 const SWIFT_COLOR = /\b(?:Color|NSColor|UIColor)\(\s*(?:\.\w+\s*,\s*)?(?:(?:red|hue|white):\s*[\d.]|hex:\s*(?:\d|[^()\n]*"#?[0-9A-Fa-f]{3,8}"))|\bColor\.(?:red|orange|yellow|green|mint|teal|cyan|blue|indigo|purple|pink|brown)\b|\b0x[0-9A-Fa-f]{6}\b/
 const SF_SYMBOL = /\bsystem(?:Name|Image|SymbolName)\s*:/
+// The sparkles icon says nothing about what a control does (guidelines/ux.md): Lucide's component, or its name as a string.
+const SPARKLES = /\b(?:Sparkles?|IconSparkles?|SparklesIcon)\b|["']sparkles?["']/
+// Facts joined with a middle dot rather than laid out (guidelines/ux.md).
+const DOT = /\u00b7|\\u00b7|&middot;/i
 
 export const RULES = {
   web: {
@@ -61,6 +65,8 @@ export const RULES = {
     counts: {
       'colors': (line) => colorLiterals(line).length > 0,
       'other icon sets': (line) => OTHER_ICONS.test(line),
+      'sparkles icons': (line) => SPARKLES.test(line),
+      'separator dots': (line) => DOT.test(line),
     },
   },
   apple: {
@@ -70,6 +76,8 @@ export const RULES = {
     counts: {
       'colors': (line) => SWIFT_COLOR.test(line),
       'SF Symbols': (line) => SF_SYMBOL.test(line),
+      'sparkles icons': (line) => SPARKLES.test(line),
+      'separator dots': (line) => DOT.test(line),
     },
   },
 }

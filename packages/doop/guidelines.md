@@ -44,7 +44,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 - **A client's or project's status has its own roles**: `status-active` (green), `status-paused` (amber), `status-done` (quiet grey), drawn as a dot beside the label (`Brand.status("paused")`, `bg-status-paused`). Never a literal green or `.orange`, and never the dot alone (accessibility.md).
 - **Amber (`in-progress`) is work under way**, not a warning. Red is only for what needs the person or is late; keep it rare so it still means something.
 - **Text pairs must read** (4.5:1, see accessibility.md): `foreground` on `background`, `muted-foreground` for secondary text. `subtle-foreground` and `ring` are for marks and placeholders, never for anything that has to be read.
-- A faint wash says more than an icon: a row that is urgent or late takes `danger-soft` mixed into the card (plus a 3 px edge of `danger` when it is late), not a new badge.
+- A list row has no wash or colored edge. A late one says so with a `danger` date, and a high or urgent one with a priority icon (ux.md).
 
 ## Light and dark
 
@@ -131,7 +131,7 @@ Controls that every app builds the same way, so a person who knows one knows the
 
 - What something did, or how far it is, is a toast at the bottom of the window (`Toaster`, web; `.toast(_:)`, Apple). One that is done goes by itself; one still going stays.
 - What the status line below started (a check for a newer release, an update) is said in that line, not a toast, and only toasted where no sidebar is on screen.
-- An installed Apple app says which release it is at the foot of its sidebar (`SidebarStatusLine`); a click looks for a newer one. A line that failed is `danger` and one that just succeeded is `success`.
+- An installed Apple app shows its build at the foot of its sidebar (`SidebarStatusLine`) only when it is not an up-to-date release: behind, or a development or test build (ux.md). A line that failed is `danger` and one that just succeeded is `success`.
 
 ## Appearance
 
@@ -159,6 +159,45 @@ Controls that every app builds the same way, so a person who knows one knows the
 
 - A page's own controls (view switches, filters, New, Edit, Delete) go in the window's toolbar. The iPhone and iPad keep them in the page's title. The Mac has one window.
 - A segmented control takes its natural width. Related controls that are not segmented go in one capsule with hairlines between the parts.
+
+---
+
+# Less UI
+
+Every screen says as little as it can while still being usable. These apply to every app and every client, and a change to one page applies to its siblings.
+
+## Text
+
+- Delete text a person can act without: intros, subtitles that restate the title, helper lines under a setting, "nothing happens until you confirm".
+- Secondary explanations are tooltips, never sublabels or paragraphs. A field has one label; text under it is only for an error.
+- Use the words a customer would, one term per thing on every surface. No codebase, protocol or infrastructure names.
+- Write plain, literal copy: no slogans, cute headings, "X, not Y", eyebrow labels, numbered steps like "01", or all caps.
+- A button names its action ("Create client", not "Submit"), in sentence case ("New task"). Page names and the Mac menu bar keep title case.
+- Never join facts with `·` or `|`. Lay them out, or drop one. `brand literals` counts `·`.
+- A short date is "Dec 21". No ISO dates, and no "Due" or "Overdue" beside a date that its place or color already explains.
+
+## Say each thing once
+
+- A group header says it for its rows: no "Due today" under Today, no "Assigned by" under Assigned to you, no status chip the header names.
+- A row under a client or project header does not name that client or project.
+- One banner, badge or count per fact. A sidebar badge means no banner saying the same.
+
+## Less
+
+- No counts, timestamps, IDs, word counts or file paths unless the person can act on them.
+- A badge is for an exception, never the default state. Color only carries meaning: no wash or edge to decorate a row.
+- No decorative icons, rings or cards around plain rows, no nested borders. Never a sparkles icon (`brand literals` counts it); use one that says what the action does.
+- Status a person cannot act on (last synced, the release they are on) is in Settings. The sidebar's foot speaks only when something is wrong or unusual.
+- A section with nothing in it is hidden. An empty state is one short line, with a button only when it can add the missing thing.
+- A control that has nothing to act on (a date range with no data, Back on the first step, Sync with nothing connected) is hidden.
+
+## Actions and layout
+
+- A header has one filled button at most. The next most common action may sit beside it; the rest go in a More menu, destructive ones included.
+- A page's filters are one filter bar; more than a few go behind one Filter button.
+- A long list is capped with "Show more".
+- A short task is one form, not a wizard, and not a page of its own when a form elsewhere can take its fields.
+- Wrap a title rather than cut it off. A placeholder never looks like a filled value.
 
 ---
 

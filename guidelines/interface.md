@@ -47,7 +47,7 @@ Controls that every app builds the same way, so a person who knows one knows the
 
 - What something did, or how far it is, is a toast at the bottom of the window (`Toaster`, web; `.toast(_:)`, Apple). One that is done goes by itself; one still going stays.
 - What the status line below started (a check for a newer release, an update) is said in that line, not a toast, and only toasted where no sidebar is on screen.
-- An installed Apple app says which release it is at the foot of its sidebar (`SidebarStatusLine`); a click looks for a newer one. A line that failed is `danger` and one that just succeeded is `success`.
+- An installed Apple app shows its build at the foot of its sidebar (`SidebarStatusLine`) only when it is not an up-to-date release: behind, or a development or test build (ux.md). A line that failed is `danger` and one that just succeeded is `success`.
 
 ## Appearance
 

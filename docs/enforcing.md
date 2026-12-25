@@ -23,7 +23,7 @@ Test files are skipped. A color that is data (a client's color, a palette the us
 
 ## The count, for web and Apple
 
-`brand literals` counts the colors written as values (hex, `rgb()`, Tailwind palette classes, `Color(red: 0.1`, `Color(hex: "#…"`, `Color.orange`, `0xRRGGBB`; a color made from data, as `Color(hex: client.color)`, is not one) and the icons from other sets (`systemName:`, `systemImage:`, `react-icons`, ...) in the tracked source, and fails when a number is above its baseline. It is the same count `npm run sync` reports. It is also the Swift check: a script rather than SwiftLint rules, so there is nothing to install.
+`brand literals` counts the colors written as values (hex, `rgb()`, Tailwind palette classes, `Color(red: 0.1`, `Color(hex: "#…"`, `Color.orange`, `0xRRGGBB`; a color made from data, as `Color(hex: client.color)`, is not one) and the icons from other sets (`systemName:`, `systemImage:`, `react-icons`, ...), plus sparkles icons and `·` separators (guidelines/ux.md), in the tracked source, and fails when a number is above its baseline. It is the same count `npm run sync` reports. It is also the Swift check: a script rather than SwiftLint rules, so there is nothing to install.
 
 ```sh
 npx brand literals web --kind web      # in CI, from the repo root; --kind apple for an Xcode project

@@ -7,6 +7,7 @@ How every Sefer Design Co. app looks and behaves, so a new app starts in the fam
 | [brand.md](brand.md) | The company's identity, and how an app's icon belongs to it |
 | [design.md](design.md) | Look, color, type, shape, motion, and light and dark |
 | [interface.md](interface.md) | Menus, pickers and other controls that every app builds the same way |
+| [ux.md](ux.md) | What to leave out: text, repeated facts, badges, buttons |
 | [accessibility.md](accessibility.md) | What every control and screen has to do |
 | [icons.md](icons.md) | Lucide, and how each platform draws it |
 | [code.md](code.md) | Working in an app's repo: what stays out of it, wording, keeping clients in step (not in the Doop style guide) |

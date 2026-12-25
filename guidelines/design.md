@@ -10,7 +10,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 - **A client's or project's status has its own roles**: `status-active` (green), `status-paused` (amber), `status-done` (quiet grey), drawn as a dot beside the label (`Brand.status("paused")`, `bg-status-paused`). Never a literal green or `.orange`, and never the dot alone (accessibility.md).
 - **Amber (`in-progress`) is work under way**, not a warning. Red is only for what needs the person or is late; keep it rare so it still means something.
 - **Text pairs must read** (4.5:1, see accessibility.md): `foreground` on `background`, `muted-foreground` for secondary text. `subtle-foreground` and `ring` are for marks and placeholders, never for anything that has to be read.
-- A faint wash says more than an icon: a row that is urgent or late takes `danger-soft` mixed into the card (plus a 3 px edge of `danger` when it is late), not a new badge.
+- A list row has no wash or colored edge. A late one says so with a `danger` date, and a high or urgent one with a priority icon (ux.md).
 
 ## Light and dark
 

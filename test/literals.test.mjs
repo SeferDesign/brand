@@ -53,6 +53,15 @@ test('a class from Tailwind\'s palette is a literal; a role class is not', () =>
   assert.deepEqual(colorLiterals('bg-primary text-muted-foreground bg-chart-2 text-white from-transparent stroke-2 to-blue'), [])
 })
 
+test('a sparkles icon and a middle dot between facts are counted', () => {
+  const dir = checkout({
+    'App/View.swift': 'Lucide("sparkles")\nText("2 projects \u00b7 9 open")\nLucide("wand")\n',
+    'app/page.jsx': "import { Sparkles } from 'lucide-react'\nconst a = `${n} \u00b7 ${m}`\n",
+  })
+  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 0, 'SF Symbols': 0, 'sparkles icons': 1, 'separator dots': 1 })
+  assert.deepEqual(countLiterals(dir, 'web'), { colors: 0, 'other icon sets': 0, 'sparkles icons': 1, 'separator dots': 1 })
+})
+
 test('a Swift color made from data is not a literal', () => {
   const dir = checkout({
     'App/View.swift': [
@@ -64,7 +73,7 @@ test('a Swift color made from data is not a literal', () => {
       'let f = Color(hex: 0x14312e)',
     ].join('\n') + '\n',
   })
-  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 2, 'SF Symbols': 0 })
+  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 2, 'SF Symbols': 0, 'sparkles icons': 0, 'separator dots': 0 })
 })
 
 test('the count finds literals per category, and skips tests, generated code, comments and allowed lines', () => {
@@ -78,7 +87,7 @@ test('the count finds literals per category, and skips tests, generated code, co
     'test/helper.js': "const x = '#ffffff'\n",
     'node_modules/pkg/index.js': "const x = '#ffffff'\n",
   })
-  assert.deepEqual(countLiterals(dir, 'web'), { colors: 4, 'other icon sets': 2 })
+  assert.deepEqual(countLiterals(dir, 'web'), { colors: 4, 'other icon sets': 2, 'sparkles icons': 0, 'separator dots': 0 })
   const colors = findLiterals(dir, 'web').filter((f) => f.category === 'colors').map((f) => `${f.file}:${f.line}`).sort()
   // data.js line 4 is not covered by the marker at the end of line 3: only a comment line covers the line below it.
   assert.deepEqual(colors, ['app/data.js:4', 'app/page.jsx:1', 'app/page.jsx:2', 'app/styles.css:1'])
@@ -104,7 +113,7 @@ test('Swift: color initializers, hex integers and SF Symbols are literals; Gener
     'AppTests/ViewTests.swift': 'let a = Color(red: 0, green: 0, blue: 0)\n',
     'App/Models/ThemeTests.swift': 'let a = Color(red: 0, green: 0, blue: 0)\n',
   })
-  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 6, 'SF Symbols': 2 })
+  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 6, 'SF Symbols': 2, 'sparkles icons': 0, 'separator dots': 0 })
 })
 
 test('a folder that is not a git checkout is an error, not a zero', () => {
@@ -123,7 +132,7 @@ test('the baseline only goes down', () => {
   assert.deepEqual(lowerBaseline({ colors: 1 }, { colors: 3 }), { colors: 1 })
   assert.deepEqual(lowerBaseline({ colors: 7 }, { colors: 3 }), { colors: 3 }, 'never raised')
   assert.deepEqual(lowerBaseline({ colors: 7 }, {}), { colors: 7 }, 'a new category starts at its count')
-  assert.deepEqual(tally([{ category: 'colors' }, { category: 'colors' }], 'apple'), { colors: 2, 'SF Symbols': 0 })
+  assert.deepEqual(tally([{ category: 'colors' }, { category: 'colors' }], 'apple'), { colors: 2, 'SF Symbols': 0, 'sparkles icons': 0, 'separator dots': 0 })
 })
 
 test('brand literals fails above the baseline, passes at it, and ratchets it down with --update', () => {
@@ -135,7 +144,7 @@ test('brand literals fails above the baseline, passes at it, and ratchets it dow
   assert.match(none.stdout, /src\/a\.js:1/)
 
   assert.equal(cli(dir, '--update').status, 0, 'with no baseline, --update starts one at today\'s numbers')
-  assert.deepEqual(JSON.parse(readFileSync(join(dir, '.brand-literals.json'), 'utf8')), { colors: 2, 'other icon sets': 0 })
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, '.brand-literals.json'), 'utf8')), { colors: 2, 'other icon sets': 0, 'sparkles icons': 0, 'separator dots': 0 })
   writeFileSync(join(dir, '.brand-literals.json'), '{"colors": 2}\n')
   assert.equal(cli(dir).status, 0)
 

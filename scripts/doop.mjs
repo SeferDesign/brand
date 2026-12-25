@@ -27,7 +27,7 @@ function tokensFor(name) {
   return { theme: name, themes: ['dark'], tokens }
 }
 
-const GUIDE = ['brand', 'design', 'interface', 'accessibility', 'icons']
+const GUIDE = ['brand', 'design', 'interface', 'ux', 'accessibility', 'icons']
 
 function guide() {
   const body = GUIDE.map((f) => readFileSync(join(root, 'guidelines', `${f}.md`), 'utf8').trim()).join('\n\n---\n\n')
