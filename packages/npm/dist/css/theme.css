@@ -19,6 +19,12 @@
   --motion-quick-fade: 120ms;
   --motion-stagger: 50ms;
   --motion-rise: 8px;
+  --row-height: 46px;
+  --touch-height: 30px;
+  --header-height: 44px;
+  --row-inset: 18px;
+  --list-inset: 20px;
+  --list-gap: 20px;
 }
 
 :root {
@@ -184,6 +190,17 @@
   --sidebar-accent-foreground: #edeef0;
   --sidebar-border: #26272b;
   --sidebar-ring: #6b6d75;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --row-height: 48px;
+    --touch-height: 44px;
+    --header-height: 44px;
+    --row-inset: 18px;
+    --list-inset: 16px;
+    --list-gap: 16px;
+  }
 }
 
 /* Less motion: nothing slides or fades in. */

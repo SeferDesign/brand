@@ -97,16 +97,28 @@ export const tokens = {
     "touchScale": 1.1,
     "layout": {
       "rowHeight": {
-        "pointer": 40,
-        "touch": 44
+        "pointer": 46,
+        "touch": 48
       },
       "touchHeight": {
         "pointer": 30,
         "touch": 44
       },
       "headerHeight": {
-        "pointer": 36,
+        "pointer": 44,
         "touch": 44
+      },
+      "rowInset": {
+        "pointer": 18,
+        "touch": 18
+      },
+      "listInset": {
+        "pointer": 20,
+        "touch": 16
+      },
+      "listGap": {
+        "pointer": 20,
+        "touch": 16
       }
     },
     "motion": {

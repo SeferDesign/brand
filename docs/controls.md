@@ -20,6 +20,7 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | Grouped menu wrapper (skips empty groups, never doubles a divider) | `DropdownMenuGroups` | `MenuGroups` |
 | A row's right-click menu | `ContextMenu` | SwiftUI `.contextMenu` |
 | Hairline, capsule Chip, GroupStrip, FilterBar | same names | same names |
+| A group of rows as a card, heading at the top | `task-group`, `task-group-head`, `task-group-body` (shell CSS) | `groupCard`; in a lazy list `groupCardHeader`, `groupCardBody`, `GroupCardStart`, `GroupCardEnd` |
 | Arrival motion | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` |
 | Toast | `Toaster` | `Toast`, `ToastCard`, `.toast(_:)` |
 | Progress of a long step | Apple only | `StepProgressBar` |

@@ -804,9 +804,12 @@ public enum BrandFont {
 
 /// Sizes that differ between a pointer and a finger.
 public enum BrandLayout {
-    public static let rowHeight: CGFloat = pointerOrTouch(40, 44)
+    public static let rowHeight: CGFloat = pointerOrTouch(46, 48)
     public static let touchHeight: CGFloat = pointerOrTouch(30, 44)
-    public static let headerHeight: CGFloat = pointerOrTouch(36, 44)
+    public static let headerHeight: CGFloat = pointerOrTouch(44, 44)
+    public static let rowInset: CGFloat = pointerOrTouch(18, 18)
+    public static let listInset: CGFloat = pointerOrTouch(20, 16)
+    public static let listGap: CGFloat = pointerOrTouch(20, 16)
     /// A card, a panel, a dialog.
     public static let radius: CGFloat = 10
     /// Something set in a card: a well, a thumbnail, a search field.

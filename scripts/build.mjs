@@ -53,10 +53,14 @@ function themeCss() {
     'motion-stagger': `${Math.round(app.motion.stagger.duration * 1000)}ms`,
     'motion-rise': `${app.motion.rise.distance}px`,
   }
+  // The layout sizes, as `--row-height` and so on: a pointer's, and a finger's where that is what points.
+  const sizes = (key) => Object.fromEntries(Object.entries(app.layout).map(([k, v]) => [k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), `${v[key]}px`]))
+  Object.assign(shared, sizes('pointer'))
   return [
     `/* ${HEADER}\n   The base theme: shared neutrals, status colors, radius, fonts and motion. An app's own file (css/<app>.css) imports this and changes its accent. */`,
     `:root {\n${cssBlock('  ', shared)}\n}`,
     modeBlocks(themes.base),
+    `@media (pointer: coarse) {\n  :root {\n${cssBlock('    ', sizes('touch'))}\n  }\n}`,
     `/* Less motion: nothing slides or fades in. */\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --motion-reveal: 0ms;\n    --motion-fold: 0ms;\n    --motion-fade: 0ms;\n    --motion-quick-fade: 0ms;\n    --motion-stagger: 0ms;\n    --motion-rise: 0px;\n  }\n}`,
   ].join('\n\n') + '\n'
 }

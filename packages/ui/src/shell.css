@@ -105,9 +105,26 @@
     @apply divide-y divide-border overflow-hidden rounded-lg border border-border bg-card;
   }
 
+  /* A group of rows as one card: its heading is a strip at the top of it (`task-group-head`), its list the rest (`task-group-body`). */
+  .task-group {
+    @apply min-w-0 overflow-hidden rounded-lg border border-border bg-card;
+  }
+
+  .task-group-head {
+    @apply flex min-h-(--header-height) flex-wrap items-center gap-2 bg-muted/60 px-(--row-inset) py-1;
+  }
+
+  .task-group-body {
+    @apply grid min-w-0 border-t border-border;
+  }
+
+  .task-group-body .task-list {
+    @apply rounded-none border-0;
+  }
+
   .task-row {
     --row-bg: var(--card);
-    @apply relative flex min-w-0 flex-col gap-2 px-5 py-2.5 sm:min-h-10 sm:flex-row sm:items-center sm:gap-4;
+    @apply relative flex min-w-0 flex-col gap-2 px-(--row-inset) py-2.5 sm:min-h-(--row-height) sm:flex-row sm:items-center sm:gap-4;
   }
 
   .task-row:hover {

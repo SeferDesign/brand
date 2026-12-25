@@ -40,6 +40,8 @@
       "FilterBar",
       "FilterMenu",
       "FlowLayout",
+      "GroupCardEnd",
+      "GroupCardStart",
       "GroupStrip",
       "Hairline",
       "HexColor",
