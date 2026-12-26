@@ -66,7 +66,7 @@ private func hex(_ color: Color, dark: Bool) -> String {
 }
 
 @Test func everyThemeIsListedByName() {
-    #expect(BrandTheme.all.map(\.name) == ["base", "pm", "biz", "dispatch", "reader", "github-actions", "doors", "nanit"])
+    #expect(BrandTheme.all.map(\.name) == ["base", "pm", "biz", "dispatch", "reader", "github-actions", "cal", "doors", "nanit"])
 }
 
 @Test func brandReadsTheThemeAnAppSetsAtLaunch() {
