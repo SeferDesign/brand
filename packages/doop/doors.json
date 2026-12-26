@@ -338,6 +338,51 @@
       "description": "Chart series 5 (mauve)."
     },
     {
+      "name": "--color-diff-added-word",
+      "type": "color",
+      "value": "#cbe7d4",
+      "themes": {
+        "dark": "#2c5240"
+      },
+      "description": "The changed words of an added line, on success-soft."
+    },
+    {
+      "name": "--color-diff-removed-word",
+      "type": "color",
+      "value": "#f8d3cc",
+      "themes": {
+        "dark": "#663a32"
+      },
+      "description": "The changed words of a removed line, on danger-soft."
+    },
+    {
+      "name": "--color-syntax-keyword",
+      "type": "color",
+      "value": "#8a3f91",
+      "themes": {
+        "dark": "#d6a6dc"
+      },
+      "description": "Code: a keyword."
+    },
+    {
+      "name": "--color-syntax-function",
+      "type": "color",
+      "value": "#2d628c",
+      "themes": {
+        "dark": "#94c4e8"
+      },
+      "description": "Code: a function or type name."
+    },
+    {
+      "name": "--color-syntax-string",
+      "type": "color",
+      "value": "#8a5a00",
+      "themes": {
+        "dark": "#e3bd6e"
+      },
+      "description": "Code: a string or number."
+    },
+    {
       "name": "--color-border",
       "type": "color",
       "value": "#e6e6ea",

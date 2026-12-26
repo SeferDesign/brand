@@ -46,6 +46,12 @@
         "apple": { "kind": "swift", "dir": ".", "verify": ["make check", "make test"] }
       }
     },
+    "git": {
+      "app": "git",
+      "clients": {
+        "apple": { "kind": "swift", "dir": ".", "verify": ["make check", "make test"] }
+      }
+    },
     "seferdesign.com": {
       "app": null,
       "clients": {

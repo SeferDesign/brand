@@ -66,6 +66,11 @@
   --chart-3: #547fa8;
   --chart-4: #c4a044;
   --chart-5: #aa76ac;
+  --diff-added-word: #cbe7d4;
+  --diff-removed-word: #f8d3cc;
+  --syntax-keyword: #8a3f91;
+  --syntax-function: #2d628c;
+  --syntax-string: #8a5a00;
   --border: #e6e6ea;
   --divider: rgb(0 0 0 / 8%);
   --window-edge: rgb(0 0 0 / 16%);
@@ -122,6 +127,11 @@
     --chart-3: #7da3cb;
     --chart-4: #d5bb65;
     --chart-5: #c390c5;
+    --diff-added-word: #2c5240;
+    --diff-removed-word: #663a32;
+    --syntax-keyword: #d6a6dc;
+    --syntax-function: #94c4e8;
+    --syntax-string: #e3bd6e;
     --border: #2c2d32;
     --divider: rgb(255 255 255 / 7%);
     --window-edge: rgb(255 255 255 / 18%);
@@ -177,6 +187,11 @@
   --chart-3: #7da3cb;
   --chart-4: #d5bb65;
   --chart-5: #c390c5;
+  --diff-added-word: #2c5240;
+  --diff-removed-word: #663a32;
+  --syntax-keyword: #d6a6dc;
+  --syntax-function: #94c4e8;
+  --syntax-string: #e3bd6e;
   --border: #2c2d32;
   --divider: rgb(255 255 255 / 7%);
   --window-edge: rgb(255 255 255 / 18%);

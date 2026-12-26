@@ -80,6 +80,16 @@ public struct BrandTheme: Sendable, Equatable {
     public let chart4: Color
     /// Chart series 5 (mauve).
     public let chart5: Color
+    /// The changed words of an added line, on success-soft.
+    public let diffAddedWord: Color
+    /// The changed words of a removed line, on danger-soft.
+    public let diffRemovedWord: Color
+    /// Code: a keyword.
+    public let syntaxKeyword: Color
+    /// Code: a function or type name.
+    public let syntaxFunction: Color
+    /// Code: a string or number.
+    public let syntaxString: Color
     /// A hairline around a card or between rows.
     public let border: Color
     /// A hairline that works on any surface (Apple).
@@ -107,7 +117,7 @@ public struct BrandTheme: Sendable, Equatable {
     /// The focus ring in the sidebar.
     public let sidebarRing: Color
 
-    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, border: Color, divider: Color, windowEdge: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color) {
+    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, diffAddedWord: Color, diffRemovedWord: Color, syntaxKeyword: Color, syntaxFunction: Color, syntaxString: Color, border: Color, divider: Color, windowEdge: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color) {
         self.name = name
         self.background = background
         self.foreground = foreground
@@ -146,6 +156,11 @@ public struct BrandTheme: Sendable, Equatable {
         self.chart3 = chart3
         self.chart4 = chart4
         self.chart5 = chart5
+        self.diffAddedWord = diffAddedWord
+        self.diffRemovedWord = diffRemovedWord
+        self.syntaxKeyword = syntaxKeyword
+        self.syntaxFunction = syntaxFunction
+        self.syntaxString = syntaxString
         self.border = border
         self.divider = divider
         self.windowEdge = windowEdge
@@ -205,6 +220,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -260,6 +280,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -315,6 +340,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -370,6 +400,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -425,6 +460,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -480,6 +520,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -535,6 +580,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -590,6 +640,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -645,6 +700,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -700,6 +760,11 @@ extension BrandTheme {
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
         chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
         chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
@@ -715,8 +780,68 @@ extension BrandTheme {
         sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
     )
 
+    /// git's look: the base with its own accent.
+    public static let git = BrandTheme(
+        name: "git",
+        background: Color(light: Tone(0xFFFFFF), dark: Tone(0x141517)),
+        foreground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        card: Color(light: Tone(0xFFFFFF), dark: Tone(0x1C1D20)),
+        cardForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        popover: Color(light: Tone(0xFFFFFF), dark: Tone(0x1C1D20)),
+        popoverForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        primary: Color(light: Tone(0x94663B), dark: Tone(0xD9A877)),
+        primaryForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x0C0D0E)),
+        secondary: Color(light: Tone(0xF3F3F5), dark: Tone(0x26272B)),
+        secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1C1D20)),
+        mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0xA0A2AA)),
+        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x26272B)),
+        accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        accentSoft: Color(light: Tone(0xF4ECE4), dark: Tone(0x33281F)),
+        raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1C1D20)),
+        hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
+        selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
+        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
+        success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
+        successSoft: Color(light: Tone(0xEDF5EF), dark: Tone(0x1C3025)),
+        warning: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
+        warningSoft: Color(light: Tone(0xFBF3DF), dark: Tone(0x342C1D)),
+        info: Color(light: Tone(0x496D99), dark: Tone(0x9BB9DC)),
+        infoSoft: Color(light: Tone(0xEEF3F9), dark: Tone(0x202D3E)),
+        inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
+        statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
+        statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
+        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
+        chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
+        chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
+        chart4: Color(light: Tone(0xC4A044), dark: Tone(0xD5BB65)),
+        chart5: Color(light: Tone(0xAA76AC), dark: Tone(0xC390C5)),
+        diffAddedWord: Color(light: Tone(0xCBE7D4), dark: Tone(0x2C5240)),
+        diffRemovedWord: Color(light: Tone(0xF8D3CC), dark: Tone(0x663A32)),
+        syntaxKeyword: Color(light: Tone(0x8A3F91), dark: Tone(0xD6A6DC)),
+        syntaxFunction: Color(light: Tone(0x2D628C), dark: Tone(0x94C4E8)),
+        syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
+        border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
+        divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
+        ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
+        sidebarForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        sidebarPrimary: Color(light: Tone(0x94663B), dark: Tone(0xD9A877)),
+        sidebarPrimaryForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x0C0D0E)),
+        sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
+        sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
+        sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+    )
+
     /// Every theme there is, by name.
-    public static let all: [BrandTheme] = [.base, .pm, .biz, .dispatch, .reader, .githubActions, .spotify, .cal, .doors, .nanit]
+    public static let all: [BrandTheme] = [.base, .pm, .biz, .dispatch, .reader, .githubActions, .spotify, .cal, .doors, .nanit, .git]
 }
 
 /// The app's theme, for code that is not a view (a menu bar item, a floating panel, a model) or that does not want the environment.
@@ -805,6 +930,16 @@ public enum Brand {
     public static var chart4: Color { theme.chart4 }
     /// Chart series 5 (mauve).
     public static var chart5: Color { theme.chart5 }
+    /// The changed words of an added line, on success-soft.
+    public static var diffAddedWord: Color { theme.diffAddedWord }
+    /// The changed words of a removed line, on danger-soft.
+    public static var diffRemovedWord: Color { theme.diffRemovedWord }
+    /// Code: a keyword.
+    public static var syntaxKeyword: Color { theme.syntaxKeyword }
+    /// Code: a function or type name.
+    public static var syntaxFunction: Color { theme.syntaxFunction }
+    /// Code: a string or number.
+    public static var syntaxString: Color { theme.syntaxString }
     /// A hairline around a card or between rows.
     public static var border: Color { theme.border }
     /// A hairline that works on any surface (Apple).
@@ -862,6 +997,7 @@ public enum BrandAppIcon {
     public static let cal = Color(Tone(0xC8272F))
     public static let doors = Color(Tone(0xB8366E))
     public static let nanit = Color(Tone(0x4F5BC4))
+    public static let git = Color(Tone(0x94663B))
 }
 
 /// The app family's type, in SF Pro. iPhone and iPad read from further away and are touched, so they are 1.1 times larger, and there
