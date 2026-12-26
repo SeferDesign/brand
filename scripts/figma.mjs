@@ -24,13 +24,10 @@ function data() {
     name: name === 'base' ? 'Base' : name,
     key: name,
     parent: name === 'base' ? null : 'base',
-    roles: roleNames.map((r) => [
-      r,
-      scopes(r),
-      rgba(themes[name].light[r]),
-      rgba(themes[name].dark[r]),
-      name === 'base' || !!source.apps[name].theme?.[r], // false: it is the base's, so the variable aliases it
-    ]),
+    // Only the roles the theme sets itself; every other one aliases the parent's.
+    own: Object.fromEntries(roleNames
+      .filter((r) => name === 'base' || !!source.apps[name].theme?.[r])
+      .map((r) => [r, [rgba(themes[name].light[r]), rgba(themes[name].dark[r])]])),
   })
   const t = app.type
   const foundations = [
@@ -45,7 +42,8 @@ function data() {
     company: Object.entries(company.color).map(([k, v]) => [k, rgba(v)]),
     themes: ['base', ...themedApps].map(themeData),
     foundations,
-    // Each role's description, once (it is the same in every theme).
+    // Each role's scopes and description, once (they are the same in every theme).
+    scopes: Object.fromEntries(roleNames.map((r) => [r, scopes(r)])),
     uses: Object.fromEntries(roleNames.map((r) => [r, source.roles[r].use])),
   }
 }
@@ -125,12 +123,13 @@ const made = {} // made[theme.key][mode][role] = the variable
 for (const theme of D.themes) {
   const slots = themeSlots(theme.name)
   made[theme.key] = { light: {}, dark: {} }
-  for (const [role, scope, light, dark, own] of theme.roles) {
+  for (const role of Object.keys(D.uses)) {
+    const own = theme.own[role]
     for (const slot of slots) {
       const v = variable(slot.coll, 'color/' + role, 'COLOR')
-      if (own) v.setValueForMode(slot.modeId, rgbaOf(slot.mode === 'light' ? light : dark))
+      if (own) v.setValueForMode(slot.modeId, rgbaOf(own[slot.mode === 'light' ? 0 : 1]))
       else v.setValueForMode(slot.modeId, { type: 'VARIABLE_ALIAS', id: made[theme.parent][slot.mode][role].id })
-      v.scopes = scope
+      v.scopes = D.scopes[role]
       v.description = D.uses[role]
       syntax(v, 'var(--' + role + ')', 'BrandTheme.' + camel(theme.key) + '.' + camel(role))
       made[theme.key][slot.mode][role] = v

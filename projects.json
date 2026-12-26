@@ -34,6 +34,12 @@
         "apple": { "kind": "apple", "dir": ".", "xcodeproj": "rssreader.xcodeproj", "verify": ["make check", "make test-unit"] }
       }
     },
+    "spotify": {
+      "app": "spotify",
+      "clients": {
+        "apple": { "kind": "swift", "dir": ".", "verify": ["make check", "make test"] }
+      }
+    },
     "nanit": {
       "app": "nanit",
       "clients": {
