@@ -31,7 +31,8 @@ const { values: o } = parseArgs({
 if (o.help) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0) }
 
 const die = (msg) => { console.error(msg); process.exit(2) }
-const names = o.only ? o.only.split(',').map((s) => s.trim()) : Object.keys(manifest.projects)
+const inactive = Object.keys(manifest.projects).filter((n) => manifest.projects[n].inactive)
+const names = o.only ? o.only.split(',').map((s) => s.trim()) : Object.keys(manifest.projects).filter((n) => !inactive.includes(n))
 for (const n of names) if (!manifest.projects[n]) die(`No project "${n}" in projects.json (${Object.keys(manifest.projects).join(', ')}).`)
 if (o.path && names.length !== 1) die('--path needs exactly one project: --only <name>.')
 if (o.version && !isVersion(o.version)) die(`--version ${o.version} is not like 1.2.3.`)
@@ -174,6 +175,7 @@ console.log()
 
 const infos = names.map(inspect)
 infos.forEach((i) => { report(i); console.log() })
+if (!o.only) for (const n of inactive) console.log(`Skipped ${n}: ${manifest.projects[n].inactive}`)
 if (!o.apply) process.exit(0)
 
 if (!target && !o.local) die('There is no release to update to: pass --version, or --local to try this checkout.')
