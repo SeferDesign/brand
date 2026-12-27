@@ -500,6 +500,15 @@
       "description": "The focus ring in the sidebar."
     },
     {
+      "name": "--color-chrome",
+      "type": "color",
+      "value": "#f6f6f7",
+      "themes": {
+        "dark": "#111214"
+      },
+      "description": "The window around an inset page: its toolbar and sidebar."
+    },
+    {
       "name": "--color-company-black",
       "type": "color",
       "value": "#121212",

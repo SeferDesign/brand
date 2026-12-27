@@ -42,6 +42,7 @@ function themeCss() {
   const { app, company } = source
   const shared = {
     radius: `${app.radius / 16}rem`,
+    'radius-sheet': `${app.radiusSheet}px`,
     'brand-font-sans': app.font.sans,
     'brand-font-mono': app.font.mono,
     'brand-font-company': company.font.sans,
@@ -204,6 +205,7 @@ ${companyColors}
     radius: number
     radiusSmall: number
     radiusMedium: number
+    radiusSheet: number
     type: Record<string, { size: number; weight: string; textStyle: string; design?: string }>
     touchScale: number
     layout: Record<string, { pointer: number; touch: number }>
@@ -413,6 +415,8 @@ ${layout}
     public static let radiusMedium: CGFloat = ${app.radiusMedium}
     /// A row, a button, a field.
     public static let radiusSmall: CGFloat = ${app.radiusSmall}
+    /// The inset page in a window (ContentSheet).
+    public static let radiusSheet: CGFloat = ${app.radiusSheet}
 }
 
 /// The icon set every app draws. The package carries none of the icons themselves (see \`Lucide\`).

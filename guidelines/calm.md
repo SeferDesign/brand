@@ -1,0 +1,26 @@
+# Calm style
+
+A quieter layout than design.md's. **pm uses it now; the other apps keep design.md until they move.** Where the two differ, this file wins for an app that has moved. Colors, motion, light and dark, and ux.md still apply.
+
+## Window
+
+- On Apple, set `.calmLook()` once on the wide layout: the sidebar and group cards then draw this way. Apps that have not moved are unchanged.
+- The window is `chrome`: its toolbar and sidebar. The page is an inset, rounded sheet in it (`ContentSheet`), `layout.sheet-inset` from the edges with the `radius-sheet` corner. In a compact width there is no sheet.
+- The page's title and controls are at the top of the sheet: on the Mac they are toolbar items drawn plain (no glass, no system title) over the sheet, and the web passes them as `toolbar`. On a phone the title is large (`pageTitle`).
+- The sidebar is `layout.nav-width` wide, with search and ⌘K at its top (`SidebarSearch`; `CommandPaletteTrigger` on the web). Counts are plain grey numbers.
+
+## Controls
+
+- Controls in the header are words and icons, not filled or boxed buttons. A switch between views of a page is `CalmSegments`.
+- A status is a circle: a plain ring when open, half filled when begun.
+
+## Lists
+
+- A group of rows is a heading with rows under it (`ListSection` on the web), not a card.
+- A row is `layout.compact-row-height` (36 with a pointer, 48 with a finger), one line, and grows rather than cuts off. Selection and hover are an inset rounded fill (`lineRow`; `ListRow`).
+- What a row says beside its title is plain quiet text (`MetaText`), not a chip. Show only what tells rows apart. Red is for what is late.
+
+## Detail
+
+- Facts about a record are label and value pairs (`Properties`) in an inspector or side column, not chips under the title.
+- `detail` (12) is the size for quiet text.

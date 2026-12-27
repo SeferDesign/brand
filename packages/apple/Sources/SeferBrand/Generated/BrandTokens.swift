@@ -116,8 +116,10 @@ public struct BrandTheme: Sendable, Equatable {
     public let sidebarBorder: Color
     /// The focus ring in the sidebar.
     public let sidebarRing: Color
+    /// The window around an inset page: its toolbar and sidebar.
+    public let chrome: Color
 
-    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, diffAddedWord: Color, diffRemovedWord: Color, syntaxKeyword: Color, syntaxFunction: Color, syntaxString: Color, border: Color, divider: Color, windowEdge: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color) {
+    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, diffAddedWord: Color, diffRemovedWord: Color, syntaxKeyword: Color, syntaxFunction: Color, syntaxString: Color, border: Color, divider: Color, windowEdge: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color, chrome: Color) {
         self.name = name
         self.background = background
         self.foreground = foreground
@@ -174,6 +176,7 @@ public struct BrandTheme: Sendable, Equatable {
         self.sidebarAccentForeground = sidebarAccentForeground
         self.sidebarBorder = sidebarBorder
         self.sidebarRing = sidebarRing
+        self.chrome = chrome
     }
 
     public static func == (lhs: BrandTheme, rhs: BrandTheme) -> Bool { lhs.name == rhs.name }
@@ -237,7 +240,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// pm's look: the base with its own accent.
@@ -297,7 +301,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// biz's look: the base with its own accent.
@@ -357,7 +362,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// dispatch's look: the base with its own accent.
@@ -417,7 +423,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// reader's look: the base with its own accent.
@@ -477,7 +484,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// github-actions's look: the base with its own accent.
@@ -537,7 +545,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// spotify's look: the base with its own accent.
@@ -597,7 +606,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// cal's look: the base with its own accent.
@@ -657,7 +667,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// doors's look: the base with its own accent.
@@ -717,7 +728,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// nanit's look: the base with its own accent.
@@ -777,7 +789,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// git's look: the base with its own accent.
@@ -837,7 +850,8 @@ extension BrandTheme {
         sidebarAccent: Color(light: Tone(0xE8E8EC), dark: Tone(0x1C1D20)),
         sidebarAccentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xEDEEF0)),
         sidebarBorder: Color(light: Tone(0xE6E6EA), dark: Tone(0x26272B)),
-        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75))
+        sidebarRing: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        chrome: Color(light: Tone(0xF6F6F7), dark: Tone(0x111214))
     )
 
     /// Every theme there is, by name.
@@ -966,6 +980,8 @@ public enum Brand {
     public static var sidebarBorder: Color { theme.sidebarBorder }
     /// The focus ring in the sidebar.
     public static var sidebarRing: Color { theme.sidebarRing }
+    /// The window around an inset page: its toolbar and sidebar.
+    public static var chrome: Color { theme.chrome }
 }
 
 /// The company's own colors (brand-identity.pdf): seferdesign.com, the wordmark, print. Not for an app's chrome.
@@ -1017,6 +1033,9 @@ public enum BrandFont {
     public static let title = font(28, .title, weight: .semibold)
     public static let heading = font(14, .body, weight: .medium)
     public static let mono = font(12, .footnote, design: .monospaced)
+    public static let pageTitle = font(24, .title, weight: .semibold)
+    public static let toolbarTitle = font(17, .body, weight: .semibold)
+    public static let detail = font(12, .caption)
 
     /// A size of your own in the same type: 1.1 times larger on iPhone and iPad, where it follows Dynamic Type as `style` does.
     public static func sized(_ size: CGFloat, _ style: Font.TextStyle = .body, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
@@ -1058,12 +1077,18 @@ public enum BrandLayout {
     public static let rowInset: CGFloat = pointerOrTouch(18, 18)
     public static let listInset: CGFloat = pointerOrTouch(20, 16)
     public static let listGap: CGFloat = pointerOrTouch(20, 16)
+    public static let compactRowHeight: CGFloat = pointerOrTouch(36, 48)
+    public static let sheetInset: CGFloat = pointerOrTouch(8, 8)
+    public static let toolbarHeight: CGFloat = pointerOrTouch(52, 52)
+    public static let navWidth: CGFloat = pointerOrTouch(216, 216)
     /// A card, a panel, a dialog.
     public static let radius: CGFloat = 10
     /// Something set in a card: a well, a thumbnail, a search field.
     public static let radiusMedium: CGFloat = 8
     /// A row, a button, a field.
     public static let radiusSmall: CGFloat = 6
+    /// The inset page in a window (ContentSheet).
+    public static let radiusSheet: CGFloat = 12
 }
 
 /// The icon set every app draws. The package carries none of the icons themselves (see `Lucide`).

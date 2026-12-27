@@ -70,7 +70,8 @@ function SidebarProvider({ defaultOpen = true, className, style, children, ...pr
   );
 }
 
-function Sidebar({ side = 'left', collapsible = 'offcanvas', className, children, ...props }) {
+// `variant="chrome"` is the calm look's (guidelines/calm.md): the sidebar lies on the window's chrome with no line beside the ContentSheet.
+function Sidebar({ side = 'left', collapsible = 'offcanvas', variant, className, children, ...props }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
   if (collapsible === 'none') {
@@ -124,11 +125,12 @@ function Sidebar({ side = 'left', collapsible = 'offcanvas', className, children
           'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex',
           side === 'left' ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]' : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',
           'group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l',
+          variant === 'chrome' && 'border-0!',
           className,
         )}
         {...props}
       >
-        <div data-sidebar="sidebar" data-slot="sidebar-inner" className="flex h-full w-full flex-col bg-sidebar">
+        <div data-sidebar="sidebar" data-slot="sidebar-inner" className={cn('flex h-full w-full flex-col', variant === 'chrome' ? 'bg-chrome' : 'bg-sidebar')}>
           {children}
         </div>
       </div>

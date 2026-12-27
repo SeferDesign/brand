@@ -7,9 +7,11 @@ import SeferBrand
 private struct GroupCard: ViewModifier {
     @Environment(\.brandTheme) private var theme
 
+    @Environment(\.brandCalm) private var calm
+
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: BrandLayout.radiusSmall)
-        content.clipShape(shape).overlay { shape.strokeBorder(theme.divider).allowsHitTesting(false) }
+        content.clipShape(shape).overlay { shape.strokeBorder(calm ? .clear : theme.divider).allowsHitTesting(false) }
     }
 }
 
@@ -17,20 +19,24 @@ private struct GroupCardHeader: ViewModifier {
     @Environment(\.brandTheme) private var theme
     var folded: Bool
 
+    @Environment(\.brandCalm) private var calm
+
     func body(content: Content) -> some View {
         let bottom = folded ? BrandLayout.radiusSmall : 0
         let shape = UnevenRoundedRectangle(topLeadingRadius: BrandLayout.radiusSmall, bottomLeadingRadius: bottom, bottomTrailingRadius: bottom, topTrailingRadius: BrandLayout.radiusSmall)
         // The page behind the corners, so rows do not show through them while the heading is pinned.
-        content.clipShape(shape).overlay { shape.strokeBorder(theme.divider).allowsHitTesting(false) }.background(theme.background)
+        content.clipShape(shape).overlay { shape.strokeBorder(calm ? .clear : theme.divider).allowsHitTesting(false) }.background(theme.background)
     }
 }
 
 private struct GroupCardSides: ViewModifier {
     @Environment(\.brandTheme) private var theme
 
+    @Environment(\.brandCalm) private var calm
+
     func body(content: Content) -> some View {
         content.overlay {
-            HStack(spacing: 0) { theme.divider.frame(width: 1); Spacer(minLength: 0); theme.divider.frame(width: 1) }.allowsHitTesting(false)
+            HStack(spacing: 0) { theme.divider.frame(width: 1); Spacer(minLength: 0); theme.divider.frame(width: 1) }.opacity(calm ? 0 : 1).allowsHitTesting(false)
         }
     }
 }
@@ -47,6 +53,7 @@ public extension View {
 private struct GroupCardEdge: View {
     @Environment(\.brandTheme) private var theme
     var top: Bool
+    @Environment(\.brandCalm) private var calm
 
     var body: some View {
         let radius = BrandLayout.radiusSmall
@@ -59,6 +66,7 @@ private struct GroupCardEdge: View {
             card.strokeBorder(theme.divider).frame(height: radius * 2).frame(height: radius, alignment: top ? .top : .bottom).clipped()
         }
         .frame(height: radius)
+        .opacity(calm ? 0 : 1)
         // Over the first or last row, so the card takes no room of its own.
         .padding(top ? .bottom : .top, -radius)
         .allowsHitTesting(false)

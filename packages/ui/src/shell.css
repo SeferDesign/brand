@@ -189,6 +189,60 @@
   }
 }
 
+/* The calm look (guidelines/calm.md) for the shared page classes, under `data-calm` (put it on the page's ContentSheet). The same classes
+   draw as before without it, so an app moves when it is ready. SeferUI's `.calmLook()` is the twin. */
+@layer components {
+  [data-calm] .page-heading h1 {
+    @apply text-2xl;
+  }
+
+  [data-calm] .task-list,
+  [data-calm] .task-group {
+    @apply rounded-none border-0 bg-transparent;
+  }
+
+  [data-calm] .task-list {
+    @apply divide-y-0;
+  }
+
+  [data-calm] .task-group-head {
+    @apply min-h-7 bg-transparent py-0;
+  }
+
+  [data-calm] .task-group-body {
+    @apply border-t-0;
+  }
+
+  [data-calm] .task-group-body > * + *,
+  [data-calm] .task-group-body .task-list + button {
+    border-top-width: 0;
+  }
+
+  [data-calm] .task-row {
+    --row-bg: var(--background);
+    @apply mx-(--sheet-inset) min-h-(--compact-row-height) rounded-md py-1 px-[calc(var(--row-inset)-var(--sheet-inset))];
+  }
+
+  [data-calm] .task-row:hover,
+  [data-calm] .task-row:focus-visible {
+    --row-bg: var(--hover);
+    background-color: var(--row-bg);
+  }
+
+  [data-calm] .task-title {
+    @apply font-normal;
+  }
+
+  /* What a row says about itself is quiet text, not chips. */
+  [data-calm] .task-meta :is([data-slot='chip'], [data-slot='badge']) {
+    @apply h-auto border-0! bg-transparent! p-0! text-xs! font-normal shadow-none!;
+  }
+
+  [data-calm] .task-meta {
+    @apply gap-x-3;
+  }
+}
+
 /* People who ask their system for less motion get none: no slides, fades or spinners that move. */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {

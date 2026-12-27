@@ -1,0 +1,214 @@
+#if os(macOS)
+import AppKit
+import SwiftUI
+import SeferBrand
+
+// The Mac's page header for the calm look: drawn at the top of the page's sheet in place of the system toolbar.
+
+/// The title row: the leading end, a control centred between the ends, and the trailing end. A drag on it moves the window. With the
+/// app's sidebar away, pass `showSidebar`: a button that brings it back comes first, clear of the window's buttons.
+public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
+    var showSidebar: (() -> Void)?
+    @ViewBuilder var leading: Leading
+    @ViewBuilder var centre: Centre
+    @ViewBuilder var trailing: Trailing
+
+    public init(showSidebar: (() -> Void)? = nil, @ViewBuilder leading: () -> Leading, @ViewBuilder centre: () -> Centre, @ViewBuilder trailing: () -> Trailing) {
+        self.showSidebar = showSidebar
+        self.leading = leading()
+        self.centre = centre()
+        self.trailing = trailing()
+    }
+
+    public var body: some View {
+        HeaderLayout {
+            HStack(spacing: 18) {
+                if let showSidebar {
+                    Button(action: showSidebar) { HeaderIcon("panel-left") }
+                        .buttonStyle(.hoverIcon).help("Show sidebar (⌘B)").accessibilityLabel("Show sidebar")
+                }
+                leading
+            }
+            HStack(spacing: 0) { centre }
+            HStack(spacing: 14) { trailing }
+        }
+        // Clear of the window's buttons, which lie over the sheet's corner while the sidebar is away.
+        .padding(.leading, showSidebar == nil ? 24 : 80).padding(.trailing, 24)
+        .frame(height: PageHeaderMetrics.height)
+        // In the middle of the sheet's top, which starts a margin down.
+        .padding(.top, BrandLayout.sheetInset)
+        .background { Color.clear.contentShape(Rectangle()).gesture(WindowDragGesture()).allowsWindowActivationEvents(true) }
+        .preference(key: HasPageHeader.self, value: true)
+    }
+}
+
+public nonisolated enum PageHeaderMetrics {
+    public static let height: CGFloat = 52
+}
+
+/// Whether the page has drawn its header: a pushed page still loading (or that could not) has none, and needs a way back.
+public struct HasPageHeader: PreferenceKey {
+    public static var defaultValue: Bool { false }
+    public static func reduce(value: inout Bool, nextValue: () -> Bool) { value = value || nextValue() }
+}
+
+/// The leading end, the centre and the trailing end. The centre is in the middle while there is room, and moves aside before an end is
+/// cut short. Short of room for all three, the leading end (the title) gives way.
+private struct HeaderLayout: Layout {
+    private let gap: CGFloat = 18
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        CGSize(width: proposal.replacingUnspecifiedDimensions().width, height: subviews.map { $0.sizeThatFits(.unspecified).height }.max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let leading = subviews[0].sizeThatFits(.unspecified).width
+        let centre = subviews[1].sizeThatFits(.unspecified).width
+        let trailing = min(subviews[2].sizeThatFits(.unspecified).width, bounds.width)
+        let trailingStart = bounds.maxX - trailing
+        let centreStart = max(min(bounds.midX - centre / 2, trailingStart - gap - centre), min(bounds.minX + leading + gap, trailingStart - gap - centre))
+        let leadingEnd = (centre > 0 ? centreStart : trailingStart) - gap
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: max(leadingEnd - bounds.minX, 0), height: bounds.height))
+        subviews[1].place(at: CGPoint(x: centreStart, y: bounds.midY), anchor: .leading, proposal: .unspecified)
+        subviews[2].place(at: CGPoint(x: trailingStart, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: trailing, height: bounds.height))
+    }
+}
+
+/// A header's muted icon.
+public struct HeaderIcon: View {
+    var name: String
+    @Environment(\.brandTheme) private var theme
+
+    public init(_ name: String) { self.name = name }
+
+    public var body: some View { Lucide(name, size: 16).foregroundStyle(theme.mutedForeground).frame(width: 26, height: 26).contentShape(Rectangle()) }
+}
+
+/// The chevron before a title, back to the page this one was reached from.
+public struct HeaderBackButton: View {
+    var label: String?
+    var action: () -> Void
+    @Environment(\.brandTheme) private var theme
+
+    public init(label: String? = nil, action: @escaping () -> Void) {
+        self.label = label
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Lucide("chevron-left", size: 16)
+                if let label { Text(label).font(BrandFont.sized(14)).lineLimit(1) }
+            }
+            .foregroundStyle(theme.mutedForeground).frame(minHeight: 26).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).keyboardShortcut("[", modifiers: .command).help("Back (⌘[)").accessibilityLabel("Back")
+    }
+}
+
+/// A header icon that opens a menu. `on` colors it: something in the menu is set (a filter).
+public struct HeaderMenu<Items: View>: View {
+    var icon: String
+    var label: String
+    var on: Bool
+    @ViewBuilder var items: Items
+    @Environment(\.brandTheme) private var theme
+
+    public init(icon: String, label: String, on: Bool = false, @ViewBuilder items: () -> Items) {
+        self.icon = icon
+        self.label = label
+        self.on = on
+        self.items = items()
+    }
+
+    public var body: some View {
+        Menu { items.menuIcons() } label: { Lucide(icon, size: 16).foregroundStyle(on ? theme.primary : theme.mutedForeground).frame(width: 26, height: 26).contentShape(Rectangle()) }
+            .menuStyle(.button).buttonStyle(.hoverIcon).menuIndicator(.hidden).fixedSize()
+            .accessibilityLabel(label).help(label)
+    }
+}
+
+/// A header's choice said as a word ("Active"), opening the others.
+public struct HeaderChoice: View {
+    var label: String
+    @Binding var selection: String
+    var options: [(value: String, title: String)]
+    @Environment(\.brandTheme) private var theme
+
+    public init(label: String, selection: Binding<String>, options: [(value: String, title: String)]) {
+        self.label = label
+        _selection = selection
+        self.options = options
+    }
+
+    public var body: some View {
+        let current = options.first { $0.value == selection }?.title ?? selection
+        Menu {
+            Picker(label, selection: $selection) {
+                ForEach(options, id: \.value) { Text($0.title).tag($0.value) }
+            }
+            .pickerStyle(.inline).labelsHidden()
+        } label: {
+            HStack(spacing: 6) { Text(current); Lucide("chevron-down", size: 13) }.font(BrandFont.sized(14)).foregroundStyle(theme.mutedForeground).contentShape(Rectangle())
+        }
+        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+        .accessibilityLabel("\(label): \(current)").help(label)
+    }
+}
+
+/// The Mac window's buttons, without a system toolbar. An empty toolbar makes the title bar tall enough to hold them 26 pt down, over
+/// the sidebar; it has no items, which would take clicks meant for the header under it. With the sidebar away they lie over the sheet,
+/// and `drop` sets them down in line with its header.
+public struct WindowButtons: NSViewRepresentable {
+    var drop: CGFloat
+
+    public init(drop: CGFloat) { self.drop = drop }
+
+    public func makeNSView(context: Context) -> Placer { Placer() }
+    public func updateNSView(_ view: Placer, context: Context) {
+        view.drop = drop
+        view.place()
+    }
+
+    public final class Placer: NSView {
+        var drop: CGFloat = 0
+        private var observer: CFRunLoopObserver?
+
+        public override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            if let observer { CFRunLoopRemoveObserver(CFRunLoopGetMain(), observer, .commonModes) }
+            observer = nil
+            guard let window else { return }
+            window.toolbar = NSToolbar(identifier: "brand.empty")
+            window.toolbarStyle = .unified
+            window.titleVisibility = .hidden
+            window.titlebarAppearsTransparent = true
+            // AppKit puts the buttons back whenever it lays the title bar out again, and says nothing about it. So they are placed
+            // as each turn of the run loop ends, just before it is drawn (Core Animation's own observer is at order 2000000).
+            observer = CFRunLoopObserverCreateWithHandler(nil, CFRunLoopActivity.beforeWaiting.rawValue, true, 1_999_000) { [weak self] _, _ in
+                MainActor.assumeIsolated { self?.place() }
+            }
+            CFRunLoopAddObserver(CFRunLoopGetMain(), observer, .commonModes)
+            place()
+        }
+
+        func place() {
+            guard let window else { return }
+            // No safe area under the title bar. With one, a page's scroll view stretches up over the header and takes its clicks.
+            if let content = window.contentView {
+                let bar = content.frame.height - window.contentLayoutRect.height
+                if content.additionalSafeAreaInsets.top != -bar { content.additionalSafeAreaInsets = NSEdgeInsets(top: -bar, left: 0, bottom: 0, right: 0) }
+            }
+            guard !window.styleMask.contains(.fullScreen) else { return }
+            for kind in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
+                guard let button = window.standardWindowButton(kind), let bar = button.superview else { continue }
+                // Their middle, from the top of the window.
+                let middle = 26 + drop
+                let y = (bar.isFlipped ? middle - button.frame.height / 2 : bar.bounds.height - middle - button.frame.height / 2).rounded()
+                if button.frame.origin.y != y { button.setFrameOrigin(NSPoint(x: button.frame.origin.x, y: y)) }
+            }
+        }
+    }
+}
+#endif

@@ -102,7 +102,8 @@ test('every control the web package has an Apple twin of is named in both', () =
 test('the page shell is drawn with roles the brand has, and its classes are the ones apps repeat', () => {
   const css = read('packages/ui/src/shell.css')
   const used = new Set([...css.matchAll(/var\(--([a-z-]+)\)/g)].map(([, name]) => name))
-  for (const name of used) assert.ok(roleNames.includes(name) || name === 'row-bg', `--${name} is a brand role (or the row's own --row-bg)`)
+  const sizes = new Set([...read('packages/npm/dist/css/theme.css').matchAll(/--([a-z-]+-(?:inset|height)):/g)].map(([, name]) => name))
+  for (const name of used) assert.ok(roleNames.includes(name) || sizes.has(name) || name === 'row-bg', `--${name} is a brand role or size (or the row's own --row-bg)`)
   // A class takes its colors from roles (Tailwind classes), never a literal.
   assert.doesNotMatch(css.replace(/\/\*[^]*?\*\//g, ''), /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i, 'no literal color in the shell')
   for (const name of ['page-heading', 'page-description', 'heading-actions', 'section-heading', 'section-note', 'record-form', 'form-field', 'form-field-wide', 'form-label',

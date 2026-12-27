@@ -13,6 +13,7 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 | `ContextMenu` | `.contextMenu` | A row's right-click menu (also the Menu key), with the same groups. |
 | `FilterMenu` | `FilterMenu` | A filter bar's filters behind one button; each shows once it is set. |
 | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | Layout. |
+| `ContentSheet`, `ListSection`, `ListRow`, `MetaText`, `Properties`, `Property` | the same, with `lineRow` for `ListRow` and no `ListSection` | The calm layout ([guidelines/calm.md](../../guidelines/calm.md)): an inset page, sections without cards, quiet row text, label and value pairs. |
 | `ProgressBar` | `ProgressBar` | A thin bar of what is done or used, with an optional marker for where it should be by now. |
 | `Dialog…`, `Sheet…` | none | A dialog and a side sheet. Web only: SwiftUI has its own. |
 | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` | Arrival motion. |

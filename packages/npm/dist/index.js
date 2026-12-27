@@ -56,6 +56,7 @@ export const tokens = {
     "radius": 10,
     "radiusSmall": 6,
     "radiusMedium": 8,
+    "radiusSheet": 12,
     "type": {
       "body": {
         "size": 14,
@@ -92,6 +93,21 @@ export const tokens = {
         "weight": "regular",
         "textStyle": "footnote",
         "design": "monospaced"
+      },
+      "pageTitle": {
+        "size": 24,
+        "weight": "semibold",
+        "textStyle": "title"
+      },
+      "toolbarTitle": {
+        "size": 17,
+        "weight": "semibold",
+        "textStyle": "body"
+      },
+      "detail": {
+        "size": 12,
+        "weight": "regular",
+        "textStyle": "caption"
       }
     },
     "touchScale": 1.1,
@@ -119,6 +135,22 @@ export const tokens = {
       "listGap": {
         "pointer": 20,
         "touch": 16
+      },
+      "compactRowHeight": {
+        "pointer": 36,
+        "touch": 48
+      },
+      "sheetInset": {
+        "pointer": 8,
+        "touch": 8
+      },
+      "toolbarHeight": {
+        "pointer": 52,
+        "touch": 52
+      },
+      "navWidth": {
+        "pointer": 216,
+        "touch": 216
       }
     },
     "motion": {
@@ -212,7 +244,8 @@ export const tokens = {
     "sidebar-accent": "The hovered or open sidebar row.",
     "sidebar-accent-foreground": "Text on sidebar-accent.",
     "sidebar-border": "The sidebar's hairline.",
-    "sidebar-ring": "The focus ring in the sidebar."
+    "sidebar-ring": "The focus ring in the sidebar.",
+    "chrome": "The window around an inset page: its toolbar and sidebar."
   },
   "themes": {
     "base": {
@@ -271,7 +304,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -328,7 +362,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "pm": {
@@ -387,7 +422,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -444,7 +480,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "biz": {
@@ -503,7 +540,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -560,7 +598,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "dispatch": {
@@ -619,7 +658,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -676,7 +716,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "reader": {
@@ -735,7 +776,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -792,7 +834,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "github-actions": {
@@ -851,7 +894,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -908,7 +952,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "spotify": {
@@ -967,7 +1012,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -1024,7 +1070,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "cal": {
@@ -1083,7 +1130,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -1140,7 +1188,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "doors": {
@@ -1199,7 +1248,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -1256,7 +1306,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "nanit": {
@@ -1315,7 +1366,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -1372,7 +1424,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     },
     "git": {
@@ -1431,7 +1484,8 @@ export const tokens = {
         "sidebar-accent": "#e8e8ec",
         "sidebar-accent-foreground": "#1b1c1f",
         "sidebar-border": "#e6e6ea",
-        "sidebar-ring": "#9a9ca4"
+        "sidebar-ring": "#9a9ca4",
+        "chrome": "#f6f6f7"
       },
       "dark": {
         "background": "#141517",
@@ -1488,7 +1542,8 @@ export const tokens = {
         "sidebar-accent": "#1c1d20",
         "sidebar-accent-foreground": "#edeef0",
         "sidebar-border": "#26272b",
-        "sidebar-ring": "#6b6d75"
+        "sidebar-ring": "#6b6d75",
+        "chrome": "#111214"
       }
     }
   },

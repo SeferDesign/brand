@@ -114,6 +114,8 @@ export interface Colors {
   "sidebar-border": string
   /** The focus ring in the sidebar. */
   "sidebar-ring": string
+  /** The window around an inset page: its toolbar and sidebar. */
+  "chrome": string
 }
 export type Role = keyof Colors
 
@@ -139,6 +141,7 @@ export interface Tokens {
     radius: number
     radiusSmall: number
     radiusMedium: number
+    radiusSheet: number
     type: Record<string, { size: number; weight: string; textStyle: string; design?: string }>
     touchScale: number
     layout: Record<string, { pointer: number; touch: number }>

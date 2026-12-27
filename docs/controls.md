@@ -21,6 +21,15 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | A row's right-click menu | `ContextMenu` | SwiftUI `.contextMenu` |
 | Hairline, capsule Chip, GroupStrip, FilterBar | same names | same names |
 | A group of rows as a card, heading at the top | `task-group`, `task-group-head`, `task-group-body` (shell CSS) | `groupCard`; in a lazy list `groupCardHeader`, `groupCardBody`, `GroupCardStart`, `GroupCardEnd` |
+| The page as an inset sheet (guidelines/calm.md) | `ContentSheet` (`toolbar`) | `ContentSheet`; the toolbar is the system's |
+| A section without a card, and its rows | `ListSection`, `ListRow` | `lineRow` (the heading is the app's) |
+| The Mac's page header in place of a toolbar, and its window buttons | (web headers are the page's) | `PageHeader`, `HeaderIcon`, `HeaderBackButton`, `HeaderMenu`, `HeaderChoice`, `WindowButtons` |
+| A page about one thing: work at the left, facts at the right | | `DetailColumns`, with `Property` |
+| A launcher's field, section names and lines; a floating window | `CommandPalette` | `PaletteField`, `PaletteSectionTitle`, `PaletteRow`, `floatingCard` |
+| One thing to decide | | `ChoiceCard`, `ChoiceOption`, `ChoiceHeadline`, `ChoiceGap` |
+| A sidebar row under another (a saved view) | | `SidebarGuide` |
+| Quiet text on a row; label and value pairs | `MetaText`, `Properties`, `Property` | same names |
+| Search field at the top of the sidebar | `CommandPaletteTrigger` | `SidebarSearch` |
 | Arrival motion | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` |
 | Toast | `Toaster` | `Toast`, `ToastCard`, `.toast(_:)` |
 | Progress of a long step | Apple only | `StepProgressBar` |
@@ -92,5 +101,6 @@ The icons the Apple controls draw come from the app's own asset catalog, so list
 | `RichMenuPicker` | `chevron-down`, `check`, `search`, `x` |
 | `FilterMenu` | `list-filter`, `check` |
 | `SidebarSection` that folds | `chevron-down`, `chevron-right` |
+| `SidebarSearch` | `search` |
 
 Plus whichever the app passes.

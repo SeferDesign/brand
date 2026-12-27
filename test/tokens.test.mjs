@@ -19,6 +19,7 @@ const TEXT = [
   ['foreground', 'background'], ['card-foreground', 'card'], ['popover-foreground', 'popover'],
   ['primary-foreground', 'primary'], ['secondary-foreground', 'secondary'], ['accent-foreground', 'accent'],
   ['muted-foreground', 'background'], ['muted-foreground', 'muted'],
+  ['foreground', 'chrome'], ['muted-foreground', 'chrome'],
   ['sidebar-foreground', 'sidebar'], ['sidebar-primary-foreground', 'sidebar-primary'], ['sidebar-accent-foreground', 'sidebar-accent'],
   ['success', 'success-soft'], ['warning', 'warning-soft'], ['info', 'info-soft'], ['danger', 'danger-soft'],
   ['danger', 'background'], ['success', 'background'], ['info', 'background'],

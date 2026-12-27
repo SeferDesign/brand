@@ -8,6 +8,9 @@ import SeferBrand
 public nonisolated enum SidebarMetrics {
     /// The list's own margin from the sidebar's edges.
     public static let listPadding: CGFloat = 8
+    /// The calm look's margin and row height.
+    public static let calmPadding: CGFloat = 10
+    public static let calmRowHeight: CGFloat = 30
     /// Between a row's edge and the column its icon is centered in.
     public static let rowPadding: CGFloat = 10
     public static let iconColumn: CGFloat = 20
@@ -19,6 +22,7 @@ public nonisolated enum SidebarMetrics {
 /// The scrolling part of a sidebar: `SidebarRow`s and `SidebarSection`s.
 public struct SidebarList<Content: View>: View {
     @ViewBuilder var content: Content
+    @Environment(\.brandCalm) private var calm
 
     public init(@ViewBuilder content: () -> Content) {
         self.content = content()
@@ -26,9 +30,9 @@ public struct SidebarList<Content: View>: View {
 
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 2) { content }
-                .padding(.horizontal, SidebarMetrics.listPadding)
-                .padding(.top, SidebarMetrics.listPadding)
+            VStack(alignment: .leading, spacing: calm ? 0 : 2) { content }
+                .padding(.horizontal, calm ? SidebarMetrics.calmPadding : SidebarMetrics.listPadding)
+                .padding(.top, calm ? 0 : SidebarMetrics.listPadding)
         }
     }
 }
@@ -41,6 +45,7 @@ public struct SidebarSection<Content: View>: View {
     var onToggle: (() -> Void)?
     @ViewBuilder var content: Content
     @Environment(\.brandTheme) private var theme
+    @Environment(\.brandCalm) private var calm
 
     public init(_ title: String, isFolded: Bool = false, onToggle: (() -> Void)? = nil, @ViewBuilder content: () -> Content) {
         self.title = title
@@ -51,12 +56,12 @@ public struct SidebarSection<Content: View>: View {
 
     private var label: some View {
         HStack(spacing: 4) {
-            Text(title).font(BrandFont.small.weight(.medium))
+            Text(title).font(calm ? BrandFont.sized(11.5, .caption, weight: .medium) : BrandFont.small.weight(.medium))
             if onToggle != nil { Lucide(isFolded ? "chevron-right" : "chevron-down", size: 10 * BrandFont.scale) }
             Spacer(minLength: 0)
         }
         .foregroundStyle(theme.subtleForeground)
-        .padding(.horizontal, SidebarMetrics.labelInset).padding(.top, 16).padding(.bottom, 3)
+        .padding(.horizontal, calm ? SidebarMetrics.rowPadding : SidebarMetrics.labelInset).padding(.top, calm ? 20 : 16).padding(.bottom, calm ? 6 : 3)
         .contentShape(Rectangle())
     }
 
@@ -80,6 +85,7 @@ public struct SidebarSection<Content: View>: View {
 public struct SidebarRow<Icon: View>: View {
     var label: SidebarRowLabel<Icon>
     var action: () -> Void
+    @Environment(\.brandCalm) private var calm
 
     public init(_ title: String, subtitle: String? = nil, isSelected: Bool = false, isQuiet: Bool = false, count: Int = 0, isCountQuiet: Bool = false, countLabel: String? = nil,
                 action: @escaping () -> Void, @ViewBuilder icon: () -> Icon) {
@@ -92,7 +98,7 @@ public struct SidebarRow<Icon: View>: View {
             label
                 .padding(.horizontal, SidebarMetrics.rowPadding)
                 .padding(.vertical, label.subtitle == nil ? 0 : 4)
-                .frame(minHeight: BrandLayout.touchHeight)
+                .frame(minHeight: calm ? SidebarMetrics.calmRowHeight : BrandLayout.touchHeight)
                 .contentShape(Rectangle())
         }
         .buttonStyle(SidebarRowStyle(isSelected: label.isSelected))
@@ -116,6 +122,7 @@ public struct SidebarRowIcon: View {
     var isQuiet: Bool
     @Environment(\.brandTheme) private var theme
     @Environment(\.backgroundProminence) private var prominence
+    @Environment(\.brandCalm) private var calm
 
     public init(_ name: String, isSelected: Bool = false, isQuiet: Bool = false) {
         self.name = name
@@ -123,9 +130,27 @@ public struct SidebarRowIcon: View {
         self.isQuiet = isQuiet
     }
 
+    private var ink: Color {
+        if calm { return isSelected ? theme.primary : theme.mutedForeground.opacity(isQuiet ? 0.6 : 1) }
+        return isSelected ? theme.foreground : theme.subtleForeground.opacity(isQuiet ? 0.6 : 1)
+    }
+
     public var body: some View {
-        Lucide(name, size: SidebarMetrics.iconSize)
-            .foregroundStyle(sidebarInk(isSelected ? theme.foreground : theme.subtleForeground.opacity(isQuiet ? 0.6 : 1), on: prominence))
+        Lucide(name, size: calm ? 15 * BrandFont.scale : SidebarMetrics.iconSize)
+            .foregroundStyle(sidebarInk(ink, on: prominence))
+    }
+}
+
+/// In place of an icon, for a row that hangs under the one above (a saved view under its page): a line as tall as the row and the gap
+/// to the next, so the lines of neighboring rows join.
+public struct SidebarGuide: View {
+    @Environment(\.brandTheme) private var theme
+    @Environment(\.brandCalm) private var calm
+
+    public init() {}
+
+    public var body: some View {
+        theme.border.frame(width: 1, height: calm ? SidebarMetrics.calmRowHeight : BrandLayout.touchHeight + 2)
     }
 }
 
@@ -150,6 +175,7 @@ public struct SidebarRowLabel<Icon: View>: View {
     @ViewBuilder var icon: Icon
     @Environment(\.brandTheme) private var theme
     @Environment(\.backgroundProminence) private var prominence
+    @Environment(\.brandCalm) private var calm
 
     public init(_ title: String, subtitle: String? = nil, isSelected: Bool = false, isQuiet: Bool = false, count: Int = 0, isCountQuiet: Bool = false, countLabel: String? = nil,
                 @ViewBuilder icon: () -> Icon) {
@@ -164,11 +190,11 @@ public struct SidebarRowLabel<Icon: View>: View {
     }
 
     public var body: some View {
-        HStack(spacing: 10) {
-            icon.frame(width: SidebarMetrics.iconColumn)
+        HStack(spacing: calm ? 9 : 10) {
+            icon.frame(width: calm ? 15 : SidebarMetrics.iconColumn)
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(BrandFont.sized(13.5, weight: isSelected ? .medium : .regular))
-                    .foregroundStyle(sidebarInk(isSelected ? theme.foreground : isQuiet ? theme.subtleForeground : theme.mutedForeground, on: prominence))
+                Text(title).font(BrandFont.sized(calm ? 13 : 13.5, weight: isSelected ? .medium : .regular))
+                    .foregroundStyle(sidebarInk(isSelected || (calm && !isQuiet) ? theme.foreground : isQuiet ? theme.subtleForeground : theme.mutedForeground, on: prominence))
                     .lineLimit(1).minimumScaleFactor(0.8)
                 if let subtitle { Text(subtitle).font(BrandFont.tiny).foregroundStyle(sidebarInk(theme.mutedForeground, on: prominence)).lineLimit(1) }
             }
@@ -194,13 +220,50 @@ private struct SidebarRowStyle: ButtonStyle {
         var configuration: ButtonStyleConfiguration
         var isSelected: Bool
         @Environment(\.brandTheme) private var theme
+        @Environment(\.brandCalm) private var calm
         @State private var hovering = false
 
         var body: some View {
             configuration.label
-                .background(isSelected || configuration.isPressed ? theme.selected : hovering ? theme.hover : .clear, in: RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
+                .background(isSelected || configuration.isPressed ? theme.selected : hovering ? theme.hover : .clear, in: RoundedRectangle(cornerRadius: calm ? BrandLayout.radiusMedium : BrandLayout.radiusSmall))
                 .onHover { hovering = $0 }
         }
+    }
+}
+
+/// The search field at the top of a sidebar. It only looks like a field: pressing it runs `action`, which opens the app's search.
+public struct SidebarSearch: View {
+    var shortcut: String?
+    var action: () -> Void
+    @Environment(\.brandTheme) private var theme
+    @Environment(\.brandCalm) private var calm
+    @State private var hovering = false
+
+    public init(shortcut: String? = "⌘K", action: @escaping () -> Void) {
+        self.shortcut = shortcut
+        self.action = action
+    }
+
+    public var body: some View {
+        let shape = RoundedRectangle(cornerRadius: BrandLayout.radiusMedium)
+        Button(action: action) {
+            HStack(spacing: calm ? 9 : 6) {
+                Lucide("search", size: (calm ? 15 : 12) * BrandFont.scale)
+                Text("Search").font(BrandFont.small)
+                Spacer(minLength: 4)
+                if let shortcut { Text(shortcut).font(BrandFont.tiny).foregroundStyle(theme.subtleForeground) }
+            }
+            .foregroundStyle(theme.mutedForeground)
+            .padding(.horizontal, SidebarMetrics.rowPadding)
+            .frame(minHeight: calm ? SidebarMetrics.calmRowHeight : BrandLayout.touchHeight)
+            .background(calm ? theme.selected : theme.background, in: shape)
+            .overlay { shape.fill(hovering ? theme.hover : .clear) }
+            .overlay { shape.strokeBorder(calm ? .clear : theme.divider) }
+            .contentShape(shape)
+            .onHover { hovering = $0 }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Search")
     }
 }
 

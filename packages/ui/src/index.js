@@ -10,6 +10,7 @@ export {
 } from './dropdown-menu.jsx'
 export { ContextMenu } from './context-menu.jsx'
 export { Hairline, Chip, GroupStrip, FilterBar, PageHeading } from './layout.jsx'
+export { ContentSheet, ListSection, ListRow, MetaText, Properties, Property } from './content.jsx'
 export { Input } from './input.jsx'
 export { Textarea } from './textarea.jsx'
 export { Button, buttonVariants } from './button.jsx'
