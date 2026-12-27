@@ -2,7 +2,7 @@
 
 The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro. Quiet cool-neutral surfaces, hairline dividers, one accent, and short motion. Everything below has a value in `tokens/tokens.json`; use the token, never the number. The company's own identity is in brand.md; how controls are built is in interface.md.
 
-pm has moved to a quieter layout, in calm.md (brand repo); the other apps follow.
+pm and Git have moved to a quieter layout, in calm.md (brand repo); the other apps follow.
 
 ## Color
 

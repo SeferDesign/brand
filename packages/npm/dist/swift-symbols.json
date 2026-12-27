@@ -94,7 +94,8 @@
       "Toast",
       "ToastCard",
       "WindowButtons",
-      "WindowDragHandle"
+      "WindowDragHandle",
+      "WordButton"
     ],
     "members": [
       "calmLook",
