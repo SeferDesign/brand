@@ -1,19 +1,23 @@
 ---
 name: brand-sync
-description: Bring the Sefer Design Co. projects listed in projects.json up to the latest release of the brand package and apply the style to them. Use when asked to sync, update, roll out or adopt the brand package or its guidelines across projects. Run from the brand repo.
+description: Bring the Sefer Design Co. projects listed in projects.json up to the latest release of the brand package and apply the style to them. Use when asked to sync, update, roll out or adopt the brand package or its guidelines, in one project or across all of them. Works from any repo.
 ---
 
 # Brand sync
 
 Rolls the latest release of this repo's npm packages (`@seferdesign/brand`, and `@seferdesign/ui` where a project uses it) and Swift package (`SeferBrand`, and `SeferUI` where an app links it; a `swift` client in `projects.json` asks for it in its `Package.swift`) out to every project in `projects.json`, one pull request per project. The mechanical part is `scripts/sync-projects.mjs`; the judgment part is an agent per project.
 
-Run this from the brand repo. Never edit the brand repo during a sync: if a project needs a value the tokens lack, stop and report it (see "Stop and report").
+**Where the brand repo is.** `<brand>` is three folders above this skill's real directory (resolve symlinks: `realpath`). Run the commands below there (`git -C <brand>`, `npm --prefix <brand>`, `node <brand>/scripts/…`), whatever directory you started in.
+
+**Which project.** Started inside a project listed in `<brand>/projects.json` (a worktree of it counts): sync only that project, unless the user names others or asks for all. Started in the brand repo or elsewhere: follow step 3 of section 1.
+
+Never edit the brand repo during a sync: if a project needs a value the tokens lack, stop and report it (see "Stop and report").
 
 ## 1. See where things stand
 
-1. `git fetch --tags`, then `node scripts/sync-projects.mjs` (it only reports). Show the user the result as a short table: project, client, current version or "not adopted", literals still in the code, and any warning.
+1. `git -C <brand> fetch --tags`, then `node <brand>/scripts/sync-projects.mjs` (it only reports; add `--only <project>` for one). Show the user the result as a short table: project, client, current version or "not adopted", literals still in the code, and any warning.
 2. There must be a release. If the report says "No release yet", stop: release first (`npm run release -- <patch|minor|major>`, then `git push origin main vX.Y.Z`, which is the user's to run or to approve). Never tag or publish on your own.
-3. Decide the set: the projects the user named, else every project that is behind or not adopted. Say which, and why any are left out. A project whose app has no theme in `tokens.json` ("no theme for …") cannot be adopted yet: its accent has to be added to the tokens and released first. That is a decision about the app's color, so ask the user which color rather than reading one out of the app.
+3. Decide the set: the projects the user named, else the one you started in, else every project that is behind or not adopted. Say which, and why any are left out. A project whose app has no theme in `tokens.json` ("no theme for …") cannot be adopted yet: its accent has to be added to the tokens and released first. That is a decision about the app's color, so ask the user which color rather than reading one out of the app.
 4. A project's **first adoption** is a bigger change than an update (its own theme file and literals give way to the package). Do the first one on its own, show the user the PR, and start the rest only after they have seen it.
 
 ## 2. One agent per project
