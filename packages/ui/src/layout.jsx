@@ -96,7 +96,7 @@ export function GroupStrip({ label, className, children }) {
  */
 export function FilterBar({ action, clear = action, search, start, end, active = false, submit = 'Filter', formKey, Link = 'a', children }) {
   return (
-    <form key={formKey} action={action} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+    <form key={formKey} action={action} data-slot="filter-bar" className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
       {start}
       <div className="flex min-w-0 basis-full flex-wrap items-center gap-x-4 gap-y-3 sm:flex-1 sm:basis-0 sm:justify-end">
         {search ? <Input name={search.name} defaultValue={search.defaultValue || ''} placeholder={search.placeholder || 'Search…'} className={search.className || 'w-full sm:w-56'} aria-label={search.label || 'Search'} /> : null}
@@ -113,13 +113,14 @@ export function FilterBar({ action, clear = action, search, start, end, active =
  * The title row every page starts with, in the shell's classes (`shell.css`): the title on the left, what you can do on the right (`children`,
  * stacked under 40 rem). `detail` sits beside the title, smaller and quieter (a day's date); `description` is a line under it.
  */
-export function PageHeading({ title, detail, description, children }) {
+export function PageHeading({ title, detail, description, centre, children }) {
   return (
     <div className="page-heading">
       <div className="grid gap-1">
         <h1>{title}{detail ? <span className="ml-2 align-baseline text-base font-medium text-muted-foreground">{detail}</span> : null}</h1>
         {description ? <p className="page-description">{description}</p> : null}
       </div>
+      {centre ? <div className="heading-centre">{centre}</div> : null}
       {children ? <div className="heading-actions">{children}</div> : null}
     </div>
   )

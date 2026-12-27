@@ -243,6 +243,124 @@
   }
 }
 
+/* Tables and cards under `data-calm`: a table is rows without rules, each the compact height with the rounded fill under the pointer; a card
+   is a section, its contents in line with the page's. The controls carry their own utility classes, so these say `!`. */
+@layer components {
+  [data-calm] [data-slot='table'] {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  [data-calm] [data-slot='table'] tr {
+    @apply border-0! bg-transparent!;
+  }
+
+  [data-calm] [data-slot='table-head'] {
+    @apply h-8! text-xs font-normal!;
+  }
+
+  [data-calm] [data-slot='table-cell'] {
+    @apply h-(--compact-row-height) py-1!;
+  }
+
+  [data-calm] [data-slot='table-body'] tr:hover > td {
+    background-color: var(--hover);
+  }
+
+  [data-calm] [data-slot='table-body'] tr[data-state='selected'] > td {
+    background-color: var(--selected);
+  }
+
+  [data-calm] [data-slot='table-body'] td:first-child {
+    @apply rounded-l-md;
+  }
+
+  [data-calm] [data-slot='table-body'] td:last-child {
+    @apply rounded-r-md;
+  }
+
+  [data-calm] [data-slot='table-footer'] {
+    @apply bg-transparent!;
+  }
+
+  [data-calm] [data-slot='table-footer'] td {
+    border-top: 1px solid var(--divider);
+  }
+
+  [data-calm] [data-slot='card']:not([data-panel]) {
+    @apply rounded-none! border-0! bg-transparent! shadow-none!;
+  }
+
+  [data-calm] [data-slot='card']:not([data-panel]) > :is([data-slot='card-header'], [data-slot='card-content'], [data-slot='card-footer']) {
+    @apply px-0!;
+  }
+
+  [data-calm] [data-slot='card-title'] {
+    @apply text-[0.8125rem]!;
+  }
+
+  /* A stat's figure keeps its size. */
+  [data-calm] [data-slot='card-title'].tabular-nums {
+    @apply text-2xl!;
+  }
+
+  /* A summary that has to stand apart from the rows around it (a dashboard's figures, what needs attention) keeps a surface. */
+  [data-calm] [data-slot='card'][data-panel] {
+    @apply rounded-lg! border! border-border! bg-raised! shadow-none!;
+  }
+}
+
+/* The page heading under `data-calm`: one toolbar row, with a small title, a control centred between the ends (`PageHeading`'s `centre`)
+   and actions that are words and icons. */
+@layer components {
+  [data-calm] .page-heading {
+    @apply min-h-9 flex-row flex-wrap items-center justify-between gap-y-2;
+  }
+
+  [data-calm] .page-heading h1 {
+    @apply text-[1.0625rem] max-sm:text-2xl;
+  }
+
+  [data-calm] .page-heading h1 > span {
+    @apply ml-3 text-sm font-normal;
+  }
+
+  [data-calm] .page-heading:has(> .heading-centre) {
+    @apply lg:grid lg:grid-cols-[1fr_auto_1fr];
+  }
+
+  [data-calm] .heading-actions {
+    @apply gap-1 sm:justify-self-end;
+  }
+
+  [data-calm] .heading-actions [data-slot='button'] {
+    @apply h-8! min-w-8! border-0! bg-transparent! px-2! text-sm! font-normal! text-muted-foreground! shadow-none!;
+  }
+
+  [data-calm] .heading-actions [data-slot='button']:hover {
+    @apply bg-hover! text-foreground!;
+  }
+}
+
+/* A `FilterBar` under `data-calm`: its buttons and selects are words and icons, its search a filled field with no edge. */
+@layer components {
+  [data-calm] [data-slot='filter-bar'] button {
+    @apply border-0! bg-transparent! text-muted-foreground! shadow-none!;
+  }
+
+  [data-calm] [data-slot='filter-bar'] :is([data-slot='button'], [role='combobox'], [aria-haspopup]) {
+    @apply h-8! px-2!;
+  }
+
+  [data-calm] [data-slot='filter-bar'] button:hover {
+    @apply bg-hover! text-foreground!;
+  }
+
+  [data-calm] [data-slot='filter-bar'] input:not([type='hidden']) {
+    @apply h-8 border-0 bg-muted shadow-none;
+  }
+}
+
 /* People who ask their system for less motion get none: no slides, fades or spinners that move. */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {

@@ -11,12 +11,14 @@ A quieter layout than design.md's. **pm uses it now; the other apps keep design.
 
 ## Controls
 
-- Controls in the header are words and icons, not filled or boxed buttons. A switch between views of a page is `CalmSegments`.
+- Controls in the header are words and icons, not filled or boxed buttons (`data-calm` draws `PageHeading` this way on the web). A switch between views of a page is `CalmSegments`.
 - A status is a circle: a plain ring when open, half filled when begun.
 
 ## Lists
 
 - A group of rows is a heading with rows under it (`ListSection` on the web), not a card.
+- The exception is a summary that has to stand apart: a dashboard's figures and what needs attention are each a panel (a `raised` fill with a hairline; `<Card data-panel>` on the web).
+- A table is rows without rules under quiet column names; the fill under the pointer is rounded. `data-calm` draws `Table` and `Card` this way on the web.
 - A row is `layout.compact-row-height` (36 with a pointer, 48 with a finger), one line, and grows rather than cuts off. Selection and hover are an inset rounded fill (`lineRow`; `ListRow`).
 - What a row says beside its title is plain quiet text (`MetaText`), not a chip. Show only what tells rows apart. Red is for what is late.
 
