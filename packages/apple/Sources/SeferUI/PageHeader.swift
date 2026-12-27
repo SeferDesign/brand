@@ -7,18 +7,27 @@ import SeferBrand
 
 /// The title row: the leading end, a control centred between the ends, and the trailing end. A drag on it moves the window. With the
 /// app's sidebar away, pass `showSidebar`: a button that brings it back comes first, clear of the window's buttons.
+///
+/// A header with too many actions would cut its title off: pass `compactBelow`, and narrower than that its `WordButton`s show their
+/// icons alone. The width is the room the three groups share, so what the padding and the sidebar button take is already off.
 public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
     var showSidebar: (() -> Void)?
+    var compactBelow: CGFloat
+    @State private var width: CGFloat = .infinity
     @ViewBuilder var leading: Leading
     @ViewBuilder var centre: Centre
     @ViewBuilder var trailing: Trailing
 
-    public init(showSidebar: (() -> Void)? = nil, @ViewBuilder leading: () -> Leading, @ViewBuilder centre: () -> Centre, @ViewBuilder trailing: () -> Trailing) {
+    public init(showSidebar: (() -> Void)? = nil, compactBelow: CGFloat = 0, @ViewBuilder leading: () -> Leading, @ViewBuilder centre: () -> Centre, @ViewBuilder trailing: () -> Trailing) {
         self.showSidebar = showSidebar
+        self.compactBelow = compactBelow
         self.leading = leading()
         self.centre = centre()
         self.trailing = trailing()
     }
+
+    /// The "Show sidebar" button and the space after it.
+    private static var sidebarButton: CGFloat { 44 }
 
     public var body: some View {
         HeaderLayout {
@@ -30,8 +39,9 @@ public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
                 leading
             }
             HStack(spacing: 0) { centre }
-            HStack(spacing: 14) { trailing }
+            HStack(spacing: 14) { trailing }.environment(\.headerCompact, width - (showSidebar == nil ? 0 : Self.sidebarButton) < compactBelow)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         // Clear of the window's buttons, which lie over the sheet's corner while the sidebar is away.
         .padding(.leading, showSidebar == nil ? 24 : 80).padding(.trailing, 24)
         .frame(height: PageHeaderMetrics.height)
@@ -82,6 +92,49 @@ public struct HeaderIcon: View {
     public init(_ name: String) { self.name = name }
 
     public var body: some View { Lucide(name, size: 16).foregroundStyle(theme.mutedForeground).frame(width: 26, height: 26).contentShape(Rectangle()) }
+}
+
+extension EnvironmentValues {
+    /// Whether the header is short of room: its `WordButton`s show their icons alone. `PageHeader` sets it from `compactBelow`.
+    @Entry public var headerCompact = false
+}
+
+/// An action as words and an icon, with no box: in a header, or at the end of a row.
+public struct WordButton: View {
+    var title: String
+    var icon: String?
+    var short: String?
+    var prominent: Bool
+    var action: () -> Void
+    @Environment(\.brandTheme) private var theme
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.headerCompact) private var compact
+
+    /// `prominent` is the page's main action, in the accent. `short` stays beside the icon in a narrow header (a count, a number);
+    /// without an icon the title stays.
+    public init(_ title: String, icon: String? = nil, short: String? = nil, prominent: Bool = false, action: @escaping () -> Void) {
+        self.title = title
+        self.icon = icon
+        self.short = short
+        self.prominent = prominent
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                if let icon { Lucide(icon, size: 15) }
+                if !compact || icon == nil { Text(title) } else if let short { Text(short) }
+            }
+            .font(BrandFont.sized(14, weight: prominent ? .medium : .regular))
+            .foregroundStyle(prominent ? theme.primary : theme.mutedForeground)
+            .fixedSize()
+        }
+        .buttonStyle(.hover)
+        .help(title)
+        .accessibilityLabel(title)
+        .opacity(isEnabled ? 1 : 0.5)
+    }
 }
 
 /// The chevron before a title, back to the page this one was reached from.
