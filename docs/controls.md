@@ -95,7 +95,7 @@ SidebarSplit(isSidebarHidden: sidebarHidden) {
 
 The `rail` is what the hidden sidebar leaves behind: the window's buttons stay over the chrome and the pages are icons under them, each named beside it under the pointer. With one, give `PageHeader` no `showSidebar`. It is optional: without it the header takes `showSidebar` and moves up in line with the window's buttons.
 
-`PageHeader`'s row is a `sheetInset` under the line of the window's buttons, so the title has the same room over and under it. A header row the app draws itself takes `headerRow()` to stay in line.
+`PageHeader`'s row is a `sheetInset` under the line of the window's buttons, so the title has the same room over and under it. A header row the app draws itself takes `headerRow()` to stay in line. In a window with no sidebar the buttons are beside the header: pass `besideWindowButtons`, and it starts clear of them and on their line.
 
 ## Why some pieces are web only
 

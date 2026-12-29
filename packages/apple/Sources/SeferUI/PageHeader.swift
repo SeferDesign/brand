@@ -10,20 +10,23 @@ import SeferBrand
 ///
 /// With the app's sidebar away, `SidebarSplit`'s `rail` keeps the window's buttons off the sheet and brings the sidebar back. Without a
 /// rail pass `showSidebar`: a button that brings it back comes first, clear of the window's buttons, and the row moves up in line with them.
+/// A window with no sidebar, whose buttons lie beside the header all the time, passes `besideWindowButtons`.
 ///
 /// A header with too many actions would cut its title off: pass `compactBelow`, and narrower than that its `WordButton`s show their
 /// icons alone. The width is the room the three groups share, so what the padding and the sidebar button take is already off.
 public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
     var showSidebar: (() -> Void)?
     var compactBelow: CGFloat
+    var besideWindowButtons: Bool
     @State private var width: CGFloat = .infinity
     @ViewBuilder var leading: Leading
     @ViewBuilder var centre: Centre
     @ViewBuilder var trailing: Trailing
 
-    public init(showSidebar: (() -> Void)? = nil, compactBelow: CGFloat = 0, @ViewBuilder leading: () -> Leading, @ViewBuilder centre: () -> Centre, @ViewBuilder trailing: () -> Trailing) {
+    public init(showSidebar: (() -> Void)? = nil, compactBelow: CGFloat = 0, besideWindowButtons: Bool = false, @ViewBuilder leading: () -> Leading, @ViewBuilder centre: () -> Centre, @ViewBuilder trailing: () -> Trailing) {
         self.showSidebar = showSidebar
         self.compactBelow = compactBelow
+        self.besideWindowButtons = besideWindowButtons
         self.leading = leading()
         self.centre = centre()
         self.trailing = trailing()
@@ -33,6 +36,7 @@ public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
     private static var sidebarButton: CGFloat { 44 }
 
     public var body: some View {
+        let beside = showSidebar != nil || besideWindowButtons
         HeaderLayout {
             HStack(spacing: 18) {
                 if let showSidebar {
@@ -45,12 +49,12 @@ public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
             HStack(spacing: 14) { trailing }.environment(\.headerCompact, width - (showSidebar == nil ? 0 : Self.sidebarButton) < compactBelow)
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-        // Clear of the window's buttons, which lie over the sheet's corner while the sidebar is away.
-        .padding(.leading, showSidebar == nil ? 24 : 80).padding(.trailing, 24)
+        // Clear of the window's buttons where they lie over the sheet's corner.
+        .padding(.leading, beside ? 80 : 24).padding(.trailing, 24)
         .frame(height: PageHeaderMetrics.height)
         // The sheet starts a margin down from the window's top. The row is that much under the window's buttons, so the title has as
         // much room over it as under, unless the buttons are beside it: then it is in line with them.
-        .padding(.top, showSidebar == nil ? BrandLayout.sheetInset : 0).padding(.bottom, showSidebar == nil ? 0 : BrandLayout.sheetInset)
+        .padding(.top, beside ? 0 : BrandLayout.sheetInset).padding(.bottom, beside ? BrandLayout.sheetInset : 0)
         .background { Color.clear.contentShape(Rectangle()).gesture(WindowDragGesture()).allowsWindowActivationEvents(true) }
         .preference(key: HasPageHeader.self, value: true)
     }
