@@ -33,6 +33,8 @@
   },
   "SeferUI": {
     "types": [
+      "ActivityList",
+      "ActivityRow",
       "CalmSegments",
       "CancelButtonStyle",
       "Chip",
@@ -43,9 +45,13 @@
       "ChoiceOption",
       "ChoiceWord",
       "ColorField",
+      "Composer",
+      "ComposerMode",
       "ContentSheet",
       "DetailColumns",
       "DropdownShape",
+      "Fact",
+      "Facts",
       "FilterBar",
       "FilterMenu",
       "FlowLayout",

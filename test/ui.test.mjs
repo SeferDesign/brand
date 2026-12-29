@@ -140,3 +140,12 @@ test("a list's keyboard is on both platforms", () => {
   const swift = read('packages/apple/Sources/SeferUI/ListInteraction.swift')
   for (const name of ['listKeys', 'listSelected', 'hoverActions', 'dropTarget']) assert.match(swift, new RegExp(`func ${name}\\b`), name)
 })
+
+test('facts, activity and the composer are on both platforms under the same names', () => {
+  const index = read('packages/ui/src/index.js')
+  const swift = ['Facts', 'Activity', 'Composer'].map((name) => read(`packages/apple/Sources/SeferUI/${name}.swift`)).join('\n')
+  for (const name of ['Facts', 'Fact', 'ActivityList', 'Composer']) {
+    assert.match(index, new RegExp(`\\b${name}\\b`), `${name} is exported`)
+    assert.match(swift, new RegExp(`public struct ${name}\\b`), `${name} is in SeferUI`)
+  }
+})

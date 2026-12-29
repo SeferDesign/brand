@@ -30,6 +30,9 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | One thing to decide | | `ChoiceCard`, `ChoiceOption`, `ChoiceHeadline`, `ChoiceGap` |
 | A sidebar row under another (a saved view) | | `SidebarGuide` |
 | Quiet text on a row; label and value pairs | `MetaText`, `Properties`, `Property` | same names |
+| A few figures about one thing, side by side | `Facts`, `Fact` | same names |
+| What happened to one thing, one line each | `ActivityList`, `ActivityItem` | `ActivityList`, `ActivityRow` |
+| The box you write a comment or message in, with where it goes (⌘↩ sends) | `Composer` | `Composer` |
 | Search field at the top of the sidebar | `CommandPaletteTrigger` | `SidebarSearch` |
 | Arrival motion | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` |
 | Toast | `Toaster` | `Toast`, `ToastCard`, `.toast(_:)` |
@@ -109,6 +112,7 @@ The icons the Apple controls draw come from the app's own asset catalog, so list
 | Toast, status line | `hourglass`, `circle-check`, `triangle-alert` |
 | `SearchField`, `SearchChip` | `search`, `x` |
 | `Chip` with `onRemove` | `x` |
+| `Composer` | `arrow-up`, `chevron-down` (and each mode's own) |
 | `RichMenuPicker` | `chevron-down`, `check`, `search`, `x` |
 | `FilterMenu` | `list-filter`, `check` |
 | `SidebarSection` that folds | `chevron-down`, `chevron-right` |
