@@ -4,7 +4,7 @@ Nine suggestions from <https://x.com/the_luckforest/status/2137458402729009357>,
 
 | # | Suggestion | What was tried | Where it would go |
 |---|---|---|---|
-| 1 | Tint the black | Teal-tinted neutrals | tokens (in) |
+| 1 | Tint the black | A faint cool slate, not tied to any accent | tokens (in) |
 | 2 | Closer things are lighter | Cards and popups lighter than the page | `Card`, `Dialog`, menus, `floatingCard`, `raisedCard` (in) |
 | 3 | Dim the sidebar | Already darker than the page | nothing |
 | 4 | Soften colors | Softer teal, green, red, amber | tokens (in) |
