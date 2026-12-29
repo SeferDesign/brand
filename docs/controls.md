@@ -24,6 +24,7 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | The page as an inset sheet (guidelines/calm.md) | `ContentSheet` (`toolbar`) | `ContentSheet`; the toolbar is the system's |
 | A section without a card, and its rows | `ListSection`, `ListRow` | `lineRow` (the heading is the app's) |
 | The Mac's page header in place of a toolbar, and its window buttons | (web headers are the page's) | `PageHeader` (`compactBelow`), `WordButton`, `HeaderIcon`, `HeaderBackButton`, `HeaderMenu`, `HeaderChoice`, `WindowButtons` |
+| A Mac window's sidebar beside its page, folding away | `Sidebar` does this itself | `SidebarSplit` |
 | A page about one thing: work at the left, facts at the right | | `DetailColumns`, with `Property` |
 | A launcher's field, section names and lines; a floating window | `CommandPalette` | `PaletteField`, `PaletteSectionTitle`, `PaletteRow`, `floatingCard` |
 | One thing to decide | | `ChoiceCard`, `ChoiceOption`, `ChoiceHeadline`, `ChoiceGap` |
@@ -72,6 +73,16 @@ SidebarList {
 Source logos come from the app's asset catalog (`LogoGitHub`, `LogoClickUp`, `LogoLinear`, `LogoJira`, `LogoBitbucket`), as the Lucide icons do.
 
 A `SidebarRow` can carry a `subtitle`, its own `icon` view and a `count` that is a red badge or, with `isCountQuiet`, a plain grey number; `SidebarRowLabel` draws the same inside a system `List` (on the iPad give that `List` `.tint(theme.selected)`, or it fills the selected row with the accent). On the web a `SidebarMenuButton` takes any children, so a row composes these itself.
+
+On the Mac, `SidebarSplit` lays out the sidebar and the page, holds the window's buttons still and animates the sidebar. It replaces the app's own `HStack`, the sidebar's top padding and width, `brandSheetLeading` and `WindowButtons`:
+
+```swift
+SidebarSplit(isSidebarHidden: sidebarHidden) {
+    Sidebar()
+} page: {
+    ContentSheet { page }
+}
+```
 
 ## Why some pieces are web only
 
