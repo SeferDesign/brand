@@ -17,7 +17,7 @@ private func hex(_ color: Color, dark: Bool) -> String {
 
 @Test func pmAccentFollowsTheAppearance() {
     #expect(hex(BrandTheme.pm.primary, dark: false) == "#0f766e")
-    #expect(hex(BrandTheme.pm.primary, dark: true) == "#3ccfba")
+    #expect(hex(BrandTheme.pm.primary, dark: true) == "#62c2b3")
 }
 
 @Test func baseUsesInkAsPrimary() {
@@ -27,7 +27,7 @@ private func hex(_ color: Color, dark: Bool) -> String {
 
 @Test func anAppKeepsTheBaseForWhatItDoesNotChange() {
     #expect(hex(BrandTheme.pm.background, dark: false) == hex(BrandTheme.base.background, dark: false))
-    #expect(hex(BrandTheme.pm.border, dark: true) == hex(BrandTheme.base.border, dark: true))
+    #expect(hex(BrandTheme.pm.border, dark: false) == hex(BrandTheme.base.border, dark: false))
 }
 
 @Test func companyColorsAreTheSites() {
@@ -37,7 +37,7 @@ private func hex(_ color: Color, dark: Bool) -> String {
 
 @Test func statusColorsAreTheTokens() {
     #expect(hex(BrandTheme.pm.status("active"), dark: false) == "#2f7a55")
-    #expect(hex(BrandTheme.pm.status("Paused"), dark: true) == "#e0b04a")
+    #expect(hex(BrandTheme.pm.status("Paused"), dark: true) == "#d3b36c")
     #expect(hex(BrandTheme.pm.status("done"), dark: false) == "#9a9ca4")
     #expect(hex(BrandTheme.pm.status("archived"), dark: true) == "#6b6d75")
     Brand.use(.pm)

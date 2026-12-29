@@ -40,9 +40,9 @@ test('every theme has every role in light and dark', () => {
   for (const name of themeNames) for (const mode of ['light', 'dark']) assert.deepEqual(Object.keys(themes[name][mode]), roleNames)
 })
 
-test('pm keeps the teal it has always had', () => {
+test('pm keeps its teal, softened in the dark', () => {
   assert.equal(themes.pm.light.primary, '#0f766e')
-  assert.equal(themes.pm.dark.primary, '#3ccfba')
+  assert.equal(themes.pm.dark.primary, '#62c2b3')
 })
 
 test('every app icon color is in the icon the repo ships', () => {
