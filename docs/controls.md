@@ -23,8 +23,8 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | A group of rows as a card, heading at the top | `task-group`, `task-group-head`, `task-group-body` (shell CSS) | `groupCard`; in a lazy list `groupCardHeader`, `groupCardBody`, `GroupCardStart`, `GroupCardEnd` |
 | The page as an inset sheet (guidelines/calm.md) | `ContentSheet` (`toolbar`) | `ContentSheet`; the toolbar is the system's |
 | A section without a card, and its rows | `ListSection`, `ListRow` | `lineRow` (the heading is the app's) |
-| The Mac's page header in place of a toolbar, and its window buttons | (web headers are the page's) | `PageHeader` (`compactBelow`), `WordButton`, `HeaderIcon`, `HeaderBackButton`, `HeaderMenu`, `HeaderChoice`, `WindowButtons` |
-| A Mac window's sidebar beside its page, folding away | `Sidebar` does this itself | `SidebarSplit` |
+| The Mac's page header in place of a toolbar, and its window buttons | (web headers are the page's) | `PageHeader` (`compactBelow`), `WordButton`, `HeaderIcon`, `HeaderBackButton`, `HeaderMenu`, `HeaderChoice`, `headerRow()`, `WindowButtons` |
+| A Mac window's sidebar beside its page, folding away | `Sidebar` does this itself | `SidebarSplit`, `SidebarRail`, `SidebarRailButton`, `SidebarRailGap` |
 | A page about one thing: work at the left, facts at the right | | `DetailColumns`, with `Property` |
 | A launcher's field, section names and lines; a floating window | `CommandPalette` | `PaletteField`, `PaletteSectionTitle`, `PaletteRow`, `floatingCard` |
 | One thing to decide | | `ChoiceCard`, `ChoiceOption`, `ChoiceHeadline`, `ChoiceGap` |
@@ -84,8 +84,18 @@ SidebarSplit(isSidebarHidden: sidebarHidden) {
     Sidebar()
 } page: {
     ContentSheet { page }
+} rail: {
+    SidebarRail(showSidebar: { sidebarHidden = false }) {
+        SidebarRailButton("Today", icon: "calendar-check", isSelected: page == .today) { page = .today }
+    } footer: {
+        EmptyView()
+    }
 }
 ```
+
+The `rail` is what the hidden sidebar leaves behind: the window's buttons stay over the chrome and the pages are icons under them, each named beside it under the pointer. With one, give `PageHeader` no `showSidebar`. It is optional: without it the header takes `showSidebar` and moves up in line with the window's buttons.
+
+`PageHeader`'s row is a `sheetInset` under the line of the window's buttons, so the title has the same room over and under it. A header row the app draws itself takes `headerRow()` to stay in line.
 
 ## Why some pieces are web only
 
@@ -117,5 +127,6 @@ The icons the Apple controls draw come from the app's own asset catalog, so list
 | `FilterMenu` | `list-filter`, `check` |
 | `SidebarSection` that folds | `chevron-down`, `chevron-right` |
 | `SidebarSearch` | `search` |
+| `SidebarRail` | `panel-left` |
 
 Plus whichever the app passes.

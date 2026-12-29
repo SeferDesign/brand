@@ -5,8 +5,11 @@ import SeferBrand
 
 // The Mac's page header for the calm look: drawn at the top of the page's sheet in place of the system toolbar.
 
-/// The title row: the leading end, a control centred between the ends, and the trailing end. A drag on it moves the window. With the
-/// app's sidebar away, pass `showSidebar`: a button that brings it back comes first, clear of the window's buttons.
+/// The title row: the leading end, a control centred between the ends, and the trailing end. A drag on it moves the window. It is in
+/// the middle of its room, a `sheetInset` under the line of the window's buttons.
+///
+/// With the app's sidebar away, `SidebarSplit`'s `rail` keeps the window's buttons off the sheet and brings the sidebar back. Without a
+/// rail pass `showSidebar`: a button that brings it back comes first, clear of the window's buttons, and the row moves up in line with them.
 ///
 /// A header with too many actions would cut its title off: pass `compactBelow`, and narrower than that its `WordButton`s show their
 /// icons alone. The width is the room the three groups share, so what the padding and the sidebar button take is already off.
@@ -45,9 +48,9 @@ public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
         // Clear of the window's buttons, which lie over the sheet's corner while the sidebar is away.
         .padding(.leading, showSidebar == nil ? 24 : 80).padding(.trailing, 24)
         .frame(height: PageHeaderMetrics.height)
-        // The row is in line with the window's buttons, where the Mac puts them, though the sheet starts a margin down. That margin is
-        // left under it instead.
-        .padding(.bottom, BrandLayout.sheetInset)
+        // The sheet starts a margin down from the window's top. The row is that much under the window's buttons, so the title has as
+        // much room over it as under, unless the buttons are beside it: then it is in line with them.
+        .padding(.top, showSidebar == nil ? BrandLayout.sheetInset : 0).padding(.bottom, showSidebar == nil ? 0 : BrandLayout.sheetInset)
         .background { Color.clear.contentShape(Rectangle()).gesture(WindowDragGesture()).allowsWindowActivationEvents(true) }
         .preference(key: HasPageHeader.self, value: true)
     }
@@ -55,6 +58,12 @@ public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
 
 public nonisolated enum PageHeaderMetrics {
     public static let height: CGFloat = 52
+}
+
+extension View {
+    /// A header row the app draws itself (a pane's, a side column's), in line with `PageHeader`. Inside an inset of a sheet that
+    /// itself starts a margin down from the window's top, give it `PageHeaderMetrics.height` alone.
+    public func headerRow() -> some View { frame(height: PageHeaderMetrics.height).padding(.top, BrandLayout.sheetInset) }
 }
 
 /// Whether the page has drawn its header: a pushed page still loading (or that could not) has none, and needs a way back.
@@ -212,7 +221,7 @@ public struct HeaderChoice: View {
 }
 
 /// The Mac window's buttons, without a system toolbar. An empty toolbar makes the title bar tall enough to hold them; it has no items,
-/// which would take clicks meant for the header under it. They sit where the Mac puts them, in line with `PageHeader`, and stay there with the sidebar
+/// which would take clicks meant for the header under it. They sit where the Mac puts them, and stay there with the sidebar
 /// open or away. `SidebarSplit` brings them; a window without one adds this itself. `drop` is how far under the title bar's own line
 /// (26 pt from the top) to set them, for a window whose top row is something else.
 public struct WindowButtons: NSViewRepresentable {

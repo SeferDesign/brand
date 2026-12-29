@@ -6,6 +6,8 @@ import SeferBrand
 
 /// The sizes the sidebar's rows and section names share, so the two cannot drift apart.
 public nonisolated enum SidebarMetrics {
+    /// The strip a Mac sidebar leaves when it is hidden (`SidebarRail`), wide enough for the window's buttons.
+    public static let railWidth: CGFloat = 80
     /// The room a Mac sidebar leaves at its top for the window's buttons.
     static let windowButtonsHeight: CGFloat = 49
     /// The list's own margin from the sidebar's edges.
