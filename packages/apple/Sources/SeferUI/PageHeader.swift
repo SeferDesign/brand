@@ -45,8 +45,9 @@ public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
         // Clear of the window's buttons, which lie over the sheet's corner while the sidebar is away.
         .padding(.leading, showSidebar == nil ? 24 : 80).padding(.trailing, 24)
         .frame(height: PageHeaderMetrics.height)
-        // In the middle of the sheet's top, which starts a margin down.
-        .padding(.top, BrandLayout.sheetInset)
+        // The row is in line with the window's buttons, where the Mac puts them, though the sheet starts a margin down. That margin is
+        // left under it instead.
+        .padding(.bottom, BrandLayout.sheetInset)
         .background { Color.clear.contentShape(Rectangle()).gesture(WindowDragGesture()).allowsWindowActivationEvents(true) }
         .preference(key: HasPageHeader.self, value: true)
     }
@@ -211,13 +212,13 @@ public struct HeaderChoice: View {
 }
 
 /// The Mac window's buttons, without a system toolbar. An empty toolbar makes the title bar tall enough to hold them; it has no items,
-/// which would take clicks meant for the header under it. They are set down in line with `PageHeader` and stay there, with the sidebar
+/// which would take clicks meant for the header under it. They sit where the Mac puts them, in line with `PageHeader`, and stay there with the sidebar
 /// open or away. `SidebarSplit` brings them; a window without one adds this itself. `drop` is how far under the title bar's own line
-/// (26 pt from the top) they sit, for a window whose top row is something else.
+/// (26 pt from the top) to set them, for a window whose top row is something else.
 public struct WindowButtons: NSViewRepresentable {
     var drop: CGFloat
 
-    public init(drop: CGFloat = BrandLayout.sheetInset) { self.drop = drop }
+    public init(drop: CGFloat = 0) { self.drop = drop }
 
     public func makeNSView(context: Context) -> Placer { Placer() }
     public func updateNSView(_ view: Placer, context: Context) {

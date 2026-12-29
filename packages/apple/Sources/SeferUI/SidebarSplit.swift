@@ -28,7 +28,7 @@ public struct SidebarSplit<Sidebar: View, Page: View>: View {
     public var body: some View {
         HStack(spacing: 0) {
             sidebar
-                .padding(.top, PageHeaderMetrics.height)
+                .padding(.top, SidebarMetrics.windowButtonsHeight)
                 .frame(width: width)
                 // Closes over the sidebar from its leading side, so it slides out under the window's edge at its full width.
                 .frame(width: isSidebarHidden ? 0 : width, alignment: .trailing)

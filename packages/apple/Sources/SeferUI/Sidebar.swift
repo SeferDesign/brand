@@ -6,6 +6,8 @@ import SeferBrand
 
 /// The sizes the sidebar's rows and section names share, so the two cannot drift apart.
 public nonisolated enum SidebarMetrics {
+    /// The room a Mac sidebar leaves at its top for the window's buttons.
+    static let windowButtonsHeight: CGFloat = 49
     /// The list's own margin from the sidebar's edges.
     public static let listPadding: CGFloat = 8
     /// The calm look's margin and row height.
