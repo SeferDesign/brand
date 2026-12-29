@@ -27,12 +27,14 @@ extension View {
 private struct PageShape: Shape {
     var radius: CGFloat
     var top: CGFloat
+    var bottomRadius: CGFloat
 
     func path(in rect: CGRect) -> Path {
         #if os(macOS)
-        RoundedRectangle(cornerRadius: radius).path(in: CGRect(x: rect.minX, y: rect.minY + top, width: rect.width, height: max(rect.height - top, 0)))
+        UnevenRoundedRectangle(topLeadingRadius: radius, bottomLeadingRadius: bottomRadius, bottomTrailingRadius: bottomRadius, topTrailingRadius: radius)
+            .path(in: CGRect(x: rect.minX, y: rect.minY + top, width: rect.width, height: max(rect.height - top, 0)))
         #else
-        UnevenRoundedRectangle(bottomLeadingRadius: radius, bottomTrailingRadius: radius).path(in: rect)
+        UnevenRoundedRectangle(bottomLeadingRadius: bottomRadius, bottomTrailingRadius: bottomRadius).path(in: rect)
         #endif
     }
 }
@@ -41,12 +43,15 @@ private struct PageShape: Shape {
 /// beside it. On the Mac the sheet runs up under the window's toolbar, so the page's title and controls lie over its top; on an iPad it
 /// starts under the navigation bar. In a compact width (an iPhone, a closed Duo) the page fills the screen with no sheet.
 public struct ContentSheet<Content: View>: View {
+    var runsToBottom: Bool
     @ViewBuilder var content: Content
     @Environment(\.brandTheme) private var theme
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.brandSheetLeading) private var sheetLeading
 
-    public init(@ViewBuilder content: () -> Content) {
+    /// `runsToBottom` takes the sheet off the screen's bottom edge, with no margin, corners or line there (a Duo opened out).
+    public init(runsToBottom: Bool = false, @ViewBuilder content: () -> Content) {
+        self.runsToBottom = runsToBottom
         self.content = content()
     }
 
@@ -55,19 +60,25 @@ public struct ContentSheet<Content: View>: View {
         let inset = sizeClass != .compact
         let radius = inset ? BrandLayout.radiusSheet : 0
         let edge = inset ? BrandLayout.sheetInset : 0
-        let shape = RoundedRectangle(cornerRadius: radius)
+        let toEdge = inset && runsToBottom
+        let bottomRadius = toEdge ? 0 : radius
+        let bottomEdge = toEdge ? 0 : edge
+        let shape = UnevenRoundedRectangle(
+            topLeadingRadius: radius, bottomLeadingRadius: bottomRadius, bottomTrailingRadius: bottomRadius, topTrailingRadius: radius)
         // On the Mac the sidebar's own margin is the gap beside the sheet, and in a split view the sheet's edge lies on the divider so there is one line.
         #if os(macOS)
-        let margins = EdgeInsets(top: edge, leading: inset ? sheetLeading ?? -1 : 0, bottom: edge, trailing: edge)
+        let margins = EdgeInsets(top: edge, leading: inset ? sheetLeading ?? -1 : 0, bottom: bottomEdge, trailing: edge)
         #else
-        let margins = EdgeInsets(top: edge, leading: edge, bottom: edge, trailing: edge)
+        let margins = EdgeInsets(top: edge, leading: edge, bottom: bottomEdge, trailing: edge)
         #endif
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipShape(PageShape(radius: radius, top: edge))
+            .clipShape(PageShape(radius: radius, top: edge, bottomRadius: bottomRadius))
             .padding(EdgeInsets(top: 0, leading: margins.leading, bottom: margins.bottom, trailing: margins.trailing))
             .background { sheet(shape.fill(theme.background).padding(margins)) }
-            .overlay { if inset { sheet(shape.strokeBorder(theme.divider).padding(margins)).allowsHitTesting(false) } }
+            .overlay { if inset { sheet(shape.strokeBorder(theme.divider).padding(margins)
+                // The bottom line of a sheet that runs to the edge is put just past it.
+                .padding(.bottom, toEdge ? -1 : 0)).allowsHitTesting(false) } }
             .overlayPreferenceValue(SheetSplitKey.self) { width in
                 if let width, inset {
                     sheet(HStack(spacing: 0) {
@@ -84,6 +95,7 @@ public struct ContentSheet<Content: View>: View {
             // The toolbar's own bar would paint over the top of the sheet.
             .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
             #endif
+            .ignoresSafeArea(.container, edges: toEdge ? .bottom : [])
     }
 
     /// The sheet's own shape: on the Mac it reaches up under the toolbar.

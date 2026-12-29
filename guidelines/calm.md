@@ -5,7 +5,7 @@ A quieter layout than design.md's. **pm uses it now; the other apps keep design.
 ## Window
 
 - On Apple, set `.calmLook()` once on the wide layout: the sidebar and group cards then draw this way. Apps that have not moved are unchanged.
-- The window is `chrome`: its toolbar and sidebar. The page is an inset, rounded sheet in it (`ContentSheet`), `layout.sheet-inset` from the edges with the `radius-sheet` corner. In a compact width there is no sheet.
+- The window is `chrome`: its toolbar and sidebar. The page is an inset, rounded sheet in it (`ContentSheet`), `layout.sheet-inset` from the edges with the `radius-sheet` corner. In a compact width there is no sheet. On a phone wide enough for one (a Duo opened out) it runs off the bottom edge (`runsToBottom`).
 - The page's title and controls are at the top of the sheet: on the Mac they are toolbar items drawn plain (no glass, no system title) over the sheet, and the web passes them as `toolbar`. On a phone the title is large (`pageTitle`).
 - The sidebar is `layout.nav-width` wide, with search and ⌘K at its top (`SidebarSearch`; `CommandPaletteTrigger` on the web). Counts are plain grey numbers.
 
