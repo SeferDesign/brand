@@ -210,13 +210,14 @@ public struct HeaderChoice: View {
     }
 }
 
-/// The Mac window's buttons, without a system toolbar. An empty toolbar makes the title bar tall enough to hold them 26 pt down, over
-/// the sidebar; it has no items, which would take clicks meant for the header under it. With the sidebar away they lie over the sheet,
-/// and `drop` sets them down in line with its header.
+/// The Mac window's buttons, without a system toolbar. An empty toolbar makes the title bar tall enough to hold them; it has no items,
+/// which would take clicks meant for the header under it. They are set down in line with `PageHeader` and stay there, with the sidebar
+/// open or away. `SidebarSplit` brings them; a window without one adds this itself. `drop` is how far under the title bar's own line
+/// (26 pt from the top) they sit, for a window whose top row is something else.
 public struct WindowButtons: NSViewRepresentable {
     var drop: CGFloat
 
-    public init(drop: CGFloat) { self.drop = drop }
+    public init(drop: CGFloat = BrandLayout.sheetInset) { self.drop = drop }
 
     public func makeNSView(context: Context) -> Placer { Placer() }
     public func updateNSView(_ view: Placer, context: Context) {

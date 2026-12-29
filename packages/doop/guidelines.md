@@ -148,6 +148,7 @@ Controls that every app builds the same way, so a person who knows one knows the
 
 - An app's sidebar is the shared one (`Sidebar` and its parts, web; `SidebarList`, `SidebarSection` and `SidebarRow`, Apple): pages in named sections, the open page filled, the account at the foot.
 - A section's name starts where its rows' icons do, never indented past them. A section that folds has a chevron after its name (the web's at the far end).
+- The sidebar folds away and back with a short slide, never in one jump (`Sidebar`, web; `SidebarSplit`, Mac). On the Mac the window's buttons stay where they are.
 
 ## Lists
 
