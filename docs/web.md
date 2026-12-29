@@ -27,7 +27,7 @@ The switch itself is `ThemeSwitch` in `@seferdesign/ui` ([controls.md](controls.
 
 ```js
 import { colors, themes, company } from "@seferdesign/brand";
-colors("pm", "dark").primary; // "#3ccfba"
+colors("pm", "dark").primary; // "#62c2b3"
 ```
 
 ## Logos, icons and guidelines

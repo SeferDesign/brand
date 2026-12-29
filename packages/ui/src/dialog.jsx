@@ -49,7 +49,7 @@ function DialogContent({ className, children, draggable = false, style, ...props
       <DialogPrimitive.Content
         ref={contentRef}
         data-slot="dialog-content"
-        className={cn('fixed left-1/2 top-1/2 z-50 grid max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 gap-4 overflow-auto rounded-lg border border-border bg-background p-6 shadow-lg', className)}
+        className={cn('fixed left-1/2 top-1/2 z-50 grid max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 gap-4 overflow-auto rounded-lg border border-border bg-popover p-6 text-popover-foreground shadow-lg inset-shadow-[0_1px_0_0_var(--edge-highlight)]', className)}
         style={draggable && (offset.x || offset.y) ? { ...style, transform: `translate(${offset.x}px, ${offset.y}px)` } : style}
         {...props}
       >

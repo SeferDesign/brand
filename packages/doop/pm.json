@@ -9,7 +9,7 @@
       "type": "color",
       "value": "#ffffff",
       "themes": {
-        "dark": "#141517"
+        "dark": "#121418"
       },
       "description": "The page."
     },
@@ -18,7 +18,7 @@
       "type": "color",
       "value": "#1b1c1f",
       "themes": {
-        "dark": "#edeef0"
+        "dark": "#e2e4e8"
       },
       "description": "Text on the page."
     },
@@ -27,7 +27,7 @@
       "type": "color",
       "value": "#ffffff",
       "themes": {
-        "dark": "#1c1d20"
+        "dark": "#1a1d22"
       },
       "description": "A raised surface: card, list."
     },
@@ -36,7 +36,7 @@
       "type": "color",
       "value": "#1b1c1f",
       "themes": {
-        "dark": "#edeef0"
+        "dark": "#e2e4e8"
       },
       "description": "Text on a card."
     },
@@ -45,7 +45,7 @@
       "type": "color",
       "value": "#ffffff",
       "themes": {
-        "dark": "#1c1d20"
+        "dark": "#22262c"
       },
       "description": "A menu, a tooltip, a floating card."
     },
@@ -54,7 +54,7 @@
       "type": "color",
       "value": "#1b1c1f",
       "themes": {
-        "dark": "#edeef0"
+        "dark": "#e2e4e8"
       },
       "description": "Text on a popover."
     },
@@ -63,7 +63,7 @@
       "type": "color",
       "value": "#0f766e",
       "themes": {
-        "dark": "#3ccfba"
+        "dark": "#62c2b3"
       },
       "description": "The main action and the app's accent."
     },
@@ -81,7 +81,7 @@
       "type": "color",
       "value": "#f3f3f5",
       "themes": {
-        "dark": "#26272b"
+        "dark": "#262a31"
       },
       "description": "A quiet button or chip."
     },
@@ -90,7 +90,7 @@
       "type": "color",
       "value": "#1b1c1f",
       "themes": {
-        "dark": "#edeef0"
+        "dark": "#e2e4e8"
       },
       "description": "Text on secondary."
     },
@@ -99,7 +99,7 @@
       "type": "color",
       "value": "#f3f3f5",
       "themes": {
-        "dark": "#1c1d20"
+        "dark": "#1a1d22"
       },
       "description": "A quiet strip or well."
     },
@@ -108,7 +108,7 @@
       "type": "color",
       "value": "#62646c",
       "themes": {
-        "dark": "#a0a2aa"
+        "dark": "#9ea3ad"
       },
       "description": "Secondary text."
     },
@@ -126,7 +126,7 @@
       "type": "color",
       "value": "#f0f0f3",
       "themes": {
-        "dark": "#26272b"
+        "dark": "#262a31"
       },
       "description": "A hovered or focused row (a neutral, not the accent color)."
     },
@@ -135,7 +135,7 @@
       "type": "color",
       "value": "#1b1c1f",
       "themes": {
-        "dark": "#edeef0"
+        "dark": "#e2e4e8"
       },
       "description": "Text on accent."
     },
@@ -153,7 +153,7 @@
       "type": "color",
       "value": "#f6f6f8",
       "themes": {
-        "dark": "#1c1d20"
+        "dark": "#1a1d22"
       },
       "description": "A surface one step above the page that is not a card (Apple: grouped rows)."
     },
@@ -180,7 +180,7 @@
       "type": "color",
       "value": "#d14b3b",
       "themes": {
-        "dark": "#f08a78"
+        "dark": "#e2998d"
       },
       "description": "Delete and other irreversible actions."
     },
@@ -189,7 +189,7 @@
       "type": "color",
       "value": "#c2412d",
       "themes": {
-        "dark": "#f08a78"
+        "dark": "#e2998d"
       },
       "description": "Something that needs you or is late."
     },
@@ -207,7 +207,7 @@
       "type": "color",
       "value": "#2f7a55",
       "themes": {
-        "dark": "#7fc79d"
+        "dark": "#8dbfa2"
       },
       "description": "Done, saved, connected."
     },
@@ -225,7 +225,7 @@
       "type": "color",
       "value": "#956300",
       "themes": {
-        "dark": "#e0b04a"
+        "dark": "#d3b36c"
       },
       "description": "Needs a look."
     },
@@ -270,7 +270,7 @@
       "type": "color",
       "value": "#2f7a55",
       "themes": {
-        "dark": "#7fc79d"
+        "dark": "#8dbfa2"
       },
       "description": "A client or project that is active: the mark beside its status. Same green as success."
     },
@@ -279,7 +279,7 @@
       "type": "color",
       "value": "#956300",
       "themes": {
-        "dark": "#e0b04a"
+        "dark": "#d3b36c"
       },
       "description": "A client or project that is paused: the mark beside its status. Same amber as warning."
     },
@@ -387,7 +387,7 @@
       "type": "color",
       "value": "#e6e6ea",
       "themes": {
-        "dark": "#2c2d32"
+        "dark": "#2c3038"
       },
       "description": "A hairline around a card or between rows."
     },
@@ -410,11 +410,20 @@
       "description": "The edge of a floating window: firmer than a divider."
     },
     {
+      "name": "--color-edge-highlight",
+      "type": "color",
+      "value": "rgb(255 255 255 / 0%)",
+      "themes": {
+        "dark": "rgb(255 255 255 / 10%)"
+      },
+      "description": "The light top edge of a raised or floating surface: clear unless an app lights it."
+    },
+    {
       "name": "--color-input",
       "type": "color",
       "value": "#e0e0e5",
       "themes": {
-        "dark": "#34353a"
+        "dark": "#343942"
       },
       "description": "The border of a field."
     },
@@ -432,7 +441,7 @@
       "type": "color",
       "value": "#f3f3f5",
       "themes": {
-        "dark": "#0c0d0e"
+        "dark": "#0b0d10"
       },
       "description": "The sidebar."
     },
@@ -441,7 +450,7 @@
       "type": "color",
       "value": "#1b1c1f",
       "themes": {
-        "dark": "#edeef0"
+        "dark": "#e2e4e8"
       },
       "description": "Text in the sidebar."
     },
@@ -450,7 +459,7 @@
       "type": "color",
       "value": "#0f766e",
       "themes": {
-        "dark": "#3ccfba"
+        "dark": "#62c2b3"
       },
       "description": "The sidebar's selected mark."
     },
@@ -468,7 +477,7 @@
       "type": "color",
       "value": "#e8e8ec",
       "themes": {
-        "dark": "#1c1d20"
+        "dark": "#1a1d22"
       },
       "description": "The hovered or open sidebar row."
     },
@@ -477,7 +486,7 @@
       "type": "color",
       "value": "#1b1c1f",
       "themes": {
-        "dark": "#edeef0"
+        "dark": "#e2e4e8"
       },
       "description": "Text on sidebar-accent."
     },
@@ -486,7 +495,7 @@
       "type": "color",
       "value": "#e6e6ea",
       "themes": {
-        "dark": "#26272b"
+        "dark": "#22262c"
       },
       "description": "The sidebar's hairline."
     },
@@ -504,7 +513,7 @@
       "type": "color",
       "value": "#f6f6f7",
       "themes": {
-        "dark": "#111214"
+        "dark": "#0e1013"
       },
       "description": "The window around an inset page: its toolbar and sidebar."
     },

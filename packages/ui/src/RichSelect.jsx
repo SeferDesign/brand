@@ -129,7 +129,7 @@ export default function RichSelect({
         <PopoverPrimitive.Trigger asChild>{trigger}</PopoverPrimitive.Trigger>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content align="start" sideOffset={4} data-slot="rich-select-content"
-            className="z-50 w-(--radix-popover-trigger-width) min-w-56 overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md">
+            className="z-50 w-(--radix-popover-trigger-width) min-w-56 overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md inset-shadow-[0_1px_0_0_var(--edge-highlight)]">
             <CommandPrimitive shouldFilter={false} label={ariaLabel || searchPlaceholder}>
               <div className="flex items-center gap-2 border-b border-divider px-3">
                 <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

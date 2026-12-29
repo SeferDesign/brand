@@ -42,6 +42,7 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | Search and command palette (⌘K), opened from the sidebar | `CommandPalette`, `CommandPaletteTrigger` | web only |
 | Sign-in page | `LoginForm` | web only |
 | Light / dark / system switch | `ThemeSwitch` | web only |
+| A raised card, a lit edge | `Card` | `raisedCard`, `litEdge` |
 | Basic components: `Button`, `Badge`, `Alert`, `Card`, `Empty`, `Table`, `Tabs`, `Textarea`, `Kbd`, `Skeleton`, `Spinner`, `Toaster`, `PageHeading` | yes | web only |
 | Page shell CSS (page and section headings, form fields, a list of task rows) | `@seferdesign/ui/shell` | web only |
 | jsx-a11y lint block | `@seferdesign/ui/eslint` | web only |

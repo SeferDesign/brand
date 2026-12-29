@@ -47,15 +47,16 @@ private struct FloatingCard: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         content
-            .background(theme.background)
+            .background(theme.popover)
             .clipShape(shape)
             .overlay(shape.strokeBorder(theme.windowEdge, lineWidth: 1))
+            .litEdge(radius: radius)
             .movableByTopEdge()
     }
 }
 
 extension View {
-    /// The look of a floating window (a launcher, a quick form): the page's color, opaque, in one continuous rounded rectangle with a
+    /// The look of a floating window (a launcher, a quick form): the popover's color, opaque, in one continuous rounded rectangle with a
     /// hairline edge. Everything inside (a footer bar, the selected row) is clipped to it, so no corner pokes out.
     public func floatingCard(radius: CGFloat = 16) -> some View { modifier(FloatingCard(radius: radius)) }
 

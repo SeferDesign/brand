@@ -21,7 +21,7 @@ function SheetContent({ className, children, ...props }) {
       <DialogPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          'fixed inset-x-0 bottom-0 z-50 flex max-h-[85vh] flex-col overflow-y-auto rounded-t-xl border-t border-border bg-background p-5 shadow-lg',
+          'fixed inset-x-0 bottom-0 z-50 flex max-h-[85vh] flex-col overflow-y-auto rounded-t-xl border-t border-border bg-popover p-5 text-popover-foreground shadow-lg inset-shadow-[0_1px_0_0_var(--edge-highlight)]',
           'md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[26rem] md:max-w-[90vw] md:rounded-none md:border-l md:border-t-0',
           className
         )}
