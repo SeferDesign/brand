@@ -79,6 +79,7 @@
   --border: #e6e6ea;
   --divider: rgb(0 0 0 / 8%);
   --window-edge: rgb(0 0 0 / 16%);
+  --edge-highlight: rgb(255 255 255 / 0%);
   --input: #e0e0e5;
   --ring: #9a9ca4;
   --sidebar: #f3f3f5;
@@ -141,6 +142,7 @@
     --border: #2c2d32;
     --divider: rgb(255 255 255 / 7%);
     --window-edge: rgb(255 255 255 / 18%);
+    --edge-highlight: rgb(255 255 255 / 0%);
     --input: #34353a;
     --ring: #6b6d75;
     --sidebar: #0c0d0e;
@@ -202,6 +204,7 @@
   --border: #2c2d32;
   --divider: rgb(255 255 255 / 7%);
   --window-edge: rgb(255 255 255 / 18%);
+  --edge-highlight: rgb(255 255 255 / 0%);
   --input: #34353a;
   --ring: #6b6d75;
   --sidebar: #0c0d0e;

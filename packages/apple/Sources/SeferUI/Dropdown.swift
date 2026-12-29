@@ -109,9 +109,11 @@ private struct DropdownAnchor: NSViewRepresentable {
             AnyView(
                 content
                     .brandTheme(theme)
-                    .background(theme.raised)
+                    .background { DropdownSurface(theme: theme) }
                     .clipShape(RoundedRectangle(cornerRadius: DropdownShape.panelRadius, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: DropdownShape.panelRadius, style: .continuous).strokeBorder(theme.divider, lineWidth: 1))
+                    .litEdge(radius: DropdownShape.panelRadius)
+                    .brandTheme(theme)
                     // The panel is a little bigger than the list so the shadow has room, and the list sits in the middle of it.
                     .padding(12)
             )
@@ -183,5 +185,12 @@ final class DropdownPanel: NSPanel {
         }
         return false
     }
+}
+/// A menu's ground: the popover's color in the dark, so it stands off the page; the raised grey in the light, where popover is the page's white.
+private struct DropdownSurface: View {
+    var theme: BrandTheme
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View { scheme == .dark ? theme.popover : theme.raised }
 }
 #endif

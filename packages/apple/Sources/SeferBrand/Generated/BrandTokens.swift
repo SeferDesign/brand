@@ -96,6 +96,8 @@ public struct BrandTheme: Sendable, Equatable {
     public let divider: Color
     /// The edge of a floating window: firmer than a divider.
     public let windowEdge: Color
+    /// The light top edge of a raised or floating surface: clear unless an app lights it.
+    public let edgeHighlight: Color
     /// The border of a field.
     public let input: Color
     /// The focus ring.
@@ -119,7 +121,7 @@ public struct BrandTheme: Sendable, Equatable {
     /// The window around an inset page: its toolbar and sidebar.
     public let chrome: Color
 
-    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, diffAddedWord: Color, diffRemovedWord: Color, syntaxKeyword: Color, syntaxFunction: Color, syntaxString: Color, border: Color, divider: Color, windowEdge: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color, chrome: Color) {
+    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, diffAddedWord: Color, diffRemovedWord: Color, syntaxKeyword: Color, syntaxFunction: Color, syntaxString: Color, border: Color, divider: Color, windowEdge: Color, edgeHighlight: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color, chrome: Color) {
         self.name = name
         self.background = background
         self.foreground = foreground
@@ -166,6 +168,7 @@ public struct BrandTheme: Sendable, Equatable {
         self.border = border
         self.divider = divider
         self.windowEdge = windowEdge
+        self.edgeHighlight = edgeHighlight
         self.input = input
         self.ring = ring
         self.sidebar = sidebar
@@ -231,6 +234,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -292,6 +296,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x283432)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0.1)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x303D3B)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x090F0E)),
@@ -353,6 +358,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -414,6 +420,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -475,6 +482,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -536,6 +544,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -597,6 +606,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -658,6 +668,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -719,6 +730,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -780,6 +792,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -841,6 +854,7 @@ extension BrandTheme {
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C2D32)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
+        edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x34353A)),
         ring: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
         sidebar: Color(light: Tone(0xF3F3F5), dark: Tone(0x0C0D0E)),
@@ -960,6 +974,8 @@ public enum Brand {
     public static var divider: Color { theme.divider }
     /// The edge of a floating window: firmer than a divider.
     public static var windowEdge: Color { theme.windowEdge }
+    /// The light top edge of a raised or floating surface: clear unless an app lights it.
+    public static var edgeHighlight: Color { theme.edgeHighlight }
     /// The border of a field.
     public static var input: Color { theme.input }
     /// The focus ring.

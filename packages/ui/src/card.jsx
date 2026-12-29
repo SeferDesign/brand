@@ -1,7 +1,7 @@
 import { cn } from './cn.js'
 
 function Card({ className, ...props }) {
-  return <div data-slot="card" className={cn('rounded-lg border bg-background text-foreground shadow-sm', className)} {...props} />
+  return <div data-slot="card" className={cn('rounded-lg border bg-card text-card-foreground shadow-sm inset-shadow-[0_1px_0_0_var(--edge-highlight)]', className)} {...props} />
 }
 
 function CardHeader({ className, ...props }) {

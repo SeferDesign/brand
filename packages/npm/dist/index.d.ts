@@ -94,6 +94,8 @@ export interface Colors {
   "divider": string
   /** The edge of a floating window: firmer than a divider. */
   "window-edge": string
+  /** The light top edge of a raised or floating surface: clear unless an app lights it. */
+  "edge-highlight": string
   /** The border of a field. */
   "input": string
   /** The focus ring. */

@@ -93,7 +93,7 @@ export function CommandPalette({
       <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-[2px] data-[state=closed]:animate-out data-[state=open]:animate-in" />
-          <DialogPrimitive.Content data-slot="command-palette" className="fixed left-1/2 top-[12vh] z-[60] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-2xl outline-none">
+          <DialogPrimitive.Content data-slot="command-palette" className="fixed left-1/2 top-[12vh] z-[60] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-2xl inset-shadow-[0_1px_0_0_var(--edge-highlight)] outline-none">
             <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>
             <DialogPrimitive.Description className="sr-only">{description}</DialogPrimitive.Description>
             <CommandPrimitive label={title} shouldFilter={false} loop className="flex w-full flex-col overflow-hidden">

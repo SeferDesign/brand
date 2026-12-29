@@ -50,6 +50,7 @@
   --color-border: var(--border);
   --color-divider: var(--divider);
   --color-window-edge: var(--window-edge);
+  --color-edge-highlight: var(--edge-highlight);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);

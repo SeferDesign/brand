@@ -410,6 +410,15 @@
       "description": "The edge of a floating window: firmer than a divider."
     },
     {
+      "name": "--color-edge-highlight",
+      "type": "color",
+      "value": "rgb(255 255 255 / 0%)",
+      "themes": {
+        "dark": "rgb(255 255 255 / 10%)"
+      },
+      "description": "The light top edge of a raised or floating surface: clear unless an app lights it."
+    },
+    {
       "name": "--color-input",
       "type": "color",
       "value": "#e0e0e5",
