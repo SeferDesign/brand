@@ -22,7 +22,7 @@ private func hex(_ color: Color, dark: Bool) -> String {
 
 @Test func baseUsesInkAsPrimary() {
     #expect(hex(BrandTheme.base.primary, dark: false) == "#1b1c1f")
-    #expect(hex(BrandTheme.base.primary, dark: true) == "#edeef0")
+    #expect(hex(BrandTheme.base.primary, dark: true) == "#e2e4e8")
 }
 
 @Test func anAppKeepsTheBaseForWhatItDoesNotChange() {

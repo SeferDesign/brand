@@ -1,6 +1,6 @@
 # Dark mode test on pm (BRA-6)
 
-Nine suggestions from <https://x.com/the_luckforest/status/2137458402729009357>, tried on pm's Mac app. Kept: 1, 2, 4, 5 and 8. The colors are pm's (`apps.pm.theme`, dark only). The lighter surfaces are in the shared controls of every app; the lit edge (`edge-highlight`) is on for pm only.
+Nine suggestions from <https://x.com/the_luckforest/status/2137458402729009357>, tried on pm's Mac app. Kept: 1, 2, 4, 5 and 8. The slate neutrals and softer white are the base roles, so every app has them, as are the lighter surfaces in the shared controls. The softer accent and status colors and the lit edge (`edge-highlight`) are pm's only (`apps.pm.theme`). All are dark only.
 
 | # | Suggestion | What was tried | Where it would go |
 |---|---|---|---|
