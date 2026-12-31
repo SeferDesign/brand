@@ -115,11 +115,11 @@
     {
       "name": "--color-subtle-foreground",
       "type": "color",
-      "value": "#9a9ca4",
+      "value": "#6c6e76",
       "themes": {
-        "dark": "#6b6d75"
+        "dark": "#8a8d96"
       },
-      "description": "Tertiary text and placeholder marks: not for anything that must be read."
+      "description": "Tertiary text and marks: a time, a label, a section of the sidebar. Still readable (4.5:1)."
     },
     {
       "name": "--color-accent",
@@ -286,9 +286,9 @@
     {
       "name": "--color-status-done",
       "type": "color",
-      "value": "#9a9ca4",
+      "value": "#6c6e76",
       "themes": {
-        "dark": "#6b6d75"
+        "dark": "#8a8d96"
       },
       "description": "A client or project that is done or archived: a quiet mark, as subtle-foreground. Always beside its label."
     },

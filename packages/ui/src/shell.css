@@ -310,6 +310,61 @@
   }
 }
 
+/* One column under `data-calm`: everything on the page stops at `--page-width` and is centred, the heading with it, so a wide window does
+   not pull a row's title and its date apart. `data-wide` on a child (a calendar) lets it fill the sheet. The heading has a hairline under it,
+   the sheet's width. */
+@layer components {
+  [data-calm] {
+    overflow-x: clip;
+  }
+
+  [data-calm] > :not([data-wide]) {
+    width: 100%;
+    max-width: var(--page-width);
+    /* Where the column starts, so a child narrower than it (a form) still lines up with the heading. */
+    margin-inline: max(0px, (100% - var(--page-width)) / 2) auto;
+  }
+
+  [data-calm] .page-heading {
+    position: relative;
+    padding-bottom: 0.75rem;
+  }
+
+  [data-calm] .page-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 200vw;
+    height: 1px;
+    translate: -50% 0;
+    background: var(--divider);
+    pointer-events: none;
+  }
+
+  /* A row's text starts where the heading's does: its fill reaches out past the column instead. */
+  @media (width >= 48rem) {
+    [data-calm] .task-group,
+    [data-calm] .task-list:not(.task-group .task-list) {
+      margin-inline: calc(-1 * var(--row-inset));
+    }
+
+    /* One that is a child of the page stays in the column, that much wider. */
+    [data-calm] > .task-group,
+    [data-calm] > .task-list {
+      width: calc(100% + 2 * var(--row-inset));
+      max-width: calc(var(--page-width) + 2 * var(--row-inset));
+      margin-inline: calc(max(0px, (100% - var(--page-width)) / 2) - var(--row-inset)) auto;
+    }
+  }
+
+  /* One section heading: small, quiet, its action at the far end. */
+  [data-calm] .section-heading h2,
+  [data-calm] .task-group-head h2 {
+    @apply text-[0.78125rem] font-semibold text-muted-foreground;
+  }
+}
+
 /* The page heading under `data-calm`: one toolbar row, with a small title, a control centred between the ends (`PageHeading`'s `centre`)
    and actions that are words and icons. */
 @layer components {

@@ -30,7 +30,7 @@ public struct BrandTheme: Sendable, Equatable {
     public let muted: Color
     /// Secondary text.
     public let mutedForeground: Color
-    /// Tertiary text and placeholder marks: not for anything that must be read.
+    /// Tertiary text and marks: a time, a label, a section of the sidebar. Still readable (4.5:1).
     public let subtleForeground: Color
     /// A hovered or focused row (a neutral, not the accent color).
     public let accent: Color
@@ -201,7 +201,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xE8E8EC), dark: Tone(0x262A31)),
@@ -220,7 +220,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -263,7 +263,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xE1F0EE), dark: Tone(0x14312E)),
@@ -282,7 +282,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x8DBFA2)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xD3B36C)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -325,7 +325,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xE7EEF3), dark: Tone(0x212930)),
@@ -344,7 +344,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -387,7 +387,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xF7E8E5), dark: Tone(0x322523)),
@@ -406,7 +406,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -449,7 +449,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xE9EEE9), dark: Tone(0x222A23)),
@@ -468,7 +468,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -511,7 +511,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xEFEBF7), dark: Tone(0x292731)),
@@ -530,7 +530,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -573,7 +573,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xE4F5EA), dark: Tone(0x13301E)),
@@ -592,7 +592,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -635,7 +635,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xFAE8E9), dark: Tone(0x3A1D1F)),
@@ -654,7 +654,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -697,7 +697,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xF7E6EE), dark: Tone(0x3A1C2B)),
@@ -716,7 +716,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -759,7 +759,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xE9EBF7), dark: Tone(0x24273A)),
@@ -778,7 +778,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -821,7 +821,7 @@ extension BrandTheme {
         secondaryForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         muted: Color(light: Tone(0xF3F3F5), dark: Tone(0x1A1D22)),
         mutedForeground: Color(light: Tone(0x62646C), dark: Tone(0x9EA3AD)),
-        subtleForeground: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        subtleForeground: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         accent: Color(light: Tone(0xF0F0F3), dark: Tone(0x262A31)),
         accentForeground: Color(light: Tone(0x1B1C1F), dark: Tone(0xE2E4E8)),
         accentSoft: Color(light: Tone(0xF4ECE4), dark: Tone(0x33281F)),
@@ -840,7 +840,7 @@ extension BrandTheme {
         inProgress: Color(light: Tone(0xD98E1F), dark: Tone(0xF0AE42)),
         statusActive: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
         statusPaused: Color(light: Tone(0x956300), dark: Tone(0xE0B04A)),
-        statusDone: Color(light: Tone(0x9A9CA4), dark: Tone(0x6B6D75)),
+        statusDone: Color(light: Tone(0x6C6E76), dark: Tone(0x8A8D96)),
         chart1: Color(light: Tone(0xD18B58), dark: Tone(0xDBA071)),
         chart2: Color(light: Tone(0x419F95), dark: Tone(0x6DBBB0)),
         chart3: Color(light: Tone(0x547FA8), dark: Tone(0x7DA3CB)),
@@ -908,7 +908,7 @@ public enum Brand {
     public static var muted: Color { theme.muted }
     /// Secondary text.
     public static var mutedForeground: Color { theme.mutedForeground }
-    /// Tertiary text and placeholder marks: not for anything that must be read.
+    /// Tertiary text and marks: a time, a label, a section of the sidebar. Still readable (4.5:1).
     public static var subtleForeground: Color { theme.subtleForeground }
     /// A hovered or focused row (a neutral, not the accent color).
     public static var accent: Color { theme.accent }
@@ -1097,6 +1097,8 @@ public enum BrandLayout {
     public static let sheetInset: CGFloat = pointerOrTouch(8, 8)
     public static let toolbarHeight: CGFloat = pointerOrTouch(52, 52)
     public static let navWidth: CGFloat = pointerOrTouch(216, 216)
+    public static let pageWidth: CGFloat = pointerOrTouch(920, 920)
+    public static let formWidth: CGFloat = pointerOrTouch(640, 640)
     /// A card, a panel, a dialog.
     public static let radius: CGFloat = 10
     /// Something set in a card: a well, a thumbnail, a search field.

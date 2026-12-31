@@ -10,7 +10,7 @@ export {
 } from './dropdown-menu.jsx'
 export { ContextMenu } from './context-menu.jsx'
 export { Hairline, Chip, GroupStrip, FilterBar, PageHeading } from './layout.jsx'
-export { ContentSheet, ListSection, ListRow, MetaText, Properties, Property } from './content.jsx'
+export { ContentSheet, ListSection, FieldRow, ListRow, MetaText, Properties, Property } from './content.jsx'
 export { Facts, Fact } from './facts.jsx'
 export { ActivityList, ActivityItem } from './activity.jsx'
 export { Composer } from './composer.jsx'

@@ -38,8 +38,8 @@ private func hex(_ color: Color, dark: Bool) -> String {
 @Test func statusColorsAreTheTokens() {
     #expect(hex(BrandTheme.pm.status("active"), dark: false) == "#2f7a55")
     #expect(hex(BrandTheme.pm.status("Paused"), dark: true) == "#d3b36c")
-    #expect(hex(BrandTheme.pm.status("done"), dark: false) == "#9a9ca4")
-    #expect(hex(BrandTheme.pm.status("archived"), dark: true) == "#6b6d75")
+    #expect(hex(BrandTheme.pm.status("done"), dark: false) == "#6c6e76")
+    #expect(hex(BrandTheme.pm.status("archived"), dark: true) == "#8a8d96")
     Brand.use(.pm)
     #expect(Brand.status("active") == BrandTheme.pm.statusActive)
     Brand.use(.base)

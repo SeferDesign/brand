@@ -28,7 +28,7 @@ export interface Colors {
   "muted": string
   /** Secondary text. */
   "muted-foreground": string
-  /** Tertiary text and placeholder marks: not for anything that must be read. */
+  /** Tertiary text and marks: a time, a label, a section of the sidebar. Still readable (4.5:1). */
   "subtle-foreground": string
   /** A hovered or focused row (a neutral, not the accent color). */
   "accent": string

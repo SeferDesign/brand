@@ -20,6 +20,7 @@ const TEXT = [
   ['primary-foreground', 'primary'], ['secondary-foreground', 'secondary'], ['accent-foreground', 'accent'],
   ['muted-foreground', 'background'], ['muted-foreground', 'muted'],
   ['foreground', 'chrome'], ['muted-foreground', 'chrome'],
+  ['subtle-foreground', 'background'], ['subtle-foreground', 'chrome'], ['subtle-foreground', 'sidebar'], ['subtle-foreground', 'card'],
   ['sidebar-foreground', 'sidebar'], ['sidebar-primary-foreground', 'sidebar-primary'], ['sidebar-accent-foreground', 'sidebar-accent'],
   ['success', 'success-soft'], ['warning', 'warning-soft'], ['info', 'info-soft'], ['danger', 'danger-soft'],
   ['danger', 'background'], ['success', 'background'], ['info', 'background'],

@@ -18,12 +18,12 @@ export function ContentSheet({ toolbar, className, children, ...props }) {
   )
 }
 
-/** A heading with its rows under it, no card. `detail` sits beside the title, quieter; `accessory` is at the far end. */
-export function ListSection({ title, detail, accessory, className, children, ...props }) {
+/** A heading with its rows under it, no card. `detail` sits beside the title, quieter; `accessory` is at the far end; `danger` is for what is late. */
+export function ListSection({ title, detail, accessory, danger = false, className, children, ...props }) {
   return (
     <section data-slot="list-section" className={cn('min-w-0', className)} {...props}>
       <div className="flex items-center gap-2 px-(--row-inset) pb-1">
-        <h2 className="flex items-baseline gap-2 text-[0.8125rem] font-semibold">
+        <h2 className={cn('flex items-baseline gap-2 text-[0.78125rem] font-semibold', danger ? 'text-danger' : 'text-muted-foreground')}>
           {title}
           {detail ? <span className="text-xs font-normal text-muted-foreground">{detail}</span> : null}
         </h2>
@@ -57,6 +57,20 @@ export function MetaText({ icon, danger = false, className, children, ...props }
       {icon ? <span aria-hidden="true" className="inline-flex shrink-0">{icon}</span> : null}
       {children}
     </span>
+  )
+}
+
+/**
+ * One field of a form as a line: its name, its control, a hairline under them. No box around it. Stack them in a column no wider than
+ * `--form-width`. The row is a `<label>`, so the name names the control; pass `as="div"` for more than one control.
+ */
+export function FieldRow({ as: Tag = 'label', label, className, children, ...props }) {
+  return (
+    <Tag data-slot="field-row" className={cn('flex min-h-10 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-divider py-1 text-sm', className)} {...props}>
+      <span className="w-28 shrink-0 text-muted-foreground">{label}</span>
+      {/* The hairline is the field's edge: its control draws none until it has the focus. */}
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 [&_button[aria-haspopup]:not(:focus-visible)]:border-transparent [&_button[aria-haspopup]]:shadow-none [&_input:not(:focus-visible)]:border-transparent [&_input]:shadow-none">{children}</span>
+    </Tag>
   )
 }
 

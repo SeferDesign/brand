@@ -30,6 +30,8 @@
   --sheet-inset: 8px;
   --toolbar-height: 52px;
   --nav-width: 216px;
+  --page-width: 920px;
+  --form-width: 640px;
 }
 
 :root {
@@ -46,7 +48,7 @@
   --secondary-foreground: #1b1c1f;
   --muted: #f3f3f5;
   --muted-foreground: #62646c;
-  --subtle-foreground: #9a9ca4;
+  --subtle-foreground: #6c6e76;
   --accent: #f0f0f3;
   --accent-foreground: #1b1c1f;
   --accent-soft: #e8e8ec;
@@ -65,7 +67,7 @@
   --in-progress: #d98e1f;
   --status-active: #2f7a55;
   --status-paused: #956300;
-  --status-done: #9a9ca4;
+  --status-done: #6c6e76;
   --chart-1: #d18b58;
   --chart-2: #419f95;
   --chart-3: #547fa8;
@@ -109,7 +111,7 @@
     --secondary-foreground: #e2e4e8;
     --muted: #1a1d22;
     --muted-foreground: #9ea3ad;
-    --subtle-foreground: #6b6d75;
+    --subtle-foreground: #8a8d96;
     --accent: #262a31;
     --accent-foreground: #e2e4e8;
     --accent-soft: #262a31;
@@ -128,7 +130,7 @@
     --in-progress: #f0ae42;
     --status-active: #7fc79d;
     --status-paused: #e0b04a;
-    --status-done: #6b6d75;
+    --status-done: #8a8d96;
     --chart-1: #dba071;
     --chart-2: #6dbbb0;
     --chart-3: #7da3cb;
@@ -171,7 +173,7 @@
   --secondary-foreground: #e2e4e8;
   --muted: #1a1d22;
   --muted-foreground: #9ea3ad;
-  --subtle-foreground: #6b6d75;
+  --subtle-foreground: #8a8d96;
   --accent: #262a31;
   --accent-foreground: #e2e4e8;
   --accent-soft: #262a31;
@@ -190,7 +192,7 @@
   --in-progress: #f0ae42;
   --status-active: #7fc79d;
   --status-paused: #e0b04a;
-  --status-done: #6b6d75;
+  --status-done: #8a8d96;
   --chart-1: #dba071;
   --chart-2: #6dbbb0;
   --chart-3: #7da3cb;
@@ -230,6 +232,8 @@
     --sheet-inset: 8px;
     --toolbar-height: 52px;
     --nav-width: 216px;
+    --page-width: 920px;
+    --form-width: 640px;
   }
 }
 

@@ -22,7 +22,9 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | Hairline, capsule Chip, GroupStrip, FilterBar | same names | same names |
 | A group of rows as a card, heading at the top | `task-group`, `task-group-head`, `task-group-body` (shell CSS) | `groupCard`; in a lazy list `groupCardHeader`, `groupCardBody`, `GroupCardStart`, `GroupCardEnd` |
 | The page as an inset sheet (guidelines/calm.md) | `ContentSheet` (`toolbar`) | `ContentSheet`; the toolbar is the system's |
-| A section without a card, and its rows | `ListSection`, `ListRow` | `lineRow` (the heading is the app's) |
+| A section without a card, and its rows | `ListSection`, `ListRow` | `SectionHeading`, `lineRow` |
+| A form's line: name, control, hairline | `FieldRow` | `FieldRow` |
+| The page's centred column | shell CSS under `data-calm` | `pageColumn()`, `scrollColumn()` |
 | The Mac's page header in place of a toolbar, and its window buttons | (web headers are the page's) | `PageHeader` (`compactBelow`), `WordButton`, `HeaderIcon`, `HeaderBackButton`, `HeaderMenu`, `HeaderChoice`, `headerRow()`, `WindowButtons` |
 | A Mac window's sidebar beside its page, folding away | `Sidebar` does this itself | `SidebarSplit`, `SidebarRail`, `SidebarRailButton`, `SidebarRailGap` |
 | A page about one thing: work at the left, facts at the right | | `DetailColumns`, with `Property` |

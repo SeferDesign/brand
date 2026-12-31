@@ -22,6 +22,18 @@ A quieter layout than design.md's. **pm uses it now; the other apps keep design.
 - A row is `layout.compact-row-height` (36 with a pointer, 48 with a finger), one line, and grows rather than cuts off. Selection and hover are an inset rounded fill (`lineRow`; `ListRow`).
 - What a row says beside its title is plain quiet text (`MetaText`), not a chip. Show only what tells rows apart. Red is for what is late.
 
+## Column
+
+- A page stops at `layout.page-width` and centres in the sheet, its header with it; a form stops at `layout.form-width`. A calendar or a board may fill the sheet. On the web this is `data-calm` itself (`data-wide` on a child opts out); on Apple `scrollColumn()` or `pageColumn()`, and `PageHeader` keeps to it by itself (a form's screen says `brandHeaderWidth`).
+- The header has a hairline under it, the sheet's width. A page does not draw its own.
+- A row's text starts where the title does; its hover and selection fill reaches past the column.
+
+## Headings and forms
+
+- One section heading: small, quiet, semibold, with its action at the far end (`SectionHeading`; `ListSection` on the web). Red only for what is late. No icons, chevrons or rules.
+- A short form is lines, not boxes: a name, its control, a hairline (`FieldRow`).
+- What a list's rows say sits in the same places on every list of the same thing: a person learns one row, not one per page.
+
 ## Detail
 
 - Facts about a record are label and value pairs (`Properties`) in an inspector or side column, not chips under the title.

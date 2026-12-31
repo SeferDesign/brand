@@ -8,11 +8,17 @@ public struct Facts<Content: View>: View {
     @ViewBuilder var content: Content
     @Environment(\.brandTheme) private var theme
 
-    public init(@ViewBuilder content: () -> Content) { self.content = content() }
+    var topRule: Bool
+
+    /// `topRule` false for figures straight under a page's header, whose hairline is already there.
+    public init(topRule: Bool = true, @ViewBuilder content: () -> Content) {
+        self.topRule = topRule
+        self.content = content()
+    }
 
     public var body: some View {
         VStack(spacing: 0) {
-            theme.divider.frame(height: 1)
+            if topRule { theme.divider.frame(height: 1) }
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 40) { content }
                 VStack(alignment: .leading, spacing: 16) { content }
