@@ -86,7 +86,7 @@
 
   /* A form: one column, two from 40 rem; a field is a label, its control and a line of help or an error under it. */
   .record-form {
-    @apply grid w-full max-w-3xl grid-cols-1 items-start gap-6 sm:grid-cols-2;
+    @apply grid w-full max-w-(--form-width) grid-cols-1 items-start gap-6 sm:grid-cols-2;
   }
 
   .form-field {
@@ -290,6 +290,11 @@
     max-width: var(--page-width);
     /* Where the column starts, so a child narrower than it (a form) still lines up with the heading. */
     margin-inline: max(0px, (100% - var(--page-width)) / 2) auto;
+  }
+
+  /* A form stops sooner, and starts where the column does. */
+  [data-slot='page'] > .record-form:not([data-wide]) {
+    max-width: var(--form-width);
   }
 
   [data-slot='page'] .page-heading {
