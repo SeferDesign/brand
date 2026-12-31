@@ -178,11 +178,20 @@
     {
       "name": "--color-destructive",
       "type": "color",
-      "value": "#d14b3b",
+      "value": "#c2412d",
       "themes": {
         "dark": "#f08a78"
       },
       "description": "Delete and other irreversible actions."
+    },
+    {
+      "name": "--color-destructive-foreground",
+      "type": "color",
+      "value": "#ffffff",
+      "themes": {
+        "dark": "#24100c"
+      },
+      "description": "Text and icons on a destructive or danger fill."
     },
     {
       "name": "--color-danger",

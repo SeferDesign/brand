@@ -2,7 +2,7 @@ import SwiftUI
 import SeferBrand
 
 // The calm look's one column (guidelines/calm.md), its section heading and a form's line. The web package (`@seferdesign/ui`) has the same:
-// the column is the shell's `data-calm`, then `ListSection` and `FieldRow`.
+// the column is `ContentSheet`'s, then `ListSection` and `FieldRow`.
 
 extension View {
     /// Stops at the page's column and centres in the room there is. `inset` is what the rows inside keep from their own edges, so their text

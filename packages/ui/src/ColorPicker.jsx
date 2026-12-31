@@ -13,7 +13,8 @@ import { Input } from './input.jsx';
 export default function ColorPicker({ value, onChange, id, fallback = null, 'aria-label': ariaLabel = 'Color' }) {
   const current = normalizeHex(value);
   const [draft, setDraft] = useState(value || '');
-  useEffect(() => setDraft(value || ''), [value]);
+  // What is being typed stays while it means the same color: `#3a7` is a color on the way to `#3a7bd5`.
+  useEffect(() => setDraft((typed) => (value && normalizeHex(typed) === normalizeHex(value) ? typed : value || '')), [value]);
   const custom = current && !palette.some((color) => color.value === current);
 
   function type(text) {

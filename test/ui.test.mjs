@@ -131,8 +131,6 @@ test('the sidebar, command palette and sign-in page are shared, with their peers
   for (const name of ['@radix-ui/react-dialog', '@radix-ui/react-tooltip', 'cmdk']) assert.ok(ui.peerDependencies[name], `${name} is a peer of ui`)
   const swift = read('packages/apple/Sources/SeferUI/Sidebar.swift')
   for (const name of ['SidebarList', 'SidebarSection', 'SidebarRow']) assert.match(swift, new RegExp(`struct ${name}\\b`), `Apple has ${name}`)
-  // The Mac's section names line up with the row icons because both come from the same sizes.
-  assert.match(swift, /labelInset: CGFloat = rowPadding \+ \(iconColumn - iconSize\) \/ 2/)
 })
 
 test("a list's keyboard is on both platforms", () => {

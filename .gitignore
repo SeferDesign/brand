@@ -6,3 +6,6 @@ node_modules/
 # copied in when the npm package is packed (scripts/pack-assets.mjs)
 packages/npm/guidelines/
 packages/npm/images/
+
+# written by `npm run gallery`
+gallery/

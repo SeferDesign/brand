@@ -23,8 +23,8 @@ const HELP = `Usage:
   brand lucide <icons.txt> --out <catalog folder> [--lucide-version <x.y.z>] [--source <dir>]
       Builds the Lucide asset catalog an Apple app draws with Lucide("<name>"): one image set "lucide-<name>" per icon in the list.
       <icons.txt> is the app's own list: Lucide names separated by spaces or lines, "#" for a comment. "plus-bold" is "plus" with a stroke
-      of 3, "search-medium" 2.5, "heart-filled" filled in. --out is the catalog's folder (PM/Assets.xcassets/Lucide); image sets that
-      are not in the list are removed from it. The icons come from lucide-static ${tokens.icons.staticVersion} (npm pack), or from --source,
+      of 3, "search-medium" 2.5, "heart-filled" filled in. --out is the catalog's folder (PM/Assets.xcassets/Lucide); its "lucide-" image
+      sets that are not in the list are removed from it. The icons come from lucide-static ${tokens.icons.staticVersion} (npm pack), or from --source,
       a folder of Lucide SVGs or an unpacked lucide-static.
   brand accent <app> --out <Assets.xcassets>
       Writes <Assets.xcassets>/AccentColor.colorset from the app's theme (its "primary", light and dark): what the Mac takes its system
@@ -87,7 +87,7 @@ function lucide(positionals, o) {
   const wanted = new Set(Object.keys(files).map((f) => f.split('/')[0]))
   if (existsSync(out)) {
     for (const entry of readdirSync(out, { withFileTypes: true })) {
-      if (entry.isDirectory() && entry.name.endsWith('.imageset') && !wanted.has(entry.name)) { rmSync(join(out, entry.name), { recursive: true }); removed++ }
+      if (entry.isDirectory() && entry.name.startsWith('lucide-') && entry.name.endsWith('.imageset') && !wanted.has(entry.name)) { rmSync(join(out, entry.name), { recursive: true }); removed++ }
     }
   }
   console.log(`${names.length} icons in ${o.out} (${wrote} files written, ${removed} icons removed)`)

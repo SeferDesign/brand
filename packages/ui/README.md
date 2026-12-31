@@ -4,26 +4,7 @@ The controls every Sefer Design Co. web app builds the same way ([guidelines/int
 
 React, Radix and lucide-react are **peer dependencies of this package only**: `@seferdesign/brand` stays tokens, CSS, JS and guidelines with no React. The Apple twin is the `SeferUI` product of the Swift package (`packages/apple`); the names match.
 
-| Here | Apple | What |
-| --- | --- | --- |
-| `ColorPicker` | `ColorField` | Swatches, none, any color and a hex field. Never a bare text box for a color. |
-| `RichSelect` | `RichMenuPicker` | A select whose options carry a mark and a second line; `searchable` and `multiple` for a long list and for several at once; `compactValue` shrinks it to its icon in a row of filters. |
-| `SourceLogo`, `ColorDot`, `Avatar` | `SourceLogo`, `RichMenuPicker.Mark` | The marks: a source's logo, a color dot, a person's picture. |
-| `DropdownMenu…`, `DropdownMenuGroups` | `MenuGroups`, `MenuGroup` | Menu parts; the grouped wrapper skips empty groups and never doubles a divider. |
-| `ContextMenu` | `.contextMenu` | A row's right-click menu (also the Menu key), with the same groups. |
-| `FilterMenu` | `FilterMenu` | A filter bar's filters behind one button; each shows once it is set. |
-| `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | `Hairline`, `Chip`, `GroupStrip`, `FilterBar` | Layout. |
-| `ContentSheet`, `ListSection`, `ListRow`, `MetaText`, `Properties`, `Property` | the same, with `lineRow` for `ListRow` and no `ListSection` | The calm layout ([guidelines/calm.md](../../guidelines/calm.md)): an inset page, sections without cards, quiet row text, label and value pairs. |
-| `ProgressBar` | `ProgressBar` | A thin bar of what is done or used, with an optional marker for where it should be by now. |
-| `Dialog…`, `Sheet…` | none | A dialog and a side sheet. Web only: SwiftUI has its own. |
-| `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` | Arrival motion. |
-| `Button`, `Badge`, `Alert`, `Card`, `Empty`, `Table`, `Tabs`, `Textarea`, `Kbd`, `Skeleton`, `Spinner`, `Toaster`, `PageHeading` | none | The basic components every app uses: shadcn-style, in the brand's roles, one set for all apps. Web only: SwiftUI has `Button`, `GroupBox`, `Table`, `TabView`, `ProgressView` and the rest natively, drawn by `BrandTheme`; `PageHeading` is an Apple screen's navigation title. |
-| `Sidebar…`, `SidebarSection` | `SidebarList`, `SidebarSection`, `SidebarRow` | The sidebar: named sections of pages, a drawer on a narrow screen. |
-| `CommandPalette`, `CommandPaletteTrigger` | none | ⌘K search and commands, opened from the sidebar. Web only: an Apple launcher is the app's own. |
-| `LoginForm` | none | The sign-in page. Web only. |
-| `ThemeSwitch` | none | Light, Dark or System, with a Light and a Dark preview. Web only: the cookie and `data-theme` are the web's, and an Apple app keeps its own appearance setting. |
-| `shell.css`: `page-heading`, `section-heading`, `record-form`, `task-list`... | none | The page shell's classes. Web only: SwiftUI has no class names; the roles and sizes behind them are `BrandTheme` and `BrandLayout`. |
-| `@seferdesign/ui/eslint` | none | The shared jsx-a11y lint block. Web only. |
+[docs/controls.md](../../docs/controls.md) lists every control beside its Apple twin.
 
 ## Use it
 

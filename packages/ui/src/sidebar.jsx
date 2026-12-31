@@ -122,8 +122,10 @@ function Sidebar({ side = 'left', collapsible = 'offcanvas', variant, className,
       <div
         data-slot="sidebar-container"
         className={cn(
-          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex',
+          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width,visibility] duration-200 ease-linear md:flex',
           side === 'left' ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]' : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',
+          // Slid away, nothing in it can be tabbed to (the rail, at its edge, stays).
+          'group-data-[collapsible=offcanvas]:invisible',
           'group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l',
           variant === 'chrome' && 'border-0!',
           className,
@@ -169,7 +171,7 @@ function SidebarRail({ className, ...props }) {
       tabIndex={-1}
       title="Toggle sidebar"
       onClick={toggleSidebar}
-      className={cn('absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 hover:after:bg-sidebar-border md:flex', className)}
+      className={cn('absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 hover:after:bg-sidebar-border group-data-[collapsible=offcanvas]:visible md:flex', className)}
       {...props}
     />
   );

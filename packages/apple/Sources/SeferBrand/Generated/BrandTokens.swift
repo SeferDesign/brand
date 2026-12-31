@@ -46,6 +46,8 @@ public struct BrandTheme: Sendable, Equatable {
     public let selected: Color
     /// Delete and other irreversible actions.
     public let destructive: Color
+    /// Text and icons on a destructive or danger fill.
+    public let destructiveForeground: Color
     /// Something that needs you or is late.
     public let danger: Color
     /// Background for danger.
@@ -121,7 +123,7 @@ public struct BrandTheme: Sendable, Equatable {
     /// The window around an inset page: its toolbar and sidebar.
     public let chrome: Color
 
-    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, diffAddedWord: Color, diffRemovedWord: Color, syntaxKeyword: Color, syntaxFunction: Color, syntaxString: Color, border: Color, divider: Color, windowEdge: Color, edgeHighlight: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color, chrome: Color) {
+    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, destructiveForeground: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, diffAddedWord: Color, diffRemovedWord: Color, syntaxKeyword: Color, syntaxFunction: Color, syntaxString: Color, border: Color, divider: Color, windowEdge: Color, edgeHighlight: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color, chrome: Color) {
         self.name = name
         self.background = background
         self.foreground = foreground
@@ -143,6 +145,7 @@ public struct BrandTheme: Sendable, Equatable {
         self.hover = hover
         self.selected = selected
         self.destructive = destructive
+        self.destructiveForeground = destructiveForeground
         self.danger = danger
         self.dangerSoft = dangerSoft
         self.success = success
@@ -208,7 +211,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -270,7 +274,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xE2998D)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xE2998D)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xE2998D)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x8DBFA2)),
@@ -332,7 +337,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -394,7 +400,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -456,7 +463,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -518,7 +526,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -580,7 +589,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -642,7 +652,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -704,7 +715,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -766,7 +778,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -828,7 +841,8 @@ extension BrandTheme {
         raised: Color(light: Tone(0xF6F6F8), dark: Tone(0x1A1D22)),
         hover: Color(light: Tone(0x000000, alpha: 0.045), dark: Tone(0xFFFFFF, alpha: 0.05)),
         selected: Color(light: Tone(0x000000, alpha: 0.075), dark: Tone(0xFFFFFF, alpha: 0.09)),
-        destructive: Color(light: Tone(0xD14B3B), dark: Tone(0xF08A78)),
+        destructive: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
+        destructiveForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0x24100C)),
         danger: Color(light: Tone(0xC2412D), dark: Tone(0xF08A78)),
         dangerSoft: Color(light: Tone(0xFCEEEB), dark: Tone(0x3A2420)),
         success: Color(light: Tone(0x2F7A55), dark: Tone(0x7FC79D)),
@@ -924,6 +938,8 @@ public enum Brand {
     public static var selected: Color { theme.selected }
     /// Delete and other irreversible actions.
     public static var destructive: Color { theme.destructive }
+    /// Text and icons on a destructive or danger fill.
+    public static var destructiveForeground: Color { theme.destructiveForeground }
     /// Something that needs you or is late.
     public static var danger: Color { theme.danger }
     /// Background for danger.

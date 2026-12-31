@@ -16,7 +16,7 @@ Never edit the brand repo during a sync: if a project needs a value the tokens l
 ## 1. See where things stand
 
 1. `git -C <brand> fetch --tags`, then `node <brand>/scripts/sync-projects.mjs` (it only reports; add `--only <project>` for one). Show the user the result as a short table: project, client, current version or "not adopted", literals still in the code, and any warning.
-2. There must be a release. If the report says "No release yet", stop: release first (`npm run release -- <patch|minor|major>`, then `git push origin main vX.Y.Z`, which is the user's to run or to approve). Never tag or publish on your own.
+2. There must be a release. If the report says "No release yet", stop: release first (`npm run release`, then the `git push` it prints, which is the user's to run or to approve). Never tag or publish on your own.
 3. Decide the set: the projects the user named, else the one you started in, else every project that is behind or not adopted. A project marked `inactive` in `projects.json` is synced only when the user names it. Say which, and why any are left out. A project whose app has no theme in `tokens.json` ("no theme for …") cannot be adopted yet: its accent has to be added to the tokens and released first. That is a decision about the app's color, so ask the user which color rather than reading one out of the app.
 4. A project's **first adoption** is a bigger change than an update (its own theme file and literals give way to the package). Do the first one on its own, show the user the PR, and start the rest only after they have seen it.
 

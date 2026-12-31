@@ -35,13 +35,22 @@
 }
 
 @layer components {
-  /* A page's heading: its title on the left, what you can do on the right (stacked under 40 rem). */
+  /* A page's heading: one toolbar row, its title on the left, a control centred between the ends (`PageHeading`'s `centre`) and what you can
+     do on the right, as words and icons. */
   .page-heading {
-    @apply flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between;
+    @apply flex min-h-9 flex-row flex-wrap items-center justify-between gap-x-3 gap-y-2;
+  }
+
+  .page-heading:has(> .heading-centre) {
+    @apply lg:grid lg:grid-cols-[1fr_auto_1fr];
   }
 
   .page-heading h1 {
-    @apply text-[1.75rem] font-semibold leading-tight tracking-tight;
+    @apply text-[1.0625rem] font-semibold leading-tight tracking-tight max-sm:text-2xl;
+  }
+
+  .page-heading h1 > span {
+    @apply ml-3 text-sm font-normal;
   }
 
   .page-description {
@@ -49,7 +58,15 @@
   }
 
   .heading-actions {
-    @apply flex shrink-0 flex-wrap items-center gap-2;
+    @apply flex shrink-0 flex-wrap items-center gap-1 sm:justify-self-end;
+  }
+
+  .heading-actions [data-slot='button'] {
+    @apply h-8! min-w-8! border-0! bg-transparent! px-2! text-sm! font-normal! text-muted-foreground! shadow-none!;
+  }
+
+  .heading-actions [data-slot='button']:hover {
+    @apply bg-hover! text-foreground!;
   }
 
   /* A section's heading, one step down. */
@@ -57,8 +74,10 @@
     @apply flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between;
   }
 
-  .section-heading h2 {
-    @apply text-sm font-medium;
+  /* One section heading: small, quiet, its action at the far end. */
+  .section-heading h2,
+  .task-group-head h2 {
+    @apply text-[0.78125rem] font-semibold leading-5 text-muted-foreground;
   }
 
   .section-note {
@@ -100,45 +119,46 @@
     @apply h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50;
   }
 
-  /* A list of task-style rows: what it is on the left, where it came from and what you can do with it on the right. */
+  /* A list of task-style rows: what it is on the left, where it came from and what you can do with it on the right. No card and no rules. */
   .task-list {
-    @apply divide-y divide-border overflow-hidden rounded-sm border border-border bg-card;
+    @apply overflow-hidden;
   }
 
-  /* A group of rows as one card: its heading is a strip at the top of it (`task-group-head`), its list the rest (`task-group-body`). */
+  /* A group of rows: its heading (`task-group-head`), then its list (`task-group-body`). */
   .task-group {
-    @apply min-w-0 overflow-hidden rounded-sm border border-border bg-card;
+    @apply min-w-0 overflow-hidden;
   }
 
   .task-group-head {
-    @apply flex min-h-(--header-height) flex-wrap items-center gap-2 bg-muted/60 px-(--row-inset) py-1;
+    @apply flex min-h-7 flex-wrap items-center gap-2 px-(--row-inset);
   }
 
   .task-group-body {
-    @apply grid min-w-0 border-t border-border;
-  }
-
-  .task-group-body .task-list {
-    @apply rounded-none border-0;
+    @apply grid min-w-0;
   }
 
   .task-row {
-    --row-bg: var(--card);
-    @apply relative flex min-w-0 flex-col gap-2 px-(--row-inset) py-2.5 sm:min-h-(--row-height) sm:flex-row sm:items-center sm:gap-4;
+    --row-bg: var(--background);
+    @apply relative mx-(--sheet-inset) flex min-h-(--compact-row-height) min-w-0 flex-col gap-2 rounded-md px-[calc(var(--row-inset)-var(--sheet-inset))] py-1 sm:flex-row sm:items-center sm:gap-4;
   }
 
   .task-row:hover {
-    --row-bg: color-mix(in srgb, var(--accent) 70%, var(--card));
+    --row-bg: var(--hover);
     background-color: var(--row-bg);
   }
 
   .task-title {
-    @apply min-w-0 text-sm font-medium leading-snug;
+    @apply min-w-0 text-sm font-normal leading-snug;
     overflow-wrap: anywhere;
   }
 
   .task-meta {
-    @apply mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground md:mt-0;
+    @apply mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground md:mt-0;
+  }
+
+  /* What a row says about itself is quiet text, not chips. */
+  .task-meta :is([data-slot='chip'], [data-slot='badge']) {
+    @apply h-auto border-0! bg-transparent! p-0! text-xs! font-normal shadow-none!;
   }
 
   .task-actions {
@@ -166,6 +186,7 @@
     overflow: hidden;
     pointer-events: none;
     opacity: 0;
+    min-height: 0;
     padding-block: 0;
     border-bottom-width: 0 !important;
     transition: height 240ms ease, opacity 160ms ease, padding 240ms ease;
@@ -173,7 +194,7 @@
 
   /* The row the keyboard is on (`useListKeys`). */
   .task-row:focus-visible {
-    --row-bg: color-mix(in srgb, var(--accent) 70%, var(--card));
+    --row-bg: var(--hover);
     background-color: var(--row-bg);
     @apply outline-2 -outline-offset-2 outline-ring;
   }
@@ -189,148 +210,94 @@
   }
 }
 
-/* The calm look (guidelines/calm.md) for the shared page classes, under `data-calm` (put it on the page's ContentSheet). The same classes
-   draw as before without it, so an app moves when it is ready. SeferUI's `.calmLook()` is the twin. */
-@layer components {
-  [data-calm] .page-heading h1 {
-    @apply text-2xl;
-  }
-
-  [data-calm] .task-list,
-  [data-calm] .task-group {
-    @apply rounded-none border-0 bg-transparent;
-  }
-
-  [data-calm] .task-list {
-    @apply divide-y-0;
-  }
-
-  [data-calm] .task-group-head {
-    @apply min-h-7 bg-transparent py-0;
-  }
-
-  [data-calm] .task-group-body {
-    @apply border-t-0;
-  }
-
-  [data-calm] .task-group-body > * + *,
-  [data-calm] .task-group-body .task-list + button {
-    border-top-width: 0;
-  }
-
-  [data-calm] .task-row {
-    --row-bg: var(--background);
-    @apply mx-(--sheet-inset) min-h-(--compact-row-height) rounded-md py-1 px-[calc(var(--row-inset)-var(--sheet-inset))];
-  }
-
-  [data-calm] .task-row:hover,
-  [data-calm] .task-row:focus-visible {
-    --row-bg: var(--hover);
-    background-color: var(--row-bg);
-  }
-
-  [data-calm] .task-title {
-    @apply font-normal;
-  }
-
-  /* What a row says about itself is quiet text, not chips. */
-  [data-calm] .task-meta :is([data-slot='chip'], [data-slot='badge']) {
-    @apply h-auto border-0! bg-transparent! p-0! text-xs! font-normal shadow-none!;
-  }
-
-  [data-calm] .task-meta {
-    @apply gap-x-3;
-  }
-}
-
-/* Tables and cards under `data-calm`: a table is rows without rules, each the compact height with the rounded fill under the pointer; a card
+/* Tables and cards on the page (a `ContentSheet`): a table is rows without rules, each the compact height with the rounded fill under the pointer; a card
    is a section, its contents in line with the page's. The controls carry their own utility classes, so these say `!`. */
 @layer components {
-  [data-calm] [data-slot='table'] {
+  [data-slot='page'] [data-slot='table'] {
     border-collapse: separate;
     border-spacing: 0;
   }
 
-  [data-calm] [data-slot='table'] tr {
+  [data-slot='page'] [data-slot='table'] tr {
     @apply border-0! bg-transparent!;
   }
 
-  [data-calm] [data-slot='table-head'] {
+  [data-slot='page'] [data-slot='table-head'] {
     @apply h-8! text-xs font-normal!;
   }
 
-  [data-calm] [data-slot='table-cell'] {
+  [data-slot='page'] [data-slot='table-cell'] {
     @apply h-(--compact-row-height) py-1!;
   }
 
-  [data-calm] [data-slot='table-body'] tr:hover > td {
+  [data-slot='page'] [data-slot='table-body'] tr:hover > td {
     background-color: var(--hover);
   }
 
-  [data-calm] [data-slot='table-body'] tr[data-state='selected'] > td {
+  [data-slot='page'] [data-slot='table-body'] tr[data-state='selected'] > td {
     background-color: var(--selected);
   }
 
-  [data-calm] [data-slot='table-body'] td:first-child {
+  [data-slot='page'] [data-slot='table-body'] td:first-child {
     @apply rounded-l-md;
   }
 
-  [data-calm] [data-slot='table-body'] td:last-child {
+  [data-slot='page'] [data-slot='table-body'] td:last-child {
     @apply rounded-r-md;
   }
 
-  [data-calm] [data-slot='table-footer'] {
+  [data-slot='page'] [data-slot='table-footer'] {
     @apply bg-transparent!;
   }
 
-  [data-calm] [data-slot='table-footer'] td {
+  [data-slot='page'] [data-slot='table-footer'] td {
     border-top: 1px solid var(--divider);
   }
 
-  [data-calm] [data-slot='card']:not([data-panel]) {
+  [data-slot='page'] [data-slot='card']:not([data-panel]) {
     @apply rounded-none! border-0! bg-transparent! shadow-none!;
   }
 
-  [data-calm] [data-slot='card']:not([data-panel]) > :is([data-slot='card-header'], [data-slot='card-content'], [data-slot='card-footer']) {
+  [data-slot='page'] [data-slot='card']:not([data-panel]) > :is([data-slot='card-header'], [data-slot='card-content'], [data-slot='card-footer']) {
     @apply px-0!;
   }
 
-  [data-calm] [data-slot='card-title'] {
+  [data-slot='page'] [data-slot='card-title'] {
     @apply text-[0.8125rem]!;
   }
 
   /* A stat's figure keeps its size. */
-  [data-calm] [data-slot='card-title'].tabular-nums {
+  [data-slot='page'] [data-slot='card-title'].tabular-nums {
     @apply text-2xl!;
   }
 
   /* A summary that has to stand apart from the rows around it (a dashboard's figures, what needs attention) keeps a surface. */
-  [data-calm] [data-slot='card'][data-panel] {
+  [data-slot='page'] [data-slot='card'][data-panel] {
     @apply rounded-lg! border! border-border! bg-raised! shadow-none!;
   }
 }
 
-/* One column under `data-calm`: everything on the page stops at `--page-width` and is centred, the heading with it, so a wide window does
-   not pull a row's title and its date apart. `data-wide` on a child (a calendar) lets it fill the sheet. The heading has a hairline under it,
-   the sheet's width. */
+/* One column: everything on the page stops at `--page-width` and is centred, the heading with it, so a wide window does not pull a row's
+   title and its date apart. `data-wide` on a child (a calendar) lets it fill the sheet. The heading has a hairline under it, the sheet's
+   width. */
 @layer components {
-  [data-calm] {
+  [data-slot='page'] {
     overflow-x: clip;
   }
 
-  [data-calm] > :not([data-wide]) {
+  [data-slot='page'] > :not([data-wide]) {
     width: 100%;
     max-width: var(--page-width);
     /* Where the column starts, so a child narrower than it (a form) still lines up with the heading. */
     margin-inline: max(0px, (100% - var(--page-width)) / 2) auto;
   }
 
-  [data-calm] .page-heading {
+  [data-slot='page'] .page-heading {
     position: relative;
     padding-bottom: 0.75rem;
   }
 
-  [data-calm] .page-heading::after {
+  [data-slot='page'] .page-heading::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -344,74 +311,36 @@
 
   /* A row's text starts where the heading's does: its fill reaches out past the column instead. */
   @media (width >= 48rem) {
-    [data-calm] .task-group,
-    [data-calm] .task-list:not(.task-group .task-list) {
+    [data-slot='page'] .task-group,
+    [data-slot='page'] .task-list:not(.task-group .task-list) {
       margin-inline: calc(-1 * var(--row-inset));
     }
 
     /* One that is a child of the page stays in the column, that much wider. */
-    [data-calm] > .task-group,
-    [data-calm] > .task-list {
+    [data-slot='page'] > .task-group,
+    [data-slot='page'] > .task-list {
       width: calc(100% + 2 * var(--row-inset));
       max-width: calc(var(--page-width) + 2 * var(--row-inset));
       margin-inline: calc(max(0px, (100% - var(--page-width)) / 2) - var(--row-inset)) auto;
     }
   }
-
-  /* One section heading: small, quiet, its action at the far end. */
-  [data-calm] .section-heading h2,
-  [data-calm] .task-group-head h2 {
-    @apply text-[0.78125rem] font-semibold text-muted-foreground;
-  }
 }
 
-/* The page heading under `data-calm`: one toolbar row, with a small title, a control centred between the ends (`PageHeading`'s `centre`)
-   and actions that are words and icons. */
+/* A `FilterBar`: its buttons and selects are words and icons, its search a filled field with no edge. */
 @layer components {
-  [data-calm] .page-heading {
-    @apply min-h-9 flex-row flex-wrap items-center justify-between gap-y-2;
-  }
-
-  [data-calm] .page-heading h1 {
-    @apply text-[1.0625rem] max-sm:text-2xl;
-  }
-
-  [data-calm] .page-heading h1 > span {
-    @apply ml-3 text-sm font-normal;
-  }
-
-  [data-calm] .page-heading:has(> .heading-centre) {
-    @apply lg:grid lg:grid-cols-[1fr_auto_1fr];
-  }
-
-  [data-calm] .heading-actions {
-    @apply gap-1 sm:justify-self-end;
-  }
-
-  [data-calm] .heading-actions [data-slot='button'] {
-    @apply h-8! min-w-8! border-0! bg-transparent! px-2! text-sm! font-normal! text-muted-foreground! shadow-none!;
-  }
-
-  [data-calm] .heading-actions [data-slot='button']:hover {
-    @apply bg-hover! text-foreground!;
-  }
-}
-
-/* A `FilterBar` under `data-calm`: its buttons and selects are words and icons, its search a filled field with no edge. */
-@layer components {
-  [data-calm] [data-slot='filter-bar'] button {
+  [data-slot='filter-bar'] button {
     @apply border-0! bg-transparent! text-muted-foreground! shadow-none!;
   }
 
-  [data-calm] [data-slot='filter-bar'] :is([data-slot='button'], [role='combobox'], [aria-haspopup]) {
+  [data-slot='filter-bar'] :is([data-slot='button'], [role='combobox'], [aria-haspopup]) {
     @apply h-8! px-2!;
   }
 
-  [data-calm] [data-slot='filter-bar'] button:hover {
+  [data-slot='filter-bar'] button:hover {
     @apply bg-hover! text-foreground!;
   }
 
-  [data-calm] [data-slot='filter-bar'] input:not([type='hidden']) {
+  [data-slot='filter-bar'] input:not([type='hidden']) {
     @apply h-8 border-0 bg-muted shadow-none;
   }
 }

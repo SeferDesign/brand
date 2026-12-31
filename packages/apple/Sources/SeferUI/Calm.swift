@@ -1,11 +1,10 @@
 import SwiftUI
 import SeferBrand
 
-// The switch for the calm look (guidelines/calm.md). An app that has moved sets it once on its wide layout; the sidebar and group cards
-// then draw the new way. Apps that have not are unchanged.
+// The calm look (guidelines/calm.md) is the only one now. `brandCalm` and `calmLook()` stay so apps that set or read them still build.
 
 extension EnvironmentValues {
-    @Entry public var brandCalm = false
+    @Entry public var brandCalm = true
 }
 
 extension View {

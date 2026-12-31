@@ -19,7 +19,6 @@ public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
     var compactBelow: CGFloat
     var besideWindowButtons: Bool
     @State private var width: CGFloat = .infinity
-    @Environment(\.brandCalm) private var calm
     @Environment(\.brandHeaderWidth) private var headerWidth
     @ViewBuilder var leading: Leading
     @ViewBuilder var centre: Centre
@@ -52,8 +51,8 @@ public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         // Clear of the window's buttons where they lie over the sheet's corner.
-        // In the calm look the row stops at the page's column, so its title and controls line up with the rows under it.
-        .frame(maxWidth: calm ? headerWidth : .infinity)
+        // The row stops at the page's column, so its title and controls line up with the rows under it.
+        .frame(maxWidth: headerWidth)
         .padding(.leading, beside ? 80 : 24).padding(.trailing, 24)
         .frame(maxWidth: .infinity)
         .frame(height: PageHeaderMetrics.height)
@@ -61,7 +60,7 @@ public struct PageHeader<Leading: View, Centre: View, Trailing: View>: View {
         // much room over it as under, unless the buttons are beside it: then it is in line with them.
         .padding(.top, beside ? 0 : BrandLayout.sheetInset).padding(.bottom, beside ? BrandLayout.sheetInset : 0)
         .background { Color.clear.contentShape(Rectangle()).gesture(WindowDragGesture()).allowsWindowActivationEvents(true) }
-        .overlay(alignment: .bottom) { if calm { Hairline() } }
+        .overlay(alignment: .bottom) { Hairline() }
         .preference(key: HasPageHeader.self, value: true)
     }
 }

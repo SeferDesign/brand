@@ -55,7 +55,8 @@
   --raised: #f6f6f8;
   --hover: rgb(0 0 0 / 4.5%);
   --selected: rgb(0 0 0 / 7.5%);
-  --destructive: #d14b3b;
+  --destructive: #c2412d;
+  --destructive-foreground: #ffffff;
   --danger: #c2412d;
   --danger-soft: #fceeeb;
   --success: #2f7a55;
@@ -119,6 +120,7 @@
     --hover: rgb(255 255 255 / 5%);
     --selected: rgb(255 255 255 / 9%);
     --destructive: #f08a78;
+    --destructive-foreground: #24100c;
     --danger: #f08a78;
     --danger-soft: #3a2420;
     --success: #7fc79d;
@@ -181,6 +183,7 @@
   --hover: rgb(255 255 255 / 5%);
   --selected: rgb(255 255 255 / 9%);
   --destructive: #f08a78;
+  --destructive-foreground: #24100c;
   --danger: #f08a78;
   --danger-soft: #3a2420;
   --success: #7fc79d;

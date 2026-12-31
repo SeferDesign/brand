@@ -143,7 +143,7 @@ export function CommandPaletteTrigger({ label = 'Search…', className }) {
     <button type="button" data-slot="command-palette-trigger" onClick={palette.openPalette} aria-label={palette.title} title={compact ? palette.title : undefined} aria-keyshortcuts="Meta+K Control+K"
       className={cn(compact
         ? 'flex size-8 shrink-0 items-center justify-center rounded-md text-sidebar-foreground outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring'
-        : 'flex h-10 w-full min-w-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-left text-sm text-muted-foreground shadow-sm outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring', className)}>
+        : 'flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-left text-sm text-muted-foreground shadow-sm outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring', className)}>
       <Search className="size-4 shrink-0" aria-hidden="true" />
       {compact ? null : (
         <>

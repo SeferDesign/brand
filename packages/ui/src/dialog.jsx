@@ -36,18 +36,20 @@ function useDragHandle(contentRef) {
     onPointerUp() { start.current = null; },
     onPointerCancel() { start.current = null; }
   };
-  return { offset, handle };
+  const reset = () => setOffset({ x: 0, y: 0 });
+  return { offset, handle, reset };
 }
 
 /** The centred panel over a dimmed page, with a Close button. `draggable` adds the strip that moves it. Give it a `DialogTitle`. */
-function DialogContent({ className, children, draggable = false, style, ...props }) {
+function DialogContent({ className, children, draggable = false, style, onOpenAutoFocus, ...props }) {
   const contentRef = useRef(null);
-  const { offset, handle } = useDragHandle(contentRef);
+  const { offset, handle, reset } = useDragHandle(contentRef);
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50" />
       <DialogPrimitive.Content
         ref={contentRef}
+        onOpenAutoFocus={(event) => { reset(); onOpenAutoFocus?.(event); }}
         data-slot="dialog-content"
         className={cn('fixed left-1/2 top-1/2 z-50 grid max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 gap-4 overflow-auto rounded-lg border border-border bg-popover p-6 text-popover-foreground shadow-lg inset-shadow-[0_1px_0_0_var(--edge-highlight)]', className)}
         style={draggable && (offset.x || offset.y) ? { ...style, transform: `translate(${offset.x}px, ${offset.y}px)` } : style}

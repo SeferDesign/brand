@@ -1,6 +1,6 @@
 import { cn } from './cn.js'
 
-// The calm look (guidelines/calm.md): the page as an inset sheet in the window's chrome, sections without cards, one quiet line per row.
+// The layout (guidelines/calm.md): the page as an inset sheet in the window's chrome, sections without cards, one quiet line per row.
 // SeferUI (Apple) has the same: ContentSheet, ListSection, lineRow (`ListRow` here), MetaText, Properties, Property.
 
 /**
@@ -12,7 +12,7 @@ export function ContentSheet({ toolbar, className, children, ...props }) {
     <div data-slot="content-sheet" className="flex min-h-0 min-w-0 flex-1 flex-col bg-background md:bg-chrome md:p-(--sheet-inset)">
       <div className="flex min-h-0 flex-1 flex-col overflow-clip bg-background md:rounded-(--radius-sheet) md:border md:border-divider">
         {toolbar ? <div className="flex min-h-(--toolbar-height) shrink-0 flex-wrap items-center justify-between gap-2 px-(--row-inset)">{toolbar}</div> : null}
-        <div className={cn('flex min-h-0 flex-1 flex-col', toolbar && 'md:overflow-auto', className)} {...props}>{children}</div>
+        <div data-slot="page" className={cn('flex min-h-0 flex-1 flex-col', toolbar && 'md:overflow-auto', className)} {...props}>{children}</div>
       </div>
     </div>
   )

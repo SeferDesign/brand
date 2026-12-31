@@ -44,6 +44,8 @@ export interface Colors {
   "selected": string
   /** Delete and other irreversible actions. */
   "destructive": string
+  /** Text and icons on a destructive or danger fill. */
+  "destructive-foreground": string
   /** Something that needs you or is late. */
   "danger": string
   /** Background for danger. */

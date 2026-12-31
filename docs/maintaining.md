@@ -9,11 +9,13 @@ Edit `tokens/tokens.json` (or a guideline), then `npm run build`. That rewrites 
 | Command | What it does |
 | --- | --- |
 | `npm run check` | Fails if the generated files are out of date (CI runs it too) |
-| `npm test` | Also checks every theme's contrast and the packaging of both npm packages |
+| `npm test` | Every theme's contrast, the packaging of both npm packages and a render of every React control. Run `npm ci` first |
+| `npm run gallery` | Writes `gallery/index.html`: every React control on one page, light and dark |
+| `BRAND_SNAPSHOTS=<folder> swift test --filter snapshots` | PNGs of the SeferUI controls, light and dark, drawn off screen (icons are blank) |
 | `swift test` | The Swift package. CI does not run it, so run it before merging a Swift change |
 | `swift build --target SeferBrand -Xswiftc -application-extension` | That `SeferBrand` still links into a widget or share extension |
 
-The npm package copies the guidelines, logos and icons in when it is packed. `packages/ui/` and `packages/apple/Sources/SeferUI/` are written by hand (nothing to build): a new token role and the control that uses it are one pull request.
+The npm package copies the guidelines, logos and icons in when it is packed. `packages/ui/` and `packages/apple/Sources/SeferUI/` are written by hand (nothing to build): a new token role and the control that uses it are one pull request. A new control also goes in `test/gallery.jsx` (the test says so) and in `SnapshotTests.swift`.
 
 ## Releasing
 

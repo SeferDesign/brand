@@ -24,6 +24,7 @@ const TEXT = [
   ['sidebar-foreground', 'sidebar'], ['sidebar-primary-foreground', 'sidebar-primary'], ['sidebar-accent-foreground', 'sidebar-accent'],
   ['success', 'success-soft'], ['warning', 'warning-soft'], ['info', 'info-soft'], ['danger', 'danger-soft'],
   ['danger', 'background'], ['success', 'background'], ['info', 'background'],
+  ['destructive-foreground', 'destructive'], ['destructive-foreground', 'danger'],
 ]
 
 for (const name of themeNames) {
