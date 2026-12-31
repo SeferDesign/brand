@@ -72,7 +72,7 @@ private struct DropdownAnchor: NSViewRepresentable {
             let host = NSHostingView(rootView: Self.framed(content, theme: theme))
             host.sizingOptions = [.intrinsicContentSize]
             let size = host.fittingSize
-            let panel = DropdownPanel(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
+            let panel = DropdownPanel(size: size)
             panel.contentView = host
             panel.backgroundColor = .clear
             panel.isOpaque = false
@@ -154,6 +154,9 @@ private struct DropdownAnchor: NSViewRepresentable {
             guard let panel else { return }
             self.panel = nil
             if Self.open === self { Self.open = nil }
+            // With the keyboard still here (a row was chosen, or Esc), hand it back to the window it dropped from. In an app that is not the
+            // active one, macOS would otherwise leave it with the app in front.
+            if panel.isKeyWindow { panel.parent?.makeKey() }
             panel.parent?.removeChildWindow(panel)
             panel.orderOut(nil)
         }
@@ -172,6 +175,13 @@ private extension NSView {
 /// A borderless window that can take the keyboard (for its search field) and closes on Esc.
 final class DropdownPanel: NSPanel {
     var onEscape: () -> Void = {}
+
+    /// Non-activating, so it takes the keyboard even when its app is not the one in front: a list dropped from a floating panel over
+    /// another app (New task, opened by a global shortcut) would otherwise leave typing with that app. It has to be set as the window is made.
+    convenience init(size: NSSize) {
+        self.init(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+    }
+
     override var canBecomeKey: Bool { true }
     override func cancelOperation(_ sender: Any?) { onEscape() }
 
