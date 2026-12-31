@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(macOS)
+import AppKit
+#endif
 import Testing
 @testable import SeferUI
 
@@ -33,3 +36,12 @@ import Testing
     #expect(ListSelection.moved(9, in: ids, by: 1) == 1)
     #expect(ListSelection.moved(1, in: [Int](), by: 1) == nil)
 }
+
+#if os(macOS)
+/// Typing in a dropdown opened over another app must reach it (DIS-8).
+@Test @MainActor func aDropdownTakesTheKeyboardWithoutActivatingItsApp() {
+    let panel = DropdownPanel(size: NSSize(width: 100, height: 100))
+    #expect(panel.styleMask.contains(.nonactivatingPanel))
+    #expect(panel.canBecomeKey)
+}
+#endif
