@@ -153,8 +153,8 @@ export const tokens = {
         "touch": 216
       },
       "pageWidth": {
-        "pointer": 920,
-        "touch": 920
+        "pointer": 1120,
+        "touch": 1120
       },
       "formWidth": {
         "pointer": 640,
