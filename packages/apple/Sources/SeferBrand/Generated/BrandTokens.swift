@@ -1113,7 +1113,7 @@ public enum BrandLayout {
     public static let sheetInset: CGFloat = pointerOrTouch(8, 8)
     public static let toolbarHeight: CGFloat = pointerOrTouch(52, 52)
     public static let navWidth: CGFloat = pointerOrTouch(216, 216)
-    public static let pageWidth: CGFloat = pointerOrTouch(1120, 1120)
+    public static let pageWidth: CGFloat = pointerOrTouch(1300, 1300)
     public static let formWidth: CGFloat = pointerOrTouch(640, 640)
     /// A card, a panel, a dialog.
     public static let radius: CGFloat = 10
