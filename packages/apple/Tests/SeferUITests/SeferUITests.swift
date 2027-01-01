@@ -45,3 +45,9 @@ import Testing
     #expect(panel.canBecomeKey)
 }
 #endif
+
+@Test @MainActor func anAvatarWithoutAPictureShowsTheStartOfTheName() {
+    #expect(Avatar.shown(" sam", nil) == "S")
+    #expect(Avatar.shown("Alex Reed", "al") == "AL")
+    #expect(Avatar.shown("", nil) == "")
+}

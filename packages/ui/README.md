@@ -9,7 +9,7 @@ React, Radix and lucide-react are **peer dependencies of this package only**: `@
 ## Use it
 
 ```sh
-npm install @seferdesign/ui @seferdesign/brand react react-dom lucide-react @radix-ui/react-dropdown-menu @radix-ui/react-popover @radix-ui/react-slot @radix-ui/react-tabs @radix-ui/react-dialog @radix-ui/react-tooltip cmdk sonner
+npm install @seferdesign/ui @seferdesign/brand react react-dom lucide-react @radix-ui/react-dropdown-menu @radix-ui/react-popover @radix-ui/react-slot @radix-ui/react-tabs @radix-ui/react-dialog @radix-ui/react-tooltip @radix-ui/react-alert-dialog react-day-picker date-fns cmdk sonner
 ```
 
 ```css
@@ -54,6 +54,37 @@ import { Button, Card, CardHeader, CardTitle, CardContent, Badge } from "@seferd
 
 <Card><CardHeader><CardTitle>Retainer <Badge variant="success">On track</Badge></CardTitle></CardHeader>
   <CardContent><Button size="sm" variant="outline">Open</Button></CardContent></Card>
+```
+
+### Switches, dates, pages and questions
+
+```jsx
+// Links (pages kept in the address) or buttons; `Link` is the router's.
+<SegmentedControl label="Period" value={period} Link={NextLink} linkProps={{ scroll: false }}
+  options={[{ value: "week", label: "Week", href: "?period=week" }, { value: "month", label: "Month", href: "?period=month" }]} />
+<SegmentedControl label="Billing" value={billing} onValueChange={setBilling} options={[{ value: "", label: "All" }, { value: "billable", label: "Billable" }]} />
+
+<DatePicker label="Due date" value={due} onChange={setDue} min="2026-01-01" />   {/* yyyy-MM-dd in and out; `compact` for a spreadsheet cell */}
+<Calendar mode="single" selected={date} onSelect={setDate} />                     {/* react-day-picker's props */}
+<Popover><PopoverTrigger asChild><Button variant="outline">Open</Button></PopoverTrigger><PopoverContent align="start">…</PopoverContent></Popover>
+
+<Pagination currentPage={page} pageCount={pages} Link={NextLink} linkProps={(page) => ({ href: `?page=${page}` })} />
+<Breadcrumb><BreadcrumbList>
+  <BreadcrumbItem><BreadcrumbLink asChild><NextLink href="/clients">Clients</NextLink></BreadcrumbLink></BreadcrumbItem>
+  <BreadcrumbSeparator />
+  <BreadcrumbItem><BreadcrumbPage>Acme</BreadcrumbPage></BreadcrumbItem>
+</BreadcrumbList></Breadcrumb>
+
+<AlertDialog>
+  <AlertDialogTrigger asChild><Button variant="ghost">Delete</Button></AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader><AlertDialogTitle>Delete client?</AlertDialogTitle><AlertDialogDescription>This cannot be undone.</AlertDialogDescription></AlertDialogHeader>
+    <AlertDialogFooter><AlertDialogCancel asChild><Button variant="outline">Cancel</Button></AlertDialogCancel><AlertDialogAction asChild><Button variant="destructive">Delete</Button></AlertDialogAction></AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+
+<label><Checkbox checked={on} onChange={(event) => setOn(event.target.checked)} /> Billable</label>
+<Avatar src={user.picture} name={user.name} initials="RS" className="size-8 rounded-md" />
 ```
 
 ### Searching and choosing several
@@ -148,7 +179,7 @@ export default [
 ];
 ```
 
-It is jsx-a11y's recommended rules with a label around `Input`, `Textarea`, `RichSelect`, `ColorPicker` (and the app's `controlComponents`) counted as associated (`assert: "either"`, `depth: 4`), and `no-autofocus` off for our own components (`ignoreNonDOM`). `rules` sets or turns off others.
+It is jsx-a11y's recommended rules with a label around `Input`, `Textarea`, `Checkbox`, `DatePicker`, `RichSelect`, `ColorPicker` (and the app's `controlComponents`) counted as associated (`assert: "either"`, `depth: 4`), and `no-autofocus` off for our own components (`ignoreNonDOM`). `rules` sets or turns off others.
 
 `FilterBar` is a plain GET form (the choices live in the address): `<FilterBar action="/tasks" search={{ name: "q" }} active={filtered}>` with `RichSelect`s inside; pass the router's `Link` (`Link={NextLink}`) so Clear is a client navigation.
 

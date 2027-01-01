@@ -17,7 +17,7 @@ const SheetClose = DialogPrimitive.Close;
 function SheetContent({ className, children, ...props }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/30" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim/30" />
       <DialogPrimitive.Content
         data-slot="sheet-content"
         className={cn(

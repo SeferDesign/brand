@@ -25,7 +25,7 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | A section without a card, and its rows | `ListSection`, `ListRow` | `SectionHeading`, `lineRow` |
 | A form's line: name, control, hairline | `FieldRow` | `FieldRow` |
 | The page's centred column | `ContentSheet`'s shell CSS | `pageColumn()`, `scrollColumn()` |
-| The Mac's page header in place of a toolbar, and its window buttons | (web headers are the page's) | `PageHeader` (`compactBelow`), `WordButton`, `HeaderIcon`, `HeaderBackButton`, `HeaderMenu`, `HeaderChoice`, `headerRow()`, `WindowButtons` |
+| The Mac's page header in place of a toolbar, and its window buttons | (web headers are the page's) | `PageHeader` (`compactBelow`), `WordButton` (also on iPhone and iPad), `HeaderIcon`, `HeaderBackButton`, `HeaderMenu`, `HeaderChoice`, `headerRow()`, `WindowButtons` |
 | A Mac window's sidebar beside its page, folding away | `Sidebar` does this itself | `SidebarSplit`, `SidebarRail`, `SidebarRailButton`, `SidebarRailGap` |
 | A page about one thing: work at the left, facts at the right | | `DetailColumns`, with `Property` |
 | A launcher's field, section names and lines; a floating window | `CommandPalette` | `PaletteField`, `PaletteSectionTitle`, `PaletteRow`, `floatingCard` |
@@ -43,9 +43,19 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | Sidebar, with named sections that can fold | `Sidebar…`, `SidebarSection` | `SidebarList`, `SidebarSection`, `SidebarRow`, `SidebarRowLabel` |
 | Search and command palette (⌘K), opened from the sidebar | `CommandPalette`, `CommandPaletteTrigger` | web only |
 | Sign-in page | `LoginForm` | web only |
-| Light / dark / system switch | `ThemeSwitch` | web only |
+| Light / dark / system switch | `ThemeSwitch` | `ThemeSwitch(selection:)`, `ThemeSample` |
+| Checkbox | `Checkbox` | `Checkbox` (off, on, mixed) |
+| A person's picture, or their initials | `Avatar` | `Avatar` |
+| Text field | `Input`, `Textarea` | `Input` (`lines:`) |
+| Nothing to show | `Empty` | `Empty` |
+| Views of one page | `SegmentedControl` | web only |
+| A date from a calendar | `DatePicker`, `Calendar` | web only |
+| A floating panel from a button | `Popover…` | web only |
+| Pages of a long list | `Pagination` | web only |
+| The way back up nested pages | `Breadcrumb…` | web only |
+| Confirming something that cannot be undone | `AlertDialog…` | web only |
 | A raised card, a lit edge | `Card` | `raisedCard`, `litEdge` |
-| Basic components: `Button`, `Badge`, `Alert`, `Card`, `Empty`, `Table`, `Tabs`, `Textarea`, `Kbd`, `Skeleton`, `Spinner`, `Toaster`, `PageHeading` | yes | web only |
+| Basic components: `Button`, `Badge`, `Alert`, `Card`, `Table`, `Tabs`, `Kbd`, `Skeleton`, `Spinner`, `Toaster`, `PageHeading` | yes | web only |
 | Page shell CSS (page and section headings, form fields, a list of task rows) | `@seferdesign/ui/shell` | web only |
 | jsx-a11y lint block | `@seferdesign/ui/eslint` | web only |
 
@@ -106,7 +116,8 @@ The `rail` is what the hidden sidebar leaves behind: the window's buttons stay o
 - **Loading and "Add what I typed":** an Apple screen browses a source's list in a sheet of its own, with the system's search.
 
 - **The basic components:** SwiftUI has its own `Button`, `GroupBox`, `Table`, `TabView` and `ProgressView`, drawn by `BrandTheme`. `PageHeading` is the screen's navigation title.
-- **`ThemeSwitch`:** the cookie and `data-theme` are the web's; an Apple app keeps its own appearance setting.
+- **`SegmentedControl`, `DatePicker`, `Popover`, `AlertDialog`:** SwiftUI has a segmented `Picker`, `DatePicker`, `popover` and `confirmationDialog`.
+- **`Pagination` and `Breadcrumb`:** an Apple list scrolls, and its navigation stack draws the way back.
 - **The shell CSS:** class names, where SwiftUI has `BrandTheme` and `BrandLayout`.
 - **The command palette:** pm's Mac launcher is a floating window with its own global shortcut, tied to pm's tasks and agents; biz has no need for one. A second app that wants a launcher is the time to share it.
 - **`LoginForm`:** an Apple app signs in to a server it is told about, so its screen asks for more than the web page does.
@@ -131,5 +142,6 @@ The icons the Apple controls draw come from the app's own asset catalog, so list
 | `SidebarSection` that folds | `chevron-down`, `chevron-right` |
 | `SidebarSearch` | `search` |
 | `SidebarRail` | `panel-left` |
+| `Checkbox` | `check`, `minus` |
 
 Plus whichever the app passes.

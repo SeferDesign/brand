@@ -46,7 +46,7 @@ function DialogContent({ className, children, draggable = false, style, onOpenAu
   const { offset, handle, reset } = useDragHandle(contentRef);
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim/50" />
       <DialogPrimitive.Content
         ref={contentRef}
         onOpenAutoFocus={(event) => { reset(); onOpenAutoFocus?.(event); }}

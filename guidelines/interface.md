@@ -31,9 +31,12 @@ Controls that every app builds the same way, so a person who knows one knows the
 
 ## Basic components
 
-- **A button, card, alert, badge, table, tabs, empty state, text field or loading mark is the shared one**, never a copy in the app: `Button`, `Card`, `Alert`, `Badge`, `Table`, `Tabs`, `Empty`, `Input` and `Textarea`, `Skeleton` and `Spinner`, `Kbd`, `Toaster` (web, `@seferdesign/ui`). A page opens with `PageHeading`. They are drawn with the roles, so an app's look comes from its theme and never from its own variants.
+- **A button, card, alert, badge, table, tabs, checkbox, avatar, empty state, text field or loading mark is the shared one**, never a copy in the app: `Button`, `Card`, `Alert`, `Badge`, `Table`, `Tabs`, `Empty`, `Input` and `Textarea`, `Skeleton` and `Spinner`, `Kbd`, `Toaster` (web, `@seferdesign/ui`). A page opens with `PageHeading`. They are drawn with the roles, so an app's look comes from its theme and never from its own variants.
 - The set is the same in every app, so a variant an app needs (a new button kind, a new alert tone) is added to the shared component, not to the app. On Apple, SwiftUI's own controls are drawn by `BrandTheme`, and a button gives a little under a press (`pressFeel`).
 - A badge is a capsule (it is the quiet kind of chip, for a state or a count); a button gives a little under a press; an alert is `destructive`, `success`, `info` or `warning`, each in its `-soft` background and its own text role.
+
+- On the web, views of one page are a `SegmentedControl`, a date a `DatePicker`, a long list's pages `Pagination`, nested pages a `Breadcrumb`.
+- Confirm what cannot be undone with `AlertDialog` (web) or `confirmationDialog`. A list of choices is a menu, not a popover.
 
 ## Buttons on Apple
 
@@ -52,7 +55,7 @@ Controls that every app builds the same way, so a person who knows one knows the
 
 ## Appearance
 
-- The web's light, dark or system choice is one `ThemeSwitch` (`<ThemeSwitch app="pm" initial={choice} />`) with a small Light and a Dark preview under it, so the choice can be judged before it is made; it sets `data-theme` and the app's cookie (`themeCookie`, `themeOf`; design.md). It has no Apple twin: the cookie and `data-theme` are the web's, and an Apple app keeps its own appearance setting.
+- The web's light, dark or system choice is one `ThemeSwitch` (`<ThemeSwitch app="pm" initial={choice} />`) with a small Light and a Dark preview under it, so the choice can be judged before it is made; it sets `data-theme` and the app's cookie (`themeCookie`, `themeOf`; design.md). Apple's is `ThemeSwitch(selection:)`; the app applies the choice.
 
 ## Other systems' text
 

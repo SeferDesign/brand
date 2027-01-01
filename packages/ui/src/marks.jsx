@@ -78,8 +78,4 @@ export function ColorDot({ color, className }) {
   return <span aria-hidden="true" className={cn('inline-block size-2.5 shrink-0 rounded-full', !color && 'bg-muted-foreground/40', className)} style={color ? { backgroundColor: color } : undefined} />
 }
 
-/** A round picture of a person, or their first letter where the source gave none. Decorative: the name is beside it. */
-export function Avatar({ src, name = '?', className }) {
-  if (src) return <img src={src} alt="" referrerPolicy="no-referrer" className={cn('size-5 shrink-0 rounded-full bg-muted object-cover', className)} />
-  return <span aria-hidden="true" className={cn('inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-medium uppercase text-muted-foreground', className)}>{name.slice(0, 1)}</span>
-}
+export { Avatar } from './avatar.jsx'

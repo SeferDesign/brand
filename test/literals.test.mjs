@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { spawnSync, execFileSync } from 'node:child_process'
 import { root } from '../scripts/tokens.mjs'
-import { colorLiterals, findLiterals, countLiterals, tally, compareToBaseline, lowerBaseline } from '../packages/npm/bin/literals.mjs'
+import { colorLiterals, findLiterals, countLiterals, tally, compareToBaseline, lowerBaseline, RULES } from '../packages/npm/bin/literals.mjs'
 import { noColorLiterals, brandLiterals, defaultIgnores } from '../packages/npm/eslint.js'
 import stylelint from '../packages/npm/stylelint.js'
 
@@ -50,7 +50,7 @@ test('what only looks like a color is not one: issue numbers, links, ids, entiti
 
 test('a class from Tailwind\'s palette is a literal; a role class is not', () => {
   assert.deepEqual(colorLiterals('className="text-teal-600 dark:hover:bg-red-500/20 border-t-slate-200"'), ['text-teal-600', 'bg-red-500', 'border-t-slate-200'])
-  assert.deepEqual(colorLiterals('bg-primary text-muted-foreground bg-chart-2 text-white from-transparent stroke-2 to-blue'), [])
+  assert.deepEqual(colorLiterals('bg-primary text-muted-foreground bg-chart-2 text-scrim-foreground from-transparent stroke-2 to-blue'), [])
 })
 
 test('a sparkles icon and a middle dot between facts are counted', () => {
@@ -58,7 +58,7 @@ test('a sparkles icon and a middle dot between facts are counted', () => {
     'App/View.swift': 'Lucide("sparkles")\nText("2 projects \u00b7 9 open")\nLucide("wand")\n',
     'app/page.jsx': "import { Sparkles } from 'lucide-react'\nconst a = `${n} \u00b7 ${m}`\n",
   })
-  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 0, 'SF Symbols': 0, 'sparkles icons': 1, 'separator dots': 1 })
+  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 0, 'SF Symbols': 0, 'system fonts': 0, 'sparkles icons': 1, 'separator dots': 1 })
   assert.deepEqual(countLiterals(dir, 'web'), { colors: 0, 'other icon sets': 0, 'sparkles icons': 1, 'separator dots': 1 })
 })
 
@@ -73,7 +73,7 @@ test('a Swift color made from data is not a literal', () => {
       'let f = Color(hex: 0x14312e)',
     ].join('\n') + '\n',
   })
-  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 2, 'SF Symbols': 0, 'sparkles icons': 0, 'separator dots': 0 })
+  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 2, 'SF Symbols': 0, 'system fonts': 0, 'sparkles icons': 0, 'separator dots': 0 })
 })
 
 test('the count finds literals per category, and skips tests, generated code, comments and allowed lines', () => {
@@ -113,7 +113,7 @@ test('Swift: color initializers, hex integers and SF Symbols are literals; Gener
     'AppTests/ViewTests.swift': 'let a = Color(red: 0, green: 0, blue: 0)\n',
     'App/Models/ThemeTests.swift': 'let a = Color(red: 0, green: 0, blue: 0)\n',
   })
-  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 6, 'SF Symbols': 2, 'sparkles icons': 0, 'separator dots': 0 })
+  assert.deepEqual(countLiterals(dir, 'apple'), { colors: 6, 'SF Symbols': 2, 'system fonts': 0, 'sparkles icons': 0, 'separator dots': 0 })
 })
 
 test('a folder that is not a git checkout is an error, not a zero', () => {
@@ -132,7 +132,7 @@ test('the baseline only goes down', () => {
   assert.deepEqual(lowerBaseline({ colors: 1 }, { colors: 3 }), { colors: 1 })
   assert.deepEqual(lowerBaseline({ colors: 7 }, { colors: 3 }), { colors: 3 }, 'never raised')
   assert.deepEqual(lowerBaseline({ colors: 7 }, {}), { colors: 7 }, 'a new category starts at its count')
-  assert.deepEqual(tally([{ category: 'colors' }, { category: 'colors' }], 'apple'), { colors: 2, 'SF Symbols': 0, 'sparkles icons': 0, 'separator dots': 0 })
+  assert.deepEqual(tally([{ category: 'colors' }, { category: 'colors' }], 'apple'), { colors: 2, 'SF Symbols': 0, 'system fonts': 0, 'sparkles icons': 0, 'separator dots': 0 })
 })
 
 test('brand literals fails above the baseline, passes at it, and ratchets it down with --update', () => {
@@ -230,4 +230,19 @@ test('@seferdesign/brand exports and ships the lint files, with no dependency of
   for (const file of ['eslint.js', 'stylelint.js', 'bin']) assert.ok(brand.files.includes(file), `${file} is packed`)
   for (const file of ['eslint.js', 'stylelint.js']) assert.ok(existsSync(join(root, 'packages/npm', file)))
   assert.deepEqual(Object.keys(brand.dependencies ?? {}), [], 'the rule takes ESLint from the app')
+})
+
+test('plain white and black are literals, a font weight named black is not', () => {
+  for (const line of ['.foregroundStyle(.white)', '.shadow(color: .black.opacity(0.2))', 'Color.white', 'layer.backgroundColor = NSColor.black.cgColor', 'on ? .white : theme.foreground'])
+    assert.ok(RULES.apple.counts.colors(line), line)
+  for (const line of ['.fontWeight(.black)', 'Font.system(.body, weight: .black)', 'theme.scrim.opacity(0.4)', 'enum Ink { case black, white }'])
+    assert.ok(!RULES.apple.counts.colors(line), line)
+  assert.deepEqual(colorLiterals('bg-black/50 hover:text-white'), ['bg-black', 'text-white'])
+})
+
+test('a system font at a written size is counted; a computed one and a text style are not', () => {
+  for (const line of ['.font(.system(size: 13))', 'NSFont.systemFont(ofSize: 11, weight: .medium)', '.monospacedSystemFont(ofSize: 12, weight: .regular)'])
+    assert.ok(RULES.apple.counts['system fonts'](line), line)
+  for (const line of ['.font(.system(size: side * 0.5))', '.font(.system(.body))', 'BrandFont.body'])
+    assert.ok(!RULES.apple.counts['system fonts'](line), line)
 })

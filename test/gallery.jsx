@@ -6,13 +6,16 @@ import { Bell, Calendar, Home, Inbox, Settings } from 'lucide-react'
 import * as UI from '../packages/ui/src/index.js'
 
 const {
-  ActivityItem, ActivityList, Alert, AlertDescription, AlertTitle, Avatar, Badge, Button, Card, CardContent, CardDescription, CardFooter,
-  CardHeader, CardTitle, Chip, ColorDot, ColorPicker, CommandPalette, CommandPaletteTrigger, Composer, ContentSheet, ContextMenu, Dialog,
+  ActivityItem, ActivityList, Alert, AlertDescription, AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger, AlertTitle, Avatar, Badge, Breadcrumb,
+  BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Button, Calendar: DayCalendar, Card, CardContent, CardDescription, CardFooter,
+  CardHeader, CardTitle, Checkbox, Chip, ColorDot, ColorPicker, CommandPalette, CommandPaletteTrigger, Composer, ContentSheet, ContextMenu, DatePicker, Dialog,
   DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuGroups,
   DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger,
   DropdownMenuTrigger, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, Fact, Facts, FieldRow, FilterBar,
-  FilterMenu, GroupStrip, Hairline, Input, Kbd, ListRow, ListSection, LoginForm, MetaText, PageHeading, ProgressBar, Properties, Property,
-  RichSelect, Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger, Sidebar, SidebarContent, SidebarFooter,
+  FilterMenu, GroupStrip, Hairline, Input, Kbd, ListRow, ListSection, LoginForm, MetaText, PageHeading, Pagination, Popover, PopoverAnchor, PopoverClose,
+  PopoverContent, PopoverTrigger, ProgressBar, Properties, Property,
+  RichSelect, SegmentedControl, Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger, Sidebar, SidebarContent, SidebarFooter,
   SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
   SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSection, SidebarTrigger, Skeleton,
   SourceLogo, Spinner, Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, Tabs, TabsContent,
@@ -46,6 +49,32 @@ function Fields() {
       <Textarea placeholder="Textarea" />
       <Picker />
       <Composer value={text} onChange={setText} onSubmit={() => {}} label="Comment" modes={[{ value: 'a', label: 'Comment' }, { value: 'b', label: 'Note' }]} />
+    </div>
+  )
+}
+
+function Choosing() {
+  const [date, setDate] = useState('2026-03-14')
+  const [view, setView] = useState('list')
+  const [page, setPage] = useState(5)
+  return (
+    <div className="grid max-w-xl gap-3">
+      <div data-test="segments">
+        <SegmentedControl label="View" value={view} onValueChange={setView} options={[{ value: 'list', label: 'List' }, { value: 'board', label: 'Board' }]} />
+        <SegmentedControl label="Pages" value="today" options={[{ value: 'today', label: 'Today', href: '#today' }]} />
+      </div>
+      <div data-test="date"><DatePicker label="Due date" value={date} onChange={setDate} min="2026-03-10" /><output>{date}</output></div>
+      <DayCalendar mode="single" defaultMonth={new Date(2026, 2, 1)} />
+      <div data-test="pages"><Pagination currentPage={page} pageCount={20} linkProps={(target) => ({ href: '#', onClick: (event) => { event.preventDefault(); setPage(target) } })} /></div>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem><BreadcrumbLink href="#">Clients</BreadcrumbLink></BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem><BreadcrumbPage>Acme</BreadcrumbPage></BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <label><Checkbox defaultChecked /> Billable</label>
+      <div data-test="avatar"><Avatar src="missing.png" name="Sam Lee" initials="SL" /></div>
     </div>
   )
 }
@@ -202,6 +231,22 @@ const overlays = {
   palette: <CommandPalette open groups={[{ heading: 'Views', items: [{ key: 'today', label: 'Today', icon: Home }] }]} />,
   login: <LoginForm brand={<strong>Sefer</strong>} onSubmit={async () => {}} onPasskey={async () => {}} />,
   toast: <Toaster />,
+  popover: (
+    <Popover defaultOpen>
+      <PopoverAnchor />
+      <PopoverTrigger>Open</PopoverTrigger>
+      <PopoverContent>Over the page.<PopoverClose>Done</PopoverClose></PopoverContent>
+    </Popover>
+  ),
+  alert: (
+    <AlertDialog defaultOpen>
+      <AlertDialogTrigger>Delete</AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader><AlertDialogTitle>Delete?</AlertDialogTitle><AlertDialogDescription>This cannot be undone.</AlertDialogDescription></AlertDialogHeader>
+        <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction>Delete</AlertDialogAction></AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ),
 }
 
 function Gallery() {
@@ -213,6 +258,7 @@ function Gallery() {
         {Object.keys(overlays).map((name) => <a key={name} className="underline" href={`?open=${name}`}>{name}</a>)}
       </nav>
       <Fields />
+      <Choosing />
       <Buttons />
       <div data-slot="page"><Lists /></div>
       <Surfaces />

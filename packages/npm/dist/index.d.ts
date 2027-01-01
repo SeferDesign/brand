@@ -94,6 +94,12 @@ export interface Colors {
   "border": string
   /** A hairline that works on any surface (Apple). */
   "divider": string
+  /** A shadow's color, at the view's own opacity. */
+  "shadow": string
+  /** Dims what is behind an overlay or a caption (at the view's own opacity), and backs a photo or video. */
+  "scrim": string
+  /** Text and icons on a scrim, a photo or a video. */
+  "scrim-foreground": string
   /** The edge of a floating window: firmer than a divider. */
   "window-edge": string
   /** The light top edge of a raised or floating surface: clear unless an app lights it. */
@@ -136,6 +142,10 @@ export interface Tokens {
     line: string
     panel: string
     sun: string
+    muted-on-dark: string
+    line-on-dark: string
+    panel-on-dark: string
+    inverse: string
     }
     font: { sans: string }
     type: Record<'display' | 'heading' | 'lead' | 'body' | 'label', TextStyle>

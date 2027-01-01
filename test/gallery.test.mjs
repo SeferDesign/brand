@@ -67,3 +67,63 @@ test('ColorPicker keeps a six-digit color as it is typed', async () => {
   }
   assert.equal(document.querySelector('[data-test="color"] output').textContent, '#c2412d')
 })
+
+function type(window, input, text) {
+  Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, text)
+  input.dispatchEvent(new window.Event('input', { bubbles: true }))
+}
+
+test('DatePicker reads a typed date, refuses one that is none and picks from the calendar', async () => {
+  const { window, document } = await render()
+  const field = document.querySelector('[data-test="date"]')
+  const input = field.querySelector('input')
+  const value = () => field.querySelector('output').textContent
+  assert.equal(input.value, 'March 14th, 2026')
+  type(window, input, '4/2/2026')
+  await wait(5)
+  assert.equal(value(), '2026-04-02')
+  assert.equal(input.value, '4/2/2026', 'what was typed stays as typed')
+  type(window, input, 'soon')
+  await wait(5)
+  assert.equal(value(), '')
+  assert.equal(input.validationMessage, 'Enter a valid date.')
+  type(window, input, '2026-03-14')
+  await wait(5)
+  field.querySelector('button').click()
+  await wait(20)
+  const day = (number) => [...document.querySelectorAll('[data-slot="popover-content"] td button')].find((button) => button.textContent === number)
+  assert.ok(day('9').disabled, 'a day before min cannot be picked')
+  day('20').click()
+  await wait(20)
+  assert.equal(value(), '2026-03-20')
+  assert.equal(input.value, 'March 20th, 2026')
+  assert.equal(document.querySelector('[data-slot="popover-content"]'), null, 'picking closes the calendar')
+})
+
+test('SegmentedControl marks the chosen view, and Pagination moves between pages', async () => {
+  const { document } = await render()
+  const segments = document.querySelector('[data-test="segments"]')
+  const pressed = () => [...segments.querySelectorAll('[aria-pressed="true"]')].map((button) => button.textContent)
+  assert.deepEqual(pressed(), ['List'])
+  assert.equal(segments.querySelector('[aria-current="page"]').textContent, 'Today')
+  segments.querySelectorAll('button')[1].click()
+  await wait(5)
+  assert.deepEqual(pressed(), ['Board'])
+
+  const pages = document.querySelector('[data-test="pages"]')
+  const shown = () => [...pages.querySelectorAll('li')].map((item) => item.textContent)
+  assert.deepEqual(shown(), ['Previous', '1', 'More pages', '4', '5', '6', 'More pages', '20', 'Next'])
+  pages.querySelector('[aria-label="Go to next page"]').click()
+  await wait(5)
+  assert.equal(pages.querySelector('[aria-current="page"]').textContent, '6')
+})
+
+test('Avatar shows initials until the picture loads, and keeps them when it fails', async () => {
+  const { window, document } = await render()
+  const avatar = document.querySelector('[data-test="avatar"] [data-slot="avatar"]')
+  assert.equal(avatar.textContent, 'SL')
+  avatar.querySelector('img')?.dispatchEvent(new window.Event('error'))
+  await wait(5)
+  assert.equal(avatar.querySelector('img'), null)
+  assert.equal(avatar.textContent, 'SL')
+})

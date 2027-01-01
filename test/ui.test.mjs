@@ -25,7 +25,7 @@ test('one version covers every package, and the release writes it to all of them
 
 test('React, Radix and lucide-react are peers of @seferdesign/ui only; brand stays free of them', () => {
   assert.equal(ui.name, '@seferdesign/ui')
-  for (const name of ['react', 'react-dom', '@radix-ui/react-dropdown-menu', '@radix-ui/react-slot', '@radix-ui/react-tabs', 'sonner', 'lucide-react', '@seferdesign/brand']) assert.ok(ui.peerDependencies[name], `${name} is a peer of ui`)
+  for (const name of ['react', 'react-dom', '@radix-ui/react-dropdown-menu', '@radix-ui/react-slot', '@radix-ui/react-tabs', '@radix-ui/react-alert-dialog', 'react-day-picker', 'date-fns', 'sonner', 'lucide-react', '@seferdesign/brand']) assert.ok(ui.peerDependencies[name], `${name} is a peer of ui`)
   for (const name of ['react', 'react-dom', 'lucide-react']) assert.equal(ui.dependencies?.[name], undefined, `${name} is not a dependency of ui`)
   const brandDeps = Object.keys({ ...brand.dependencies, ...brand.peerDependencies, ...brand.devDependencies })
   assert.deepEqual(brandDeps.filter((name) => /react|radix|lucide/.test(name)), [], 'brand has no React')
@@ -50,11 +50,18 @@ test('the ui package exports files that exist and imports only what it declares'
 
 test('the basic components are exported by name, one file each, with no app-specific class names', () => {
   const index = read('packages/ui/src/index.js')
-  for (const name of ['Button', 'Badge', 'Alert', 'Card', 'Empty', 'Table', 'Tabs', 'Kbd', 'Skeleton', 'Spinner', 'Textarea', 'Toaster', 'PageHeading']) {
+  for (const name of ['Button', 'Badge', 'Alert', 'Card', 'Empty', 'Table', 'Tabs', 'Kbd', 'Skeleton', 'Spinner', 'Textarea', 'Toaster', 'PageHeading',
+    'SegmentedControl', 'DatePicker', 'Calendar', 'Popover', 'Pagination', 'Breadcrumb', 'AlertDialog', 'Avatar', 'Checkbox']) {
     assert.match(index, new RegExp(`\\b${name}\\b`), `${name} is exported`)
   }
   for (const { file, text } of src.filter(({ file }) => /\.jsx$/.test(file))) {
     assert.doesNotMatch(text, /\b(?:bg|text|border)-(?:slate|gray|zinc|neutral|stone|red|green|blue|amber|yellow)-\d/, `${file} uses roles, not Tailwind's palette`)
+  }
+})
+
+test('overlays and marks take their colors from roles, not black or white', () => {
+  for (const { file, text } of src.filter(({ file }) => /\.jsx$/.test(file))) {
+    assert.doesNotMatch(text, /(?<![\w-])(?:bg|text|border)-(?:black|white)(?![\w-])/, `${file} uses bg-scrim, text-scrim-foreground and border-shadow`)
   }
 })
 

@@ -12,6 +12,7 @@ private struct LitEdge: ViewModifier {
             RoundedRectangle(cornerRadius: radius, style: .continuous)
                 .strokeBorder(theme.edgeHighlight, lineWidth: 1)
                 // Only the top: it fades out by the bottom of the corners.
+                // brand-allow: a mask's black and clear are how much shows, not colors.
                 .mask(alignment: .top) { LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: radius) }
                 .allowsHitTesting(false)
         }

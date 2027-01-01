@@ -23,7 +23,7 @@ export default function ColorPicker({ value, onChange, id, fallback = null, 'ari
     else if (normalizeHex(text)) onChange(normalizeHex(text));
   }
 
-  const swatch = 'relative grid size-7 shrink-0 place-items-center rounded-full border border-black/10 outline-none transition-transform hover:scale-110 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:border-white/20';
+  const swatch = 'relative grid size-7 shrink-0 place-items-center rounded-full border border-shadow/10 outline-none transition-transform hover:scale-110 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:border-scrim-foreground/20';
   return (
     <div className="grid gap-2">
       <div role="radiogroup" aria-label={ariaLabel} className="flex flex-wrap items-center gap-1.5">
@@ -35,13 +35,13 @@ export default function ColorPicker({ value, onChange, id, fallback = null, 'ari
           <button key={color.value} type="button" role="radio" aria-checked={current === color.value} aria-label={color.name} title={color.name}
             onClick={() => onChange(color.value)} style={{ backgroundColor: color.value }}
             className={cn(swatch, current === color.value && 'ring-2 ring-foreground ring-offset-2 ring-offset-background')}>
-            {current === color.value ? <Check className="size-4 text-white drop-shadow" aria-hidden="true" /> : null}
+            {current === color.value ? <Check className="size-4 text-scrim-foreground drop-shadow" aria-hidden="true" /> : null}
           </button>
         ))}
         <label title="Any color" className={cn(swatch, 'cursor-pointer focus-within:ring-[3px] focus-within:ring-ring/50', custom && 'ring-2 ring-foreground ring-offset-2 ring-offset-background')}
           style={{ background: custom ? current : 'conic-gradient(#ef4444, #eab308, #22c55e, #06b6d4, #6366f1, #ec4899, #ef4444)' }}>
           <input type="color" aria-label="Choose any color" value={current || '#3a7bd5'} onChange={(event) => onChange(event.target.value)} className="absolute inset-0 size-full cursor-pointer opacity-0" />
-          {custom ? <Check className="size-4 text-white drop-shadow" aria-hidden="true" /> : null}
+          {custom ? <Check className="size-4 text-scrim-foreground drop-shadow" aria-hidden="true" /> : null}
         </label>
       </div>
       <div className="flex items-center gap-2">
