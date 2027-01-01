@@ -29,7 +29,7 @@ How a page is laid out: quiet, with no cards around lists. design.md has colors,
 
 ## Headings and forms
 
-- One section heading: small, quiet, semibold, with its action at the far end (`SectionHeading`; `ListSection` on the web). Red only for what is late. No icons, chevrons or rules.
+- One section heading: small, quiet, semibold, with its action at the far end (`SectionHeading`; `ListSection` on the web). Red only for what is late. No chevrons or rules, and an icon or tint only for a state the title also says.
 - A short form is lines, not boxes: a name, its control, a hairline (`FieldRow`).
 - What a list's rows say sits in the same places on every list of the same thing: a person learns one row, not one per page.
 

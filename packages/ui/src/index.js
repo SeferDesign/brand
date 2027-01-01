@@ -3,7 +3,8 @@
 export { default as ColorPicker } from './ColorPicker.jsx'
 export { default as RichSelect } from './RichSelect.jsx'
 export { default as FilterMenu } from './FilterMenu.jsx'
-export { SourceLogo, ColorDot, Avatar } from './marks.jsx'
+export { SourceLogo, ColorDot } from './marks.jsx'
+export { Avatar } from './avatar.jsx'
 export {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroups, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger,
@@ -15,6 +16,17 @@ export { Facts, Fact } from './facts.jsx'
 export { ActivityList, ActivityItem } from './activity.jsx'
 export { Composer } from './composer.jsx'
 export { Input } from './input.jsx'
+export { Checkbox } from './checkbox.jsx'
+export { SegmentedControl } from './segmented-control.jsx'
+export { DatePicker } from './date-picker.jsx'
+export { Calendar } from './calendar.jsx'
+export { Popover, PopoverAnchor, PopoverClose, PopoverContent, PopoverTrigger } from './popover.jsx'
+export { Pagination } from './pagination.jsx'
+export { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from './breadcrumb.jsx'
+export {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader,
+  AlertDialogTitle, AlertDialogTrigger,
+} from './alert-dialog.jsx'
 export { Textarea } from './textarea.jsx'
 export { Button, buttonVariants } from './button.jsx'
 export { Badge, badgeVariants } from './badge.jsx'

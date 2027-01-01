@@ -410,6 +410,33 @@
       "description": "A hairline that works on any surface (Apple)."
     },
     {
+      "name": "--color-shadow",
+      "type": "color",
+      "value": "#000000",
+      "themes": {
+        "dark": "#000000"
+      },
+      "description": "A shadow's color, at the view's own opacity."
+    },
+    {
+      "name": "--color-scrim",
+      "type": "color",
+      "value": "#000000",
+      "themes": {
+        "dark": "#000000"
+      },
+      "description": "Dims what is behind an overlay or a caption (at the view's own opacity), and backs a photo or video."
+    },
+    {
+      "name": "--color-scrim-foreground",
+      "type": "color",
+      "value": "#ffffff",
+      "themes": {
+        "dark": "#ffffff"
+      },
+      "description": "Text and icons on a scrim, a photo or a video."
+    },
+    {
       "name": "--color-window-edge",
       "type": "color",
       "value": "rgb(0 0 0 / 16%)",
@@ -567,6 +594,30 @@
       "type": "color",
       "value": "#d98e1f",
       "description": "The company's sun: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-muted-on-dark",
+      "type": "color",
+      "value": "#a8a8a8",
+      "description": "The company's muted-on-dark: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-line-on-dark",
+      "type": "color",
+      "value": "#333333",
+      "description": "The company's line-on-dark: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-panel-on-dark",
+      "type": "color",
+      "value": "#1c1c1c",
+      "description": "The company's panel-on-dark: seferdesign.com and print, not an app's chrome."
+    },
+    {
+      "name": "--color-company-inverse",
+      "type": "color",
+      "value": "#000000",
+      "description": "The company's inverse: seferdesign.com and print, not an app's chrome."
     },
     {
       "name": "--radius-sm",

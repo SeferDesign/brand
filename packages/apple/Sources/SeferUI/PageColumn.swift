@@ -29,29 +29,41 @@ private struct ScrollColumn: ViewModifier {
     }
 }
 
-/// The heading over a group of rows: small and quiet, its action at the far end. `isDanger` is for what is late.
+/// The heading over a group of rows: small and quiet, its action at the far end. `isDanger` is for what is late. `count` is how many
+/// rows, `icon` a Lucide name before the title, and `tint` colors both for a state the title also says.
 public struct SectionHeading<Accessory: View>: View {
     var title: String
     var detail: String?
     var isDanger: Bool
+    var count: Int?
+    var tint: Color?
+    var icon: String?
     var inset: CGFloat
     @ViewBuilder var accessory: Accessory
     @Environment(\.brandTheme) private var theme
 
-    public init(_ title: String, detail: String? = nil, isDanger: Bool = false, inset: CGFloat = BrandLayout.rowInset,
-                @ViewBuilder accessory: () -> Accessory) {
+    public init(_ title: String, detail: String? = nil, isDanger: Bool = false, count: Int? = nil, tint: Color? = nil, icon: String? = nil,
+                inset: CGFloat = BrandLayout.rowInset, @ViewBuilder accessory: () -> Accessory) {
         self.title = title
         self.detail = detail
         self.isDanger = isDanger
+        self.count = count
+        self.tint = tint
+        self.icon = icon
         self.inset = inset
         self.accessory = accessory()
     }
 
     public var body: some View {
+        let color = tint ?? (isDanger ? theme.danger : theme.mutedForeground)
         HStack(spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(title).font(BrandFont.sized(12.5, weight: .semibold)).foregroundStyle(isDanger ? theme.danger : theme.mutedForeground)
-                if let detail { Text(detail).font(BrandFont.detail).foregroundStyle(theme.mutedForeground) }
+            HStack(spacing: 8) {
+                if let icon { Lucide(icon, size: 13 * BrandFont.scale).foregroundStyle(color).accessibilityHidden(true) }
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(title).font(BrandFont.sized(12.5, weight: .semibold)).foregroundStyle(color)
+                    if let detail { Text(detail).font(BrandFont.detail).foregroundStyle(theme.mutedForeground) }
+                    if let count { Text("\(count)").font(BrandFont.detail).foregroundStyle(theme.subtleForeground) }
+                }
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
@@ -64,8 +76,9 @@ public struct SectionHeading<Accessory: View>: View {
 }
 
 extension SectionHeading where Accessory == EmptyView {
-    public init(_ title: String, detail: String? = nil, isDanger: Bool = false, inset: CGFloat = BrandLayout.rowInset) {
-        self.init(title, detail: detail, isDanger: isDanger, inset: inset) { EmptyView() }
+    public init(_ title: String, detail: String? = nil, isDanger: Bool = false, count: Int? = nil, tint: Color? = nil, icon: String? = nil,
+                inset: CGFloat = BrandLayout.rowInset) {
+        self.init(title, detail: detail, isDanger: isDanger, count: count, tint: tint, icon: icon, inset: inset) { EmptyView() }
     }
 }
 

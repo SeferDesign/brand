@@ -96,6 +96,12 @@ public struct BrandTheme: Sendable, Equatable {
     public let border: Color
     /// A hairline that works on any surface (Apple).
     public let divider: Color
+    /// A shadow's color, at the view's own opacity.
+    public let shadow: Color
+    /// Dims what is behind an overlay or a caption (at the view's own opacity), and backs a photo or video.
+    public let scrim: Color
+    /// Text and icons on a scrim, a photo or a video.
+    public let scrimForeground: Color
     /// The edge of a floating window: firmer than a divider.
     public let windowEdge: Color
     /// The light top edge of a raised or floating surface: clear unless an app lights it.
@@ -123,7 +129,7 @@ public struct BrandTheme: Sendable, Equatable {
     /// The window around an inset page: its toolbar and sidebar.
     public let chrome: Color
 
-    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, destructiveForeground: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, diffAddedWord: Color, diffRemovedWord: Color, syntaxKeyword: Color, syntaxFunction: Color, syntaxString: Color, border: Color, divider: Color, windowEdge: Color, edgeHighlight: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color, chrome: Color) {
+    public init(name: String, background: Color, foreground: Color, card: Color, cardForeground: Color, popover: Color, popoverForeground: Color, primary: Color, primaryForeground: Color, secondary: Color, secondaryForeground: Color, muted: Color, mutedForeground: Color, subtleForeground: Color, accent: Color, accentForeground: Color, accentSoft: Color, raised: Color, hover: Color, selected: Color, destructive: Color, destructiveForeground: Color, danger: Color, dangerSoft: Color, success: Color, successSoft: Color, warning: Color, warningSoft: Color, info: Color, infoSoft: Color, inProgress: Color, statusActive: Color, statusPaused: Color, statusDone: Color, chart1: Color, chart2: Color, chart3: Color, chart4: Color, chart5: Color, diffAddedWord: Color, diffRemovedWord: Color, syntaxKeyword: Color, syntaxFunction: Color, syntaxString: Color, border: Color, divider: Color, shadow: Color, scrim: Color, scrimForeground: Color, windowEdge: Color, edgeHighlight: Color, input: Color, ring: Color, sidebar: Color, sidebarForeground: Color, sidebarPrimary: Color, sidebarPrimaryForeground: Color, sidebarAccent: Color, sidebarAccentForeground: Color, sidebarBorder: Color, sidebarRing: Color, chrome: Color) {
         self.name = name
         self.background = background
         self.foreground = foreground
@@ -170,6 +176,9 @@ public struct BrandTheme: Sendable, Equatable {
         self.syntaxString = syntaxString
         self.border = border
         self.divider = divider
+        self.shadow = shadow
+        self.scrim = scrim
+        self.scrimForeground = scrimForeground
         self.windowEdge = windowEdge
         self.edgeHighlight = edgeHighlight
         self.input = input
@@ -237,6 +246,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -300,6 +312,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0.1)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -363,6 +378,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -426,6 +444,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -489,6 +510,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -552,6 +576,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -615,6 +642,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -678,6 +708,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -741,6 +774,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -804,6 +840,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -867,6 +906,9 @@ extension BrandTheme {
         syntaxString: Color(light: Tone(0x8A5A00), dark: Tone(0xE3BD6E)),
         border: Color(light: Tone(0xE6E6EA), dark: Tone(0x2C3038)),
         divider: Color(light: Tone(0x000000, alpha: 0.08), dark: Tone(0xFFFFFF, alpha: 0.07)),
+        shadow: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrim: Color(light: Tone(0x000000), dark: Tone(0x000000)),
+        scrimForeground: Color(light: Tone(0xFFFFFF), dark: Tone(0xFFFFFF)),
         windowEdge: Color(light: Tone(0x000000, alpha: 0.16), dark: Tone(0xFFFFFF, alpha: 0.18)),
         edgeHighlight: Color(light: Tone(0xFFFFFF, alpha: 0), dark: Tone(0xFFFFFF, alpha: 0)),
         input: Color(light: Tone(0xE0E0E5), dark: Tone(0x343942)),
@@ -988,6 +1030,12 @@ public enum Brand {
     public static var border: Color { theme.border }
     /// A hairline that works on any surface (Apple).
     public static var divider: Color { theme.divider }
+    /// A shadow's color, at the view's own opacity.
+    public static var shadow: Color { theme.shadow }
+    /// Dims what is behind an overlay or a caption (at the view's own opacity), and backs a photo or video.
+    public static var scrim: Color { theme.scrim }
+    /// Text and icons on a scrim, a photo or a video.
+    public static var scrimForeground: Color { theme.scrimForeground }
     /// The edge of a floating window: firmer than a divider.
     public static var windowEdge: Color { theme.windowEdge }
     /// The light top edge of a raised or floating surface: clear unless an app lights it.
@@ -1025,6 +1073,10 @@ public enum BrandCompany {
     public static let line = Color(Tone(0xD4D4D4))
     public static let panel = Color(Tone(0xF3F3F3))
     public static let sun = Color(Tone(0xD98E1F))
+    public static let mutedOnDark = Color(Tone(0xA8A8A8))
+    public static let lineOnDark = Color(Tone(0x333333))
+    public static let panelOnDark = Color(Tone(0x1C1C1C))
+    public static let inverse = Color(Tone(0x000000))
 
     /// The company's type scale, in points.
     public static let display = BrandTextStyle(weight: 600, size: 84, lineHeight: 1.02, tracking: -0.035)

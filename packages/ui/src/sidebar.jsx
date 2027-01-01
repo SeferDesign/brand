@@ -86,7 +86,7 @@ function Sidebar({ side = 'left', collapsible = 'offcanvas', variant, className,
     return (
       <DialogPrimitive.Root open={openMobile} onOpenChange={setOpenMobile}>
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 transition-opacity data-[state=closed]:opacity-0 data-[state=open]:opacity-100" />
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim/50 transition-opacity data-[state=closed]:opacity-0 data-[state=open]:opacity-100" />
           <DialogPrimitive.Content
             data-slot="sidebar"
             data-sidebar="sidebar"

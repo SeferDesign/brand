@@ -13,7 +13,7 @@
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 
 /** Form components of this package (and the shadcn ones apps keep beside them) that a <label> around them is associated with. */
-export const controlComponents = ['Input', 'Textarea', 'RichSelect', 'ColorPicker']
+export const controlComponents = ['Input', 'Textarea', 'Checkbox', 'DatePicker', 'RichSelect', 'ColorPicker']
 
 /**
  * @param {object} [options]

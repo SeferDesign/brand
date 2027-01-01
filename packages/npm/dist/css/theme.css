@@ -14,6 +14,10 @@
   --company-line: #d4d4d4;
   --company-panel: #f3f3f3;
   --company-sun: #d98e1f;
+  --company-muted-on-dark: #a8a8a8;
+  --company-line-on-dark: #333333;
+  --company-panel-on-dark: #1c1c1c;
+  --company-inverse: #000000;
   --motion-reveal: 300ms;
   --motion-fold: 200ms;
   --motion-fade: 220ms;
@@ -81,6 +85,9 @@
   --syntax-string: #8a5a00;
   --border: #e6e6ea;
   --divider: rgb(0 0 0 / 8%);
+  --shadow: #000000;
+  --scrim: #000000;
+  --scrim-foreground: #ffffff;
   --window-edge: rgb(0 0 0 / 16%);
   --edge-highlight: rgb(255 255 255 / 0%);
   --input: #e0e0e5;
@@ -145,6 +152,9 @@
     --syntax-string: #e3bd6e;
     --border: #2c3038;
     --divider: rgb(255 255 255 / 7%);
+    --shadow: #000000;
+    --scrim: #000000;
+    --scrim-foreground: #ffffff;
     --window-edge: rgb(255 255 255 / 18%);
     --edge-highlight: rgb(255 255 255 / 0%);
     --input: #343942;
@@ -208,6 +218,9 @@
   --syntax-string: #e3bd6e;
   --border: #2c3038;
   --divider: rgb(255 255 255 / 7%);
+  --shadow: #000000;
+  --scrim: #000000;
+  --scrim-foreground: #ffffff;
   --window-edge: rgb(255 255 255 / 18%);
   --edge-highlight: rgb(255 255 255 / 0%);
   --input: #343942;

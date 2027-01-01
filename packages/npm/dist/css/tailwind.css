@@ -50,6 +50,9 @@
   --color-syntax-string: var(--syntax-string);
   --color-border: var(--border);
   --color-divider: var(--divider);
+  --color-shadow: var(--shadow);
+  --color-scrim: var(--scrim);
+  --color-scrim-foreground: var(--scrim-foreground);
   --color-window-edge: var(--window-edge);
   --color-edge-highlight: var(--edge-highlight);
   --color-input: var(--input);
@@ -70,6 +73,10 @@
   --color-company-line: var(--company-line);
   --color-company-panel: var(--company-panel);
   --color-company-sun: var(--company-sun);
+  --color-company-muted-on-dark: var(--company-muted-on-dark);
+  --color-company-line-on-dark: var(--company-line-on-dark);
+  --color-company-panel-on-dark: var(--company-panel-on-dark);
+  --color-company-inverse: var(--company-inverse);
   --font-sans: var(--brand-font-sans);
   --font-mono: var(--brand-font-mono);
   --font-company: var(--brand-font-company);

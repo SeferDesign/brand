@@ -27,7 +27,7 @@ public struct ColorField: View {
                 ForEach(HexColor.palette, id: \.value) { color in
                     swatch(name: color.name, selected: current == color.value) { set(color.value) } content: {
                         Circle().fill(Color(hex: color.value) ?? .clear)
-                        if current == color.value { Lucide("check", size: 14).foregroundStyle(.white) }
+                        if current == color.value { Lucide("check", size: 14).foregroundStyle(theme.scrimForeground) }
                     }
                 }
             }
@@ -56,6 +56,7 @@ public struct ColorField: View {
 
     /// The system picker's color, read and written as hex.
     private var custom: Binding<Color> {
+        // brand-allow: with none chosen the system picker starts at a blue; it is a color to be picked (data), not a role.
         Binding(get: { Color(hex: current) ?? Color(hex: "#3a7bd5") ?? .blue }, set: { color in if let value = Self.hex(of: color) { set(value) } })
     }
 

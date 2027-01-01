@@ -79,7 +79,7 @@ public struct ToastCard: View {
         .padding(.horizontal, 14).padding(.vertical, 10)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
         .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(theme.divider))
-        .shadow(color: .black.opacity(0.2), radius: 12, y: 4)
+        .shadow(color: theme.shadow.opacity(0.2), radius: 12, y: 4)
         .frame(maxWidth: 520)
         .onTapGesture { dismiss() }
         .accessibilityElement(children: .contain)
