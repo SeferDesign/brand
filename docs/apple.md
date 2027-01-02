@@ -3,7 +3,7 @@
 A Swift package. It requires iOS 27 and macOS 27 (Xcode 27, Swift tools 6.4); there is no support for older systems. (`brand adopt` does the setup for you: [adopting.md](adopting.md).)
 
 ```swift
-.package(url: "https://github.com/SeferDesign/brand.git", from: "2026.12.1")
+.package(url: "https://github.com/SeferDesign/brand.git", from: "<latest release>")   // https://github.com/SeferDesign/brand/releases/latest, without the "v"
 // target: .product(name: "SeferBrand", package: "brand")
 ```
 

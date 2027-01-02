@@ -11,6 +11,6 @@ On a plan with one mode per collection (Starter) each theme becomes two collecti
 ## Doop
 
 - `packages/doop/<theme>.json` is a `create_tokens` batch (light as the default, dark as a theme).
-- `packages/doop/guidelines.md` is a style guide for `set_guidelines`. It is built from `guidelines/` and must stay under Doop's 24,000 characters.
+- `packages/doop/guidelines.md` is a style guide for `set_guidelines`. It is built from `guidelines/`, without the sections only code needs (`CODE_ONLY` in `scripts/doop.mjs`), and must stay under Doop's 24,000 characters.
 
 The brand identity and app icon designs live in a Doop canvas ([doop.vpn.rsefer.com/c/oRkgxNbITs](https://doop.vpn.rsefer.com/c/oRkgxNbITs)). It keeps its own token names, which differ from the shadcn-style roles here, so map ours onto them instead of adding a second set.

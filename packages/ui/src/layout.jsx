@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import { Children } from 'react'
+import { Button } from './button.jsx'
 import { cn } from './cn.js'
 import { Input } from './input.jsx'
 
@@ -102,7 +103,7 @@ export function FilterBar({ action, clear = action, search, start, end, active =
         {search ? <Input name={search.name} defaultValue={search.defaultValue || ''} placeholder={search.placeholder || 'Search…'} className={search.className || 'w-full sm:w-56'} aria-label={search.label || 'Search'} /> : null}
         {children}
         {end}
-        {submit ? <button type="submit" className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-3 text-xs font-medium shadow-xs outline-none transition-[color,background-color,transform] duration-150 ease-out hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97]">{submit}</button> : null}
+        {submit ? <Button type="submit" variant="outline">{submit}</Button> : null}
         {active ? <Link href={clear} className="text-sm text-muted-foreground hover:underline">Clear</Link> : null}
       </div>
     </form>

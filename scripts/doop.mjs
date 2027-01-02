@@ -28,9 +28,12 @@ function tokensFor(name) {
 }
 
 const GUIDE = ['brand', 'design', 'interface', 'ux', 'accessibility', 'icons']
+// Sections about building an app, which a canvas has no use for and no room (Doop takes 24,000 characters).
+const CODE_ONLY = ['A new app', 'Where an app gets them']
+const forCanvas = (text) => text.split(/^(?=## )/m).filter((section) => !CODE_ONLY.some((title) => section.startsWith(`## ${title}\n`))).join('').trim()
 
 function guide() {
-  const body = GUIDE.map((f) => readFileSync(join(root, 'guidelines', `${f}.md`), 'utf8').trim()).join('\n\n---\n\n')
+  const body = GUIDE.map((f) => forCanvas(readFileSync(join(root, 'guidelines', `${f}.md`), 'utf8'))).join('\n\n---\n\n')
   const text = `# Sefer Design Co. style\n\nFrom @seferdesign/brand (the guidelines folder). Use the canvas's tokens as var(--name); a role below is the token \`--color-<role>\`.\n\n${body}\n`
   if (text.length > 24000) throw new Error(`The Doop style guide is ${text.length} characters; Doop takes 24,000. Shorten guidelines/ or drop a file from GUIDE in scripts/doop.mjs.`)
   return text

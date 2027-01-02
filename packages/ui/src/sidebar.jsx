@@ -45,6 +45,8 @@ function SidebarProvider({ defaultOpen = true, className, style, children, ...pr
 
   useEffect(() => {
     function handleKeyDown(event) {
+      // A field keeps ⌘B (bold, or back one character on a Mac), as does anything that has already handled it.
+      if (event.defaultPrevented || event.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'b') {
         event.preventDefault();
         toggleSidebar();
