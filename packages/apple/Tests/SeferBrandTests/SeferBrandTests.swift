@@ -88,7 +88,7 @@ private func hex(_ color: Color, dark: Bool) -> String {
 
 #if os(macOS)
 @Test @MainActor func theAppKitFontsKeepTheScale() {
-    for (style, points) in [(BrandFont.Style.body, CGFloat(14)), (.rowTitle, 14), (.small, 12.5), (.tiny, 11.5), (.title, 28), (.heading, 14), (.mono, 12), (.pageTitle, 24), (.toolbarTitle, 17), (.detail, 12)] {
+    for (style, points) in [(BrandFont.Style.body, CGFloat(14)), (.input, 14), (.rowTitle, 14), (.small, 12.5), (.tiny, 11.5), (.title, 28), (.heading, 14), (.mono, 12), (.pageTitle, 24), (.toolbarTitle, 17), (.detail, 12)] {
         #expect(BrandFont.native(style).pointSize == points)
     }
     #expect(BrandFont.native(.mono).isFixedPitch)
@@ -98,7 +98,7 @@ private func hex(_ color: Color, dark: Bool) -> String {
 /// The AppKit fonts draw like the SwiftUI ones: the same text measures the same. Measured off screen, with no window.
 @Test @MainActor func theAppKitFontsMeasureLikeTheSwiftUIOnes() {
     func size(_ font: Font) -> CGSize { NSHostingView(rootView: Text("Agile 0123 mmm").font(font).fixedSize()).fittingSize }
-    let pairs: [(Font, BrandFont.Style)] = [(BrandFont.body, .body), (BrandFont.rowTitle, .rowTitle), (BrandFont.small, .small), (BrandFont.tiny, .tiny), (BrandFont.title, .title), (BrandFont.heading, .heading), (BrandFont.mono, .mono), (BrandFont.pageTitle, .pageTitle), (BrandFont.toolbarTitle, .toolbarTitle), (BrandFont.detail, .detail)]
+    let pairs: [(Font, BrandFont.Style)] = [(BrandFont.body, .body), (BrandFont.input, .input), (BrandFont.rowTitle, .rowTitle), (BrandFont.small, .small), (BrandFont.tiny, .tiny), (BrandFont.title, .title), (BrandFont.heading, .heading), (BrandFont.mono, .mono), (BrandFont.pageTitle, .pageTitle), (BrandFont.toolbarTitle, .toolbarTitle), (BrandFont.detail, .detail)]
     for (font, style) in pairs {
         #expect(abs(size(font).width - size(Font(BrandFont.native(style))).width) <= 1)
         #expect(abs(size(font).height - size(Font(BrandFont.native(style))).height) <= 1)

@@ -34,7 +34,7 @@ public struct ColorField: View {
             HStack(spacing: 10) {
                 Circle().fill(Color(hex: current) ?? theme.background).frame(width: 22, height: 22).overlay(Circle().strokeBorder(theme.divider))
                 TextField("Hex color", text: $draft, prompt: Text("#3a7bd5"))
-                    .labelsHidden().textFieldStyle(.roundedBorder).font(BrandFont.mono).frame(width: 110)
+                    .labelsHidden().textFieldStyle(.roundedBorder).font(BrandFont.input.monospaced()).frame(width: 110)
                     .autocorrectionDisabled()
                     .onChange(of: draft) { _, text in
                         if text.trimmingCharacters(in: .whitespaces).isEmpty { hex = "" } else if let value = HexColor.normalize(text) { hex = value }

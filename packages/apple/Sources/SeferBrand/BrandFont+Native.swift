@@ -15,7 +15,7 @@ extension BrandFont {
 
     /// The names of `BrandFont`'s fonts.
     public enum Style: CaseIterable, Sendable {
-        case body, rowTitle, small, tiny, title, heading, mono, pageTitle, toolbarTitle, detail
+        case body, input, rowTitle, small, tiny, title, heading, mono, pageTitle, toolbarTitle, detail
     }
 
     /// `BrandFont.body` and the rest as an `NSFont` or `UIFont`. On iPhone and iPad it is the size for the Dynamic Type setting at
@@ -23,6 +23,7 @@ extension BrandFont {
     public static func native(_ style: Style) -> Native {
         switch style {
         case .body: native(14, .body)
+        case .input: native(pointerOrTouch(14, 17 / scale), .body)
         case .rowTitle, .heading: native(14, .body, weight: .medium)
         case .small: native(12.5, .subheadline)
         case .tiny: native(11.5, .caption)

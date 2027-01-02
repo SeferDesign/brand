@@ -20,6 +20,7 @@ public struct Input: View {
     public var body: some View {
         TextField(prompt, text: $text, axis: lines > 1 ? .vertical : .horizontal)
             .textFieldStyle(.plain)
+            .font(BrandFont.input)
             .labelsHidden()
             .lineLimit(lines...max(lines, 8))
             .focused($focused)

@@ -9,16 +9,6 @@
 
    Everything is in `@layer base` and `@layer components`, so an app's own classes and Tailwind's utilities win. */
 
-/* A text field is at least 16 px on a phone, so iOS does not zoom in when it is focused. Not in a layer: a `text-sm` utility must not undo it. */
-@media (width < 48rem) {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-  textarea,
-  select,
-  [data-slot="select-trigger"] {
-    font-size: 1rem;
-  }
-}
-
 @layer base {
   /* Keep the page from shifting sideways when a short page gains a scrollbar. */
   html {

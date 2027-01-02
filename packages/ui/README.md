@@ -16,7 +16,7 @@ npm install @seferdesign/ui @seferdesign/brand react react-dom lucide-react @rad
 @import "tailwindcss";
 @import "@seferdesign/brand/css/pm";
 @import "@seferdesign/brand/tailwind";
-@import "@seferdesign/ui/css";                           /* motion-arrive and motion-fade, and Tailwind scans the controls' source (an @source of its own) */
+@import "@seferdesign/ui/css";                           /* motion-arrive and motion-fade, 16 px typed text on phones and touch screens, and Tailwind scans the controls' source */
 @import "@seferdesign/ui/shell";                         /* the page shell's classes and base rules (below) */
 ```
 
@@ -160,7 +160,7 @@ import { ThemeSwitch } from "@seferdesign/ui";
 
 | Classes | For |
 | --- | --- |
-| base | `scrollbar-gutter`, the border and outline colors, `body` in `background` and `foreground`, 16 px text fields under 48 rem (iOS does not zoom), reduced motion as a cut |
+| base | `scrollbar-gutter`, the border and outline colors, `body` in `background` and `foreground`, reduced motion as a cut |
 | `page-heading` (`h1`), `page-description`, `heading-actions` | A page's title on the left and its actions on the right |
 | `section-heading` (`h2`), `section-note` | A section, one step down |
 | `record-form`, `form-field`, `form-field-wide`, `form-label`, `form-help`, `form-error`, `form-section`, `form-actions`, `form-select` | A form: a label, its control and a line of help under it; two columns from 40 rem |

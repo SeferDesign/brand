@@ -67,6 +67,12 @@ export const tokens = {
         "weight": "regular",
         "textStyle": "body"
       },
+      "input": {
+        "size": 14,
+        "touchSize": 17,
+        "weight": "regular",
+        "textStyle": "body"
+      },
       "rowTitle": {
         "size": 14,
         "weight": "medium",

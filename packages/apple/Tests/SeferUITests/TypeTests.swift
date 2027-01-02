@@ -18,7 +18,7 @@ import SeferBrand
 }
 
 @MainActor @Test func theFontsGrowWithDynamicType() {
-    for font in [BrandFont.body, BrandFont.rowTitle, BrandFont.small, BrandFont.tiny, BrandFont.title, BrandFont.heading, BrandFont.mono, BrandFont.sized(13.5)] {
+    for font in [BrandFont.body, BrandFont.input, BrandFont.rowTitle, BrandFont.small, BrandFont.tiny, BrandFont.title, BrandFont.heading, BrandFont.mono, BrandFont.sized(13.5)] {
         #expect(lineHeight(font, .accessibility3) > lineHeight(font, .large) * 1.4)
         #expect(lineHeight(font, .xSmall) < lineHeight(font, .large))
     }

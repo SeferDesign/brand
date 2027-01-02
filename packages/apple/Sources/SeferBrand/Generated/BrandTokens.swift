@@ -1111,6 +1111,7 @@ public enum BrandFont {
     #endif
 
     public static let body = font(14, .body)
+    public static let input = font(pointerOrTouch(14, 17 / 1.1), .body)
     public static let rowTitle = font(14, .body, weight: .medium)
     public static let small = font(12.5, .subheadline)
     public static let tiny = font(11.5, .caption)
