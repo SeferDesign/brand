@@ -34,7 +34,7 @@ The controls that [guidelines/interface.md](../guidelines/interface.md) says eve
 | Quiet text on a row; label and value pairs | `MetaText`, `Properties`, `Property` | same names |
 | A few figures about one thing, side by side | `Facts`, `Fact` | same names |
 | What happened to one thing, one line each | `ActivityList`, `ActivityItem` | `ActivityList`, `ActivityRow` |
-| The box you write a comment or message in, with where it goes (⌘↩ sends) | `Composer` | `Composer` |
+| The box you write a comment or message in, with where it goes (Return adds a line, ⌘↩ sends; `returnAddsLine()` gives another SwiftUI `TextField` the same) | `Composer` | `Composer` |
 | Search field at the top of the sidebar | `CommandPaletteTrigger` | `SidebarSearch` |
 | Arrival motion | `motion-arrive`, `motion-fade` (CSS) | `reveal`, `pressFeel`, `pop` |
 | Toast | `Toaster` | `Toast`, `ToastCard`, `.toast(_:)` |
