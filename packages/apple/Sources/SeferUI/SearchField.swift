@@ -31,7 +31,7 @@ public struct SearchField: View {
     }
 
     @ViewBuilder private var field: some View {
-        let field = TextField(prompt, text: $text).textFieldStyle(.plain).font(BrandFont.body).labelsHidden().accessibilityLabel(prompt)
+        let field = TextField(prompt, text: $text).textFieldStyle(.plain).font(BrandFont.input).labelsHidden().accessibilityLabel(prompt)
         if let focus { field.focused(focus) } else { field }
     }
 }
@@ -54,7 +54,7 @@ public struct SearchChip: View {
         if open || !text.isEmpty {
             HStack(spacing: 6) {
                 Lucide("search", size: 13).foregroundStyle(theme.mutedForeground)
-                TextField(prompt, text: $text).textFieldStyle(.plain).font(BrandFont.body).labelsHidden().focused($focused).frame(width: 150 * BrandFont.scale)
+                TextField(prompt, text: $text).textFieldStyle(.plain).font(BrandFont.input).labelsHidden().focused($focused).frame(width: 150 * BrandFont.scale)
                     .accessibilityLabel(prompt)
                 if !text.isEmpty {
                     Button { text = ""; focused = true } label: { Lucide("x", size: 12).foregroundStyle(theme.mutedForeground) }

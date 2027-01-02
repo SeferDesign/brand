@@ -1,4 +1,4 @@
-/* The arrival motion of every Sefer Design Co. web app (the Apple apps' `reveal`; see SeferUI). Needs @seferdesign/brand's theme CSS for the
+/* What the shared controls need: the arrival motion of every Sefer Design Co. web app (the Apple apps' `reveal`; see SeferUI), and (below) the size of typed text on touch screens. Needs @seferdesign/brand's theme CSS for the
    --motion-* variables, which are 0 for people who ask their system for less motion, so nothing slides or fades in for them.
 
      @import "@seferdesign/ui/css";
@@ -30,4 +30,15 @@
 /* Without the brand's variables a system that asks for less motion still gets none. */
 @media (prefers-reduced-motion: reduce) {
   .motion-arrive > *, .motion-fade { animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+}
+
+/* A text field is at least 16 px on a phone or any touch screen: easy to read back, and iOS does not zoom in when it is focused. Not in a layer:
+   a `text-sm` utility must not undo it. A field set larger (`text-lg` and up) keeps its size. */
+@media (width < 48rem), (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="hidden"], .text-lg, .text-xl, .text-2xl, .text-3xl),
+  textarea:not(.text-lg, .text-xl, .text-2xl, .text-3xl),
+  select,
+  [data-slot="select-trigger"] {
+    font-size: 1rem;
+  }
 }

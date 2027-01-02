@@ -206,7 +206,7 @@ ${companyColors}
     radiusSmall: number
     radiusMedium: number
     radiusSheet: number
-    type: Record<string, { size: number; weight: string; textStyle: string; design?: string }>
+    type: Record<string, { size: number; weight: string; textStyle: string; design?: string; touchSize?: number }>
     touchScale: number
     layout: Record<string, { pointer: number; touch: number }>
     motion: Record<string, Record<string, number | string>>
@@ -273,7 +273,9 @@ function swiftFonts() {
   return Object.entries(type).map(([k, t]) => {
     if (!TEXT_STYLE_SIZE[t.textStyle]) throw new Error(`app.type.${k}: textStyle "${t.textStyle}" is not one of ${Object.keys(TEXT_STYLE_SIZE).join(', ')}`)
     const extra = `${t.weight === 'regular' ? '' : `, weight: .${t.weight}`}${t.design ? `, design: .${t.design}` : ''}`
-    return `    public static let ${camel(k)} = font(${t.size}, .${t.textStyle}${extra})`
+    // A `touchSize` is the size on iPhone and iPad as it stands, so it is divided by the scale that `font` applies.
+    const size = t.touchSize ? `pointerOrTouch(${t.size}, ${t.touchSize} / ${source.app.touchScale})` : t.size
+    return `    public static let ${camel(k)} = font(${size}, .${t.textStyle}${extra})`
   }).join('\n')
 }
 

@@ -44,7 +44,7 @@ public struct Composer: View {
         VStack(alignment: .trailing, spacing: 4) {
             TextField(placeholder, text: $text, axis: .vertical)
                 .textFieldStyle(.plain).lineLimit(2...12)
-                .font(BrandFont.sized(13)).foregroundStyle(theme.foreground)
+                .font(BrandFont.input).foregroundStyle(theme.foreground)
                 .focused($focused)
                 .padding(.horizontal, 12).padding(.top, 10)
                 .accessibilityLabel(placeholder)

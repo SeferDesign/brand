@@ -263,7 +263,7 @@ public struct RichMenuPicker<Value: Hashable>: View {
                         HStack(spacing: 6) {
                             Lucide("search", size: 13).foregroundStyle(theme.subtleForeground)
                             TextField("Search", text: $query)
-                                .textFieldStyle(.plain).font(BrandFont.body).labelsHidden()
+                                .textFieldStyle(.plain).font(BrandFont.input).labelsHidden()
                                 .focused($searching)
                                 .autocorrectionDisabled().textInputAutocapitalizationNever()
                                 .onSubmit { chooseLit() }

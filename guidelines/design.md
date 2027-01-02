@@ -25,7 +25,7 @@ The apps are **calm and roomy rather than dense**: Linear's look, set in SF Pro.
 ## Type
 
 - **Apps use the system face** (SF Pro) at 14 pt text, 12.5 small, 11.5 tiny, 28 for a phone's page title, a medium weight for a row's title. The company's Inter is for seferdesign.com and print only.
-- iPhone and iPad read from further away and are touched: type is 1.1 times larger there. On the web, a text field is at least 16 px under 48 rem wide, so iOS does not zoom when it is focused.
+- iPhone and iPad read from further away and are touched: type is 1.1 times larger there. Typed text is larger still: `input`, 17 pt there (14 on the Mac); on the web, 16 px on a phone or touch screen.
 - On iPhone and iPad type follows Dynamic Type: use `BrandFont` (or `BrandFont.sized` for a size of your own), never `.system(size:)` or a system text style, and give a control a least height, not a fixed one.
 
 ## Shape and space

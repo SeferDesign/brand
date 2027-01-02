@@ -156,7 +156,7 @@ export interface Tokens {
     radiusSmall: number
     radiusMedium: number
     radiusSheet: number
-    type: Record<string, { size: number; weight: string; textStyle: string; design?: string }>
+    type: Record<string, { size: number; weight: string; textStyle: string; design?: string; touchSize?: number }>
     touchScale: number
     layout: Record<string, { pointer: number; touch: number }>
     motion: Record<string, Record<string, number | string>>
