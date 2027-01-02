@@ -1,3 +1,6 @@
+#if os(macOS)
+import AppKit
+#endif
 import SwiftUI
 import SeferBrand
 
@@ -16,7 +19,7 @@ public struct ComposerMode: Identifiable, Hashable, Sendable {
     }
 }
 
-/// A text field with its send button (⌘↩). With more than one mode, a menu beside the button chooses one.
+/// A text box with its send button (⌘↩); Return starts a new line. With more than one mode, a menu beside the button chooses one.
 public struct Composer: View {
     @Binding var text: String
     var placeholder: String
@@ -46,6 +49,7 @@ public struct Composer: View {
                 .textFieldStyle(.plain).lineLimit(2...12)
                 .font(BrandFont.input).foregroundStyle(theme.foreground)
                 .focused($focused)
+                .returnAddsLine()
                 .padding(.horizontal, 12).padding(.top, 10)
                 .accessibilityLabel(placeholder)
             HStack(spacing: 6) {
@@ -75,3 +79,50 @@ public struct Composer: View {
         .overlay(RoundedRectangle(cornerRadius: BrandLayout.radiusMedium).strokeBorder(focused ? theme.primary : theme.divider))
     }
 }
+
+public extension View {
+    /// Return starts a new line in a `TextField(axis: .vertical)`, as it does on iPhone and iPad. On the Mac it would end the editing
+    /// and select everything, so the next key typed replaced the text.
+    func returnAddsLine() -> some View {
+        #if os(macOS)
+        modifier(ReturnAddsLine())
+        #else
+        self
+        #endif
+    }
+}
+
+#if os(macOS)
+private struct ReturnAddsLine: ViewModifier {
+    @State private var host = HostWindow()
+
+    func body(content: Content) -> some View {
+        content
+            .background(HostWindowReader(host: host))
+            .onKeyPress(keys: [.return], phases: [.down, .repeat]) { press in
+                guard press.modifiers.isDisjoint(with: [.command, .control, .option]),
+                      // An input method's Return picks its candidate.
+                      let editor = host.view?.window?.firstResponder as? NSTextView, !editor.hasMarkedText() else { return .ignored }
+                editor.insertNewlineIgnoringFieldEditor(nil)
+                return .handled
+            }
+    }
+}
+
+/// The view that says which window the field is in.
+private final class HostWindow {
+    weak var view: NSView?
+}
+
+private struct HostWindowReader: NSViewRepresentable {
+    var host: HostWindow
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        host.view = view
+        return view
+    }
+
+    func updateNSView(_ view: NSView, context: Context) {}
+}
+#endif
