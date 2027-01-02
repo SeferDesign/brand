@@ -31,7 +31,7 @@ public struct CalmSegments<Value: Hashable>: View {
                     Text(option.title).font(BrandFont.sized(13))
                         .foregroundStyle(theme.foreground)
                         .padding(.horizontal, 14).padding(.vertical, 4)
-                        .background(chosen ? theme.background : .clear, in: RoundedRectangle(cornerRadius: 6))
+                        .background(chosen ? theme.background : .clear, in: RoundedRectangle(cornerRadius: BrandLayout.radiusSmall))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

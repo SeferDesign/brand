@@ -36,27 +36,43 @@ const toText = (value) => {
 
 /**
  * A date typed or picked from a calendar. `value`, `min` and `max` are `yyyy-MM-dd`, and `onChange` gets the same ('' while there is no
- * date). `label` names the field. `compact` draws it for a cell of a spreadsheet.
+ * date). Typed text that is not a date from `min` to `max` marks the field invalid and changes nothing. `label` names the field. `compact` draws it for a cell of a spreadsheet.
  */
 export function DatePicker({ value = '', onChange, label, name, required = false, min, max, placeholder = 'Select date', compact = false, className, inputClassName }) {
   const inputRef = useRef(null)
   const previousValue = useRef(value)
   const [text, setText] = useState(() => toText(value))
   const [open, setOpen] = useState(false)
+  const [left, setLeft] = useState(false)
 
   useEffect(() => {
     if (value !== previousValue.current) {
       previousValue.current = value
       setText(toText(value))
-      inputRef.current?.setCustomValidity('')
     }
   }, [value])
 
+  const selectedDate = dateFromIso(value)
+  const minDate = dateFromIso(min)
+  const maxDate = dateFromIso(max)
+  const outOfRange = (date) => Boolean((minDate && date < minDate) || (maxDate && date > maxDate))
+
+  function errorIn(someText) {
+    if (!someText) return ''
+    const date = dateFromText(someText)
+    if (!date) return 'Enter a valid date.'
+    return outOfRange(date) ? 'Date is out of range.' : ''
+  }
+
+  const error = errorIn(text)
+  useEffect(() => inputRef.current?.setCustomValidity(error), [error])
+
   function updateText(nextText) {
     setText(nextText)
-    const date = dateFromText(nextText)
-    const isoDate = toIsoDate(date)
-    inputRef.current?.setCustomValidity(nextText && !date ? 'Enter a valid date.' : '')
+    setLeft(false)
+    // Half-typed text is not "no date": only an empty field is.
+    if (errorIn(nextText)) return
+    const isoDate = toIsoDate(dateFromText(nextText))
     if (isoDate !== previousValue.current) {
       previousValue.current = isoDate
       onChange(isoDate)
@@ -67,14 +83,9 @@ export function DatePicker({ value = '', onChange, label, name, required = false
     const isoDate = toIsoDate(date)
     previousValue.current = isoDate
     setText(toText(isoDate))
-    inputRef.current?.setCustomValidity('')
     onChange(isoDate)
     setOpen(false)
   }
-
-  const selectedDate = dateFromIso(value)
-  const minDate = dateFromIso(min)
-  const maxDate = dateFromIso(max)
 
   return (
     <div data-slot="date-picker" className={cn('relative w-full', className)}>
@@ -88,7 +99,9 @@ export function DatePicker({ value = '', onChange, label, name, required = false
         required={required}
         value={text}
         onChange={(event) => updateText(event.target.value)}
-        className={cn(compact ? 'h-[35px] rounded-none border-transparent bg-transparent px-2 pr-8 py-1 text-xs shadow-none focus-visible:ring-0' : 'pr-10', inputClassName)}
+        onBlur={() => setLeft(true)}
+        aria-invalid={(left && Boolean(error)) || undefined}
+        className={cn('aria-invalid:border-destructive', compact ? 'h-[35px] rounded-none border-transparent bg-transparent px-2 pr-8 py-1 text-xs shadow-none focus-visible:ring-0' : 'pr-10', inputClassName)}
       />
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
@@ -102,7 +115,7 @@ export function DatePicker({ value = '', onChange, label, name, required = false
             defaultMonth={selectedDate}
             selected={selectedDate}
             onSelect={selectDate}
-            disabled={(date) => Boolean((minDate && date < minDate) || (maxDate && date > maxDate))}
+            disabled={outOfRange}
           />
         </PopoverContent>
       </Popover>
